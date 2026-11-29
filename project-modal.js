@@ -98,27 +98,6 @@
         'HTML5 and CSS3',
         'GitHub Pages'
       ]
-    },
-
-    'Interactive Digital Tribute Letter for Pastors': {
-      kicker: '// INTERACTIVE LETTER',
-      badge: 'LIVE DEPLOYMENT',
-      name: 'Digital Father\u2019s Day Letter',
-      intro: 'An interactive digital letter for the two pastors of the Lorimi Bacoor Faith Family. Features a tap-to-open envelope, a scripture-rooted tribute, personal messages for each pastor, a scroll-triggered reveal, and a closing message of gratitude from the congregation.',
-      points: [
-        ['Tap-to-Open Envelope Intro:', 'A CSS-animated envelope with a flipping flap and a rising letter opens on tap, and page scrolling stays locked until it does.'],
-        ['Scripture-Rooted Tribute:', 'Opens with 1 Thessalonians 2:11-12 and a heartfelt tribute thanking the pastors for shepherding the church like fathers.'],
-        ['Pastor Profile Cards:', 'Each pastor gets a framed photo, name, role and a personal thank-you message written by the church family.'],
-        ['Scroll-Triggered Reveal:', 'The pastor cards fade in as the reader scrolls down to them, driven by the Intersection Observer API.'],
-        ['Letters of Gratitude:', 'A letter from the church family and a personal greeting from Danmark close the page, followed by a final thank-you message.']
-      ],
-      tech: [
-        'HTML5',
-        'CSS3 (Keyframes and Transitions)',
-        'JavaScript ES6+ (Vanilla)',
-        'Intersection Observer API',
-        'Responsive Design'
-      ]
     }
   };
 
