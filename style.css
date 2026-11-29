@@ -2568,3 +2568,30 @@ html,body{overflow-x:clip;max-width:100%}
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .project-title-row .project-link-locked:hover{color:#ffffff}
+
+#cyberGridCanvas{display:none}
+
+@media(min-width:961px){
+  #cyberGridCanvas{
+    display:block;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    pointer-events:none;
+    z-index:0;
+  }
+  html.grid-on section[id]{
+    background:transparent;
+    position:relative;
+    z-index:1;
+    opacity:.12;
+    filter:blur(7px);
+    transition:opacity .55s ease, filter .55s ease;
+  }
+  html.grid-on section[id].in-focus{
+    opacity:1;
+    filter:blur(0px);
+  }
+}
