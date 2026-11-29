@@ -540,7 +540,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
 .service-num{display:none}
 
 .projects-marquee{
-  width:min(1600px, 98%);         
+  width:min(1040px, 98%);         
   margin:0 auto;
   overflow:visible;
   padding:0;
