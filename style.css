@@ -654,8 +654,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
   font-weight:400;
   color:#ffffff;
   line-height:1.4;
-  text-align:justify;
-  text-justify:inter-word;
+  text-align:left;
   hyphens:none;            
   -webkit-hyphens:none;
   overflow-wrap:break-word;  
