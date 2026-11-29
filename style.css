@@ -549,7 +549,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
 }
 .project-track{
   display:grid;
-  grid-template-columns:repeat(5,1fr);   
+  grid-template-columns:repeat(4,1fr);   
   gap:0;
   padding:1px 0 0 1px;
   width:100%;
