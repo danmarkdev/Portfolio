@@ -74,26 +74,29 @@
       ]
     },
 
-    'Interactive Matching Learning Game': {
-      kicker: '// INTERACTIVE GAME',
+    'Automated Cloud Database Keep-Alive System': {
+      kicker: '// DEVOPS & AUTOMATION',
       badge: 'LIVE DEPLOYMENT',
-      image: 'Projects/Interactive game.png',
-      name: 'Learn & Approach',
-      intro: 'An interactive image-matching game for a ProfEd 1 class activity. Features four levels with three shuffled choices each, live scoring and feedback, and a results screen that connects players to the activity questions in Google Drive.',
+      image: 'Projects/DanIoPing.png',
+      name: 'DanIoPing',
+      visitLabel: 'View Live Dashboard',
+      intro: 'An automated keep-alive system built with Node.js and GitHub Actions. DanIoPing sends a scheduled health-check to the Supabase PostgreSQL database behind the portfolio\u2019s Community Feedback section through PostgREST, so the free-tier project never auto-pauses from inactivity.',
       points: [
-        ['Four-Level Matching Challenge:', 'Each level shows a reference image and three look-alike choices with only one exact match, built to sharpen attention to detail.'],
-        ['Shuffled Choices Every Round:', 'Answer positions are randomized each time, so players cannot memorize where the correct image sits.'],
-        ['Instant Feedback and Progress Tracking:', 'Right and wrong answers are highlighted right away, with a live score and a step bar that turns green or red for each level.'],
-        ['Results and Activity Hand-Off:', 'Ends with a final score and an encouraging message, a play-again option, and a button that opens the activity questions in Google Drive.'],
-        ['Config-Driven and Responsive:', 'Levels and the activity link live in one config block, and the layout adapts to desktop and phone screens.']
+        ['Prevents Free-Tier Auto-Pause:', 'A daily GitHub Actions job queries the feedback table so Supabase never reaches its 7-day inactivity limit and the feedback wall stays online.'],
+        ['Scheduled and Manual Runs:', 'Runs on a daily cron schedule, can be triggered on demand from the Actions tab, and also supports a local loop mode and a force flag from the command line.'],
+        ['Persistent Ping Log:', 'Every check records a UTC timestamp, HTTP status, latency and PASS or FAIL result in a JSON log that keeps the latest 1,000 entries, committed back to the repo by a bot.'],
+        ['Live Telemetry Dashboard:', 'A terminal-style console on GitHub Pages reads the log and shows total executions, availability, average latency, the last check and a searchable request history.'],
+        ['Zero-Dependency Script:', 'The ping script uses only built-in Node.js modules, so there is nothing to install, and the database key is stored in GitHub Secrets instead of the code.']
       ],
       tech: [
-        'HTML5',
-        'CSS3 (Grid and Flexbox)',
-        'JavaScript ES6+ (Vanilla)',
-        'GitHub Pages',
-        'Google Drive',
-        'Google Fonts'
+        'Node.js 20 (ESM)',
+        'GitHub Actions (Cron)',
+        'Supabase (PostgreSQL)',
+        'PostgREST API',
+        'JavaScript ES6+',
+        'JSON Log (pings.json)',
+        'HTML5 and CSS3',
+        'GitHub Pages'
       ]
     },
 
@@ -126,9 +129,6 @@
   Object.keys(PROJECTS).forEach(function (k) { LOOKUP[norm(k)] = PROJECTS[k]; });
 
   var ALIASES = {
-    'Interactive Image-Matching Learning Game': 'Interactive Matching Learning Game',
-    'Learn & Approach': 'Interactive Matching Learning Game',
-  
     'School Clinic Compliance & Records Management System': 'Clinic Compliance & Records Management System'
   };
   Object.keys(ALIASES).forEach(function (alias) {
@@ -155,7 +155,6 @@
   );
 
   var RENAMES = {
-    'Interactive Image-Matching Learning Game': 'Interactive Matching Learning Game',
     'School Clinic Compliance & Records Management System': 'Clinic Compliance & Records Management System'
   };
   Array.prototype.forEach.call(document.querySelectorAll('.project-card-title'), function (el) {
@@ -283,7 +282,7 @@
     } else { 
       elVisit.setAttribute('href', href);
       elVisit.setAttribute('target', '_blank');
-      elVisit.innerHTML = 'Visit Live Site ' + ARROW_ICON;
+      elVisit.innerHTML = (d.visitLabel || 'Visit Live Site') + ' ' + ARROW_ICON;
     }
   }
 
