@@ -626,9 +626,6 @@ document.addEventListener('keydown',function(e){
     'Josh Aguilera':    'Danmark did a great job on the HealthSync Clinic Management System. It\u2019s simple, organized, and easy to use, with features that are practical for daily clinic tasks.',
     'Julia Sardalla':   'The AI Danmark created for me is easy to use and has a creative design. It helped me with my tasks and improved the quality of my work.',
     'Clark Zablan':     'Danmark is a highly skilled developer and a reliable, great friend who genuinely helped me solve my programming problems when I needed it most.',
-    'Benny Scoggins':   'He is very passionate about his work and pours his time, skills, and knowledge into it. He finds solutions you wouldn\u2019t think of.',
-    'Asher Brum':       'His growth was exemplary and worthy of imitation, and his programming skills were commendable even from his early stages.',
-    'Ken Cuaresma':     'Danmark is a skilled and dedicated developer. He is easy to work with, takes every project seriously, and I would definitely recommend him.',
     'Shanell Jamandre': 'Danmark gave me a hugeee help in creating the minigame I desired for my activity simulation for practice teaching. It went to success as he resolved the issues in my minigame program.'
   };
 
@@ -1129,4 +1126,164 @@ function adjustAllTechTips(){
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&overlay.classList.contains('open'))closeViewer();
   });
+})();
+
+(function () {
+  var canvas = document.getElementById('cyberGridCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var root = document.documentElement;
+  var desktop = window.matchMedia('(min-width:961px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var w = 0;
+  var h = 0;
+  var offsetZ = 0;
+  var frame = 0;
+  var focusTicking = false;
+  var active = false;
+
+  function sections() {
+    return Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    var cy = h * 0.5;
+    var vx = w * 0.5;
+    var glow = ctx.createRadialGradient(vx, cy, 10, vx, cy, Math.max(w, h) * 0.65);
+    glow.addColorStop(0, 'rgba(255,255,255,0.08)');
+    glow.addColorStop(0.4, 'rgba(160,180,220,0.03)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    var cols = 32;
+    var spread = w * 2.2;
+    ctx.lineWidth = 1;
+    for (var i = -cols; i <= cols; i++) {
+      var tx = vx + i * (spread / cols);
+      var a = Math.max(0.02, 0.16 - Math.abs(i) * 0.005);
+      ctx.beginPath();
+      ctx.moveTo(vx, cy);
+      ctx.lineTo(tx, h);
+      ctx.strokeStyle = 'rgba(255,255,255,' + a + ')';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(vx, cy);
+      ctx.lineTo(tx, 0);
+      ctx.strokeStyle = 'rgba(255,255,255,' + a * 0.65 + ')';
+      ctx.stroke();
+    }
+
+    var rows = 24;
+    for (var j = 0; j < rows; j++) {
+      var p = (j + offsetZ) / rows;
+      var eased = p * p;
+      var yb = cy + eased * (h - cy);
+      var ab = Math.pow(p, 1.6) * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(0, yb);
+      ctx.lineTo(w, yb);
+      ctx.strokeStyle = 'rgba(255,255,255,' + ab + ')';
+      ctx.stroke();
+      var yt = cy - eased * cy;
+      var at = Math.pow(p, 1.6) * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(0, yt);
+      ctx.lineTo(w, yt);
+      ctx.strokeStyle = 'rgba(255,255,255,' + at + ')';
+      ctx.stroke();
+    }
+  }
+
+  function loop() {
+    offsetZ = (offsetZ + 0.007) % 1;
+    draw();
+    frame = requestAnimationFrame(loop);
+  }
+
+  function startLoop() {
+    if (frame || reduced.matches || LITE || document.hidden) return;
+    frame = requestAnimationFrame(loop);
+  }
+
+  function stopLoop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  function updateFocus() {
+    var mid = window.innerHeight * 0.5;
+    var current = null;
+    var list = sections();
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) {
+        current = list[i];
+        break;
+      }
+    }
+    if (!current) return;
+    for (var j = 0; j < list.length; j++) {
+      list[j].classList.toggle('in-focus', list[j] === current);
+    }
+  }
+
+  function onScroll() {
+    if (focusTicking) return;
+    focusTicking = true;
+    requestAnimationFrame(function () {
+      updateFocus();
+      focusTicking = false;
+    });
+  }
+
+  function enable() {
+    if (active) return;
+    active = true;
+    root.classList.add('grid-on');
+    resize();
+    updateFocus();
+    startLoop();
+  }
+
+  function disable() {
+    if (!active) return;
+    active = false;
+    root.classList.remove('grid-on');
+    stopLoop();
+    sections().forEach(function (s) { s.classList.remove('in-focus'); });
+  }
+
+  function sync() {
+    if (desktop.matches) enable();
+    else disable();
+  }
+
+  window.addEventListener('scroll', function () { if (active) onScroll(); }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (active) {
+      resize();
+      updateFocus();
+    }
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (!active) return;
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
+  if (desktop.addEventListener) desktop.addEventListener('change', sync);
+  else if (desktop.addListener) desktop.addListener(sync);
+  window.addEventListener('load', function () { if (active) updateFocus(); });
+  sync();
 })();
