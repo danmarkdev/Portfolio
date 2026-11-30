@@ -367,7 +367,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
 .orbit-ring{
   position:absolute;
   inset:0;
-  z-index:3;               
+  z-index:auto;
   pointer-events:none;     
   --radius:235px;
 }
@@ -2288,7 +2288,6 @@ section#education.edu-section{
 }
 
 @media(min-width:961px){
-  .photo-orbit{isolation:isolate}
   .photo-orbit .orbit-ring{z-index:auto}
   .photo-orbit .orbit-item{z-index:5}
   .photo-orbit .orbit-item.is-active{z-index:60}
@@ -2842,8 +2841,7 @@ body{background-color:#000000 !important}
     grid-template-columns:min(560px, calc(var(--w) * .441)) minmax(0,1fr);
     gap:.5rem;
   }
-  .hero-right{order:-1;z-index:1}
-  .hero-left{position:relative;z-index:2}
+  .hero-right{order:-1}
   .hero-name{
     font-size:clamp(2rem, calc(var(--w) * .036), 2.7rem);
   }
@@ -2883,8 +2881,33 @@ body{background-color:#000000 !important}
   color:#ffffff;
 }
 
-.hero-right:has(.orbit-item.is-active){
+.hero-left{
+  position:relative;
   z-index:10;
+}
+
+.hero-right,
+.hero-right:has(.orbit-item.is-active){
+  position:relative;
+  z-index:auto;
+}
+
+.photo-orbit{
+  isolation:auto;
+  z-index:auto;
+}
+
+.photo-orbit .orbit-item{
+  z-index:2;
+}
+
+.photo-orbit .orbit-item.is-active,
+.photo-orbit .orbit-item.is-active .orbit-counter{
+  z-index:60;
+}
+
+@media(min-width:961px){
+  .photo-orbit .orbit-item{z-index:5}
 }
 
 @media(max-width:700px){
@@ -2956,6 +2979,23 @@ body{background-color:#000000 !important}
   }
 }
 
-.fb-icon img[alt="Netlify"]{
-  content:url("https://cdn.simpleicons.org/netlify/00C7B7");
+.fb-icon:has(> img[alt="Netlify"]){
+  background-image:url("https://cdn.simpleicons.org/netlify/00C7B7") !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  background-size:56% !important;
+}
+.fb-icon > img[alt="Netlify"]{
+  visibility:hidden;
+}
+.tech-tip-icon:has(> img[alt="Netlify"]){
+  background-size:76% !important;
+}
+@media(max-width:960px){
+  .tech-icon-box > .fb-icon:has(> img[alt="Netlify"]){
+    background-size:58% !important;
+  }
+  .tech-tip-icon:has(> img[alt="Netlify"]){
+    background-size:76% !important;
+  }
 }
