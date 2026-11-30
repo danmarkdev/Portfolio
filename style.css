@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css');
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box} 
 
@@ -2979,23 +2980,29 @@ body{background-color:#000000 !important}
   }
 }
 
-.fb-icon:has(> img[alt="Netlify"]){
-  background-image:url("https://cdn.simpleicons.org/netlify/00C7B7") !important;
-  background-repeat:no-repeat !important;
-  background-position:center !important;
-  background-size:56% !important;
-}
 .fb-icon > img[alt="Netlify"]{
-  visibility:hidden;
+  display:none !important;
 }
-.tech-tip-icon:has(> img[alt="Netlify"]){
-  background-size:76% !important;
+.fb-icon:has(> img[alt="Netlify"])::before{
+  font-family:"devicon" !important;
+  font-style:normal;
+  font-weight:normal;
+  content:"\eb0b";
+  color:#05bdba;
+  line-height:1;
+  display:block;
+}
+.tech-icon-box > .fb-icon:has(> img[alt="Netlify"])::before{
+  font-size:44px;
+}
+.tech-tip-icon:has(> img[alt="Netlify"])::before{
+  font-size:26px;
 }
 @media(max-width:960px){
-  .tech-icon-box > .fb-icon:has(> img[alt="Netlify"]){
-    background-size:58% !important;
+  .tech-icon-box > .fb-icon:has(> img[alt="Netlify"])::before{
+    font-size:clamp(16px,6vw,38px);
   }
-  .tech-tip-icon:has(> img[alt="Netlify"]){
-    background-size:76% !important;
+  .tech-tip-icon:has(> img[alt="Netlify"])::before{
+    font-size:16px;
   }
 }
