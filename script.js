@@ -1134,60 +1134,33 @@ function adjustAllTechTips(){
 })();
 
 (function () {
-  var reduce = false;
-  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (reduce) return;
+  var css = [
+    '.sf-top{position:fixed;top:0;left:250px;right:0;height:210px;z-index:900;pointer-events:none;opacity:0}',
+    '.sf-top i,.sf-top b{position:absolute;top:0;left:0;right:0;bottom:0;display:block}',
+    '.sf-top i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%)}',
+    '.sf-top i:nth-child(2){-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 80%);mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 80%)}',
+    '.sf-top i:nth-child(3){-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 20%,transparent 60%);mask-image:linear-gradient(to bottom,#000 0%,#000 20%,transparent 60%)}',
+    '.sf-top i:nth-child(4){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 5%,transparent 40%);mask-image:linear-gradient(to bottom,#000 0%,#000 5%,transparent 40%)}',
+    '.sf-top b{background:linear-gradient(to bottom,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 100%)}',
+    '@media(max-width:960px){.sf-top{left:0;top:64px;height:150px}}'
+  ].join('');
 
-  var SELECTOR = [
-    '.hero-name',
-    '.hero-bio',
-    '.hero-actions',
-    '.sec-header',
-    '.edu-header',
-    '.testi-card',
-    '.project-card:not([aria-hidden="true"])',
-    '.cert-marquee-row',
-    '.tech-icon-box',
-    '.edu-year',
-    '.edu-school',
-    '.edu-item',
-    '.fb-card'
-  ].join(',');
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
 
-  var MAX_BLUR = 10;
-  var mqMobile = window.matchMedia('(max-width: 960px)');
+  var wrap = document.createElement('div');
+  wrap.className = 'sf-top';
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
+  document.body.appendChild(wrap);
+
   var queued = false;
-
-  function ease(t) { return t * t * (3 - 2 * t); }
 
   function update() {
     queued = false;
-    var els = document.querySelectorAll(SELECTOR);
-    var mobile = mqMobile.matches;
-    var zoneStart = mobile ? 30 : 0;
-    var range = mobile ? 90 : 100;
-    var vh = window.innerHeight;
-    var vals = new Array(els.length);
-
-    for (var i = 0; i < els.length; i++) {
-      var r = els[i].getBoundingClientRect();
-      if (r.height === 0 || r.top > vh) {
-        vals[i] = 1;
-        continue;
-      }
-      var ref = r.top + Math.min(r.height, 300) / 2;
-      var p = (ref - zoneStart) / range;
-      vals[i] = p >= 1 ? 1 : (p <= 0 ? 0 : ease(p));
-    }
-
-    for (var j = 0; j < els.length; j++) {
-      var el = els[j];
-      var v = vals[j];
-      var key = v >= 1 ? '' : String(Math.round(v * 100));
-      if (el.__sf === key) continue;
-      el.__sf = key;
-      el.style.filter = v >= 1 ? '' : 'blur(' + ((1 - v) * MAX_BLUR).toFixed(1) + 'px) opacity(' + v.toFixed(2) + ')';
-    }
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    wrap.style.opacity = Math.min(1, y / 120).toFixed(2);
   }
 
   function schedule() {
@@ -1199,13 +1172,5 @@ function adjustAllTechTips(){
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);
-  window.addEventListener('orientationchange', schedule);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-
-  var fbGrid = document.getElementById('fbGrid');
-  if (fbGrid && 'MutationObserver' in window) {
-    new MutationObserver(schedule).observe(fbGrid, { childList: true });
-  }
-
-  schedule();
+  update();
 })();
