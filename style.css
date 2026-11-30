@@ -2665,12 +2665,12 @@ body{background-color:#000000 !important}
   :root{--w:calc(100vw - 250px)}
 
   .hero .container{
-    width:calc(100% - 4rem);
+    width:calc(100% - 3rem);
     max-width:1300px;
   }
   .hero-grid{
-    grid-template-columns:minmax(0,1fr) min(664px, calc(var(--w) * .552));
-    gap:2rem;
+    grid-template-columns:minmax(0,1fr) min(672px, calc(var(--w) * .5647));
+    gap:1.25rem;
   }
   .hero-right{order:0}
   .hero-name{
@@ -2694,17 +2694,22 @@ body{background-color:#000000 !important}
     max-width:440px;
   }
   .photo-wrap{
-    width:min(238px, calc(var(--w) * .1978));
-    height:min(295px, calc(var(--w) * .2452));
+    width:min(260px, calc(var(--w) * .2185));
+    height:min(320px, calc(var(--w) * .2689));
   }
   .orbit-ring{
-    --ring1:min(148px, calc(var(--w) * .123));
-    --ring2:min(180px, calc(var(--w) * .1496));
-    --ring3:min(212px, calc(var(--w) * .1762));
-    --o1:min(247px, calc(var(--w) * .2053));
-    --o2:min(309px, calc(var(--w) * .2569));
-    --badge:clamp(28px, calc(var(--w) * .0382), 46px);
-    --badge-icon:clamp(16px, calc(var(--w) * .0216), 26px);
+    --ring1:min(162px, calc(var(--w) * .1361));
+    --ring2:min(196px, calc(var(--w) * .1647));
+    --ring3:min(231px, calc(var(--w) * .1941));
+    --o1:min(262px, calc(var(--w) * .2202));
+    --o2:min(312px, calc(var(--w) * .2622));
+    --badge:clamp(28px, calc(var(--w) * .0403), 48px);
+    --badge-icon:clamp(16px, calc(var(--w) * .0235), 28px);
+  }
+
+  .btn-primary,
+  .btn-outline{
+    padding:.8rem 1.8rem;
   }
 
   .projects-marquee{width:min(1140px,98%)}
