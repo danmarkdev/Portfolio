@@ -2926,3 +2926,32 @@ body{background-color:#000000 !important}
     height:13px;
   }
 }
+
+@media(max-width:700px){
+  .hero-name{
+    font-size:1.55rem;
+    line-height:1.2;
+  }
+  .projects-marquee{
+    width:calc(100% - 4.7rem);
+    max-width:420px;
+  }
+  .project-card{
+    padding:1.25rem;
+    gap:1rem;
+    min-height:380px;
+  }
+  .project-body{gap:.35rem}
+  .project-card-title{
+    font-size:1.05rem;
+    font-weight:700;
+    line-height:1.3;
+  }
+  .project-card-desc{
+    font-size:.8rem;
+    line-height:1.45;
+    text-align:justify;
+    text-justify:inter-word;
+    color:#ffffff;
+  }
+}
