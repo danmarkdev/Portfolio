@@ -2681,7 +2681,8 @@ body{background-color:#000000 !important}
   .hero-bio{
     max-width:100%;
     margin-bottom:1.3rem;
-    text-wrap:wrap;
+    font-size:clamp(14px, calc(var(--w) * .0126), 16.8px);
+    text-wrap:pretty;
   }
 
   #header,
