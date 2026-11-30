@@ -3366,3 +3366,34 @@ body{background-color:#000000 !important}
   .orbit-tip [class*="tip-name"]{font-size:.92rem !important}
   .orbit-tip [class*="tip-desc"]{font-size:.76rem !important}
 }
+
+.orbit-tip,
+.tech-tip,
+[class*="orbit-tip"],
+[class*="tech-tip"]:not([class*="tech-tip-"]){
+  border-radius:0 !important;
+}
+
+.orbit-tip [class*="tip-tag"],
+.tech-tip [class*="tip-tag"],
+.orbit-tip .fb-icon,
+.tech-tip .fb-icon,
+.orbit-tip [class*="tip-icon"],
+.tech-tip [class*="tip-icon"]{
+  border-radius:0 !important;
+}
+
+@media(max-width:960px){
+  .orbit-tip,
+  .tech-tip{
+    border-radius:0 !important;
+    background:#0a0a0d !important;
+    border:1px solid rgba(255,255,255,.55) !important;
+  }
+  .orbit-tip [class*="tip-tag"],
+  .tech-tip [class*="tip-tag"]{
+    border-radius:0 !important;
+    background:rgba(255,255,255,.08) !important;
+    border:1px solid rgba(255,255,255,.6) !important;
+  }
+}
