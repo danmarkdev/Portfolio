@@ -2805,3 +2805,56 @@ body{background-color:#000000 !important}
     line-height:1.55;
   }
 }
+
+@media(min-width:961px){
+  .hero-grid{
+    grid-template-columns:min(560px, calc(var(--w) * .441)) minmax(0,1fr);
+    gap:.5rem;
+  }
+  .hero-right{order:-1}
+  .hero-name{
+    font-size:clamp(2rem, calc(var(--w) * .036), 2.7rem);
+  }
+  .hero-bio{
+    max-width:582px;
+    font-size:clamp(14.5px, calc(var(--w) * .0138), 16.5px);
+    line-height:1.8;
+  }
+  .btn-primary,
+  .btn-outline{
+    padding:.8rem 1.75rem;
+    font-size:.85rem;
+    border-radius:2px;
+  }
+  .photo-orbit{
+    max-width:none;
+    width:100%;
+  }
+  .photo-wrap{
+    width:min(260px, calc(var(--w) * .2179));
+    height:min(320px, calc(var(--w) * .2682));
+    border-radius:0;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .orbit-ring{
+    --ring1:min(162px, calc(var(--w) * .1358));
+    --ring2:min(196px, calc(var(--w) * .1643));
+    --ring3:min(231px, calc(var(--w) * .1936));
+    --o1:min(271px, calc(var(--w) * .2272));
+    --o2:min(331px, calc(var(--w) * .2775));
+    --o3:min(391px, calc(var(--w) * .3278));
+    --badge:clamp(30px, calc(var(--w) * .0436), 52px);
+    --badge-icon:clamp(17px, calc(var(--w) * .0251), 30px);
+  }
+  .orbit-item.orb-out:nth-child(even){
+    --radius:var(--o3);
+    --dur:88s;
+  }
+  .stack-badge,
+  .stack-badge > .fb-icon{
+    border-radius:0;
+  }
+  .stack-badge{
+    border-color:rgba(255,255,255,.5);
+  }
+}
