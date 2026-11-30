@@ -2722,3 +2722,86 @@ body{background-color:#000000 !important}
 @media(min-width:961px) and (max-width:1149px){
   .project-track{grid-template-columns:repeat(2,1fr)}
 }
+
+@media(max-width:960px){
+  #header,
+  #header.scrolled{
+    border-bottom:1px solid #ffffff;
+  }
+
+  .testimonial-deck-wrap{
+    max-width:640px;
+    width:100%;
+    padding-bottom:0;
+  }
+  .testimonial-deck{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-rows:1fr;
+    justify-items:stretch;
+    align-items:stretch;
+    gap:0;
+    height:auto !important;
+    padding:0;
+    perspective:none;
+    touch-action:auto;
+    border:1px solid rgba(255,255,255,.25);
+  }
+  .testimonial-deck .testi-card,
+  .testimonial-deck .testi-card.testi-active,
+  .testimonial-deck .testi-card.testi-far,
+  .testimonial-deck .testi-card.testi-out,
+  .testimonial-deck .testi-card:not(.testi-active){
+    grid-area:auto !important;
+    position:relative !important;
+    top:auto !important;
+    left:auto !important;
+    width:auto;
+    max-width:none;
+    height:auto !important;
+    margin:0;
+    padding:1.35rem 1.35rem 1.5rem;
+    gap:1.1rem;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid rgba(255,255,255,.25);
+    border-radius:0;
+    box-shadow:none !important;
+    transform:none !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+    cursor:default;
+    z-index:auto;
+    will-change:auto;
+  }
+  .testimonial-deck .testi-card:last-child{border-bottom:0}
+  .testimonial-deck .testi-card::after{display:none}
+  .testimonial-deck .testi-card > *{opacity:1 !important}
+  .testimonial-deck .testi-quote-icon{display:none}
+  .testimonial-deck .testi-head{gap:.85rem}
+  .testimonial-deck .testi-avatar{
+    width:44px;
+    height:44px;
+    border-radius:0;
+    border:1px solid #ffffff;
+    background:transparent;
+    font-size:1.1rem;
+  }
+  .testimonial-deck .testi-name{
+    font-size:1.1rem;
+    overflow:visible;
+    text-overflow:clip;
+  }
+  .testimonial-deck .testi-rating{
+    border-radius:0;
+    border:1px solid rgba(255,255,255,.4);
+    background:transparent;
+    box-shadow:none;
+    padding:.35rem .7rem;
+    font-size:.82rem;
+  }
+  .testimonial-deck .testi-text{
+    font-size:.92rem;
+    line-height:1.55;
+  }
+}
