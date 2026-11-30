@@ -1132,3 +1132,80 @@ function adjustAllTechTips(){
     if(e.key==='Escape'&&overlay.classList.contains('open'))closeViewer();
   });
 })();
+
+(function () {
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) return;
+
+  var SELECTOR = [
+    '.hero-name',
+    '.hero-bio',
+    '.hero-actions',
+    '.sec-header',
+    '.edu-header',
+    '.testi-card',
+    '.project-card:not([aria-hidden="true"])',
+    '.cert-marquee-row',
+    '.tech-icon-box',
+    '.edu-year',
+    '.edu-school',
+    '.edu-item',
+    '.fb-card'
+  ].join(',');
+
+  var MAX_BLUR = 10;
+  var mqMobile = window.matchMedia('(max-width: 960px)');
+  var queued = false;
+
+  function ease(t) { return t * t * (3 - 2 * t); }
+
+  function update() {
+    queued = false;
+    var els = document.querySelectorAll(SELECTOR);
+    var mobile = mqMobile.matches;
+    var zoneStart = mobile ? 30 : 0;
+    var range = mobile ? 90 : 100;
+    var vh = window.innerHeight;
+    var vals = new Array(els.length);
+
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.height === 0 || r.top > vh) {
+        vals[i] = 1;
+        continue;
+      }
+      var ref = r.top + Math.min(r.height, 300) / 2;
+      var p = (ref - zoneStart) / range;
+      vals[i] = p >= 1 ? 1 : (p <= 0 ? 0 : ease(p));
+    }
+
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      var v = vals[j];
+      var key = v >= 1 ? '' : String(Math.round(v * 100));
+      if (el.__sf === key) continue;
+      el.__sf = key;
+      el.style.filter = v >= 1 ? '' : 'blur(' + ((1 - v) * MAX_BLUR).toFixed(1) + 'px) opacity(' + v.toFixed(2) + ')';
+    }
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  window.addEventListener('orientationchange', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+
+  var fbGrid = document.getElementById('fbGrid');
+  if (fbGrid && 'MutationObserver' in window) {
+    new MutationObserver(schedule).observe(fbGrid, { childList: true });
+  }
+
+  schedule();
+})();
