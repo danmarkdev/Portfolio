@@ -108,9 +108,9 @@ h1,h2,h3,h4{color:var(--text);font-family:var(--font-heading);letter-spacing:-.0
 }
 #header.scrolled{background:rgba(12,12,16,.92);box-shadow:var(--shadow-card-hover);border-color:rgba(255,255,255,.14)}
 .logo{
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text);
   text-decoration: none;
   letter-spacing: -.01em;
@@ -2607,27 +2607,39 @@ html,body{overflow-x:clip;max-width:100%}
   #header .logo{
     display:block;
     text-align:left;
-    padding:.7rem 1rem;
+    padding:0;
     border:0;
     border-radius:0;
+    font-family:var(--font-body);
+    font-size:1.15rem;
+    font-weight:800;
     letter-spacing:.08em;
+    white-space:nowrap;
   }
   #nav{
     flex-direction:column;
     align-items:stretch;
     gap:.4rem;
     margin:0;
-    padding-top:.5rem;
+    padding-top:1.5rem;
+    border-top:1px solid rgba(255,255,255,.1);
   }
   #nav a{
     display:block;
     padding:.75rem .9rem;
     border-radius:0;
     border:1px solid transparent;
+    font-family:var(--font-body);
     font-size:.9rem;
+    font-weight:500;
+    color:rgba(255,255,255,.7);
+    white-space:nowrap;
+    transition:all .25s cubic-bezier(.16,1,.3,1);
   }
-  #nav a:hover,
-  #nav a.active{
+  #nav a:not(.nav-cta):hover,
+  #nav a:not(.nav-cta).active{
+    color:#ffffff;
+    font-weight:600;
     background:rgba(255,255,255,.08);
     border-color:rgba(255,255,255,.15);
   }
