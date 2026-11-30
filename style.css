@@ -2674,8 +2674,19 @@ body{background-color:#000000 !important}
   }
   .hero-right{order:0}
   .hero-name{
-    font-size:clamp(2rem, calc(var(--w) * .034), 2.7rem);
+    font-size:clamp(2rem, calc(var(--w) * .036), 2.8rem);
     white-space:normal;
+    margin-bottom:1.2rem;
+  }
+  .hero-bio{
+    max-width:100%;
+    margin-bottom:1.3rem;
+    text-wrap:wrap;
+  }
+
+  #header,
+  #header.scrolled{
+    border-right:1px solid #ffffff;
   }
 
   .photo-orbit{
