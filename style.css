@@ -2669,19 +2669,19 @@ body{background-color:#000000 !important}
     max-width:1300px;
   }
   .hero-grid{
-    grid-template-columns:minmax(0,1fr) min(672px, calc(var(--w) * .5647));
+    grid-template-columns:minmax(0,1fr) min(632px, calc(var(--w) * .531));
     gap:1.25rem;
   }
   .hero-right{order:0}
   .hero-name{
-    font-size:clamp(2rem, calc(var(--w) * .036), 2.8rem);
+    font-size:clamp(2rem, calc(var(--w) * .0385), 2.9rem);
     white-space:normal;
     margin-bottom:1.2rem;
   }
   .hero-bio{
     max-width:100%;
     margin-bottom:1.3rem;
-    font-size:clamp(14px, calc(var(--w) * .0126), 16.8px);
+    font-size:clamp(14.5px, calc(var(--w) * .0134), 16px);
     text-wrap:pretty;
   }
 
@@ -2695,22 +2695,23 @@ body{background-color:#000000 !important}
     max-width:440px;
   }
   .photo-wrap{
-    width:min(260px, calc(var(--w) * .2185));
-    height:min(320px, calc(var(--w) * .2689));
+    width:min(244px, calc(var(--w) * .205));
+    height:min(301px, calc(var(--w) * .253));
   }
   .orbit-ring{
-    --ring1:min(162px, calc(var(--w) * .1361));
-    --ring2:min(196px, calc(var(--w) * .1647));
-    --ring3:min(231px, calc(var(--w) * .1941));
-    --o1:min(262px, calc(var(--w) * .2202));
-    --o2:min(312px, calc(var(--w) * .2622));
-    --badge:clamp(28px, calc(var(--w) * .0403), 48px);
-    --badge-icon:clamp(16px, calc(var(--w) * .0235), 28px);
+    --ring1:min(152px, calc(var(--w) * .1277));
+    --ring2:min(184px, calc(var(--w) * .1546));
+    --ring3:min(217px, calc(var(--w) * .1824));
+    --o1:min(246px, calc(var(--w) * .2067));
+    --o2:min(293px, calc(var(--w) * .2462));
+    --badge:clamp(28px, calc(var(--w) * .0378), 45px);
+    --badge-icon:clamp(16px, calc(var(--w) * .0218), 26px);
   }
 
   .btn-primary,
   .btn-outline{
-    padding:.8rem 1.8rem;
+    padding:.85rem 1.9rem;
+    font-size:.9rem;
   }
 
   .projects-marquee{width:min(1140px,98%)}
