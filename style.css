@@ -2612,7 +2612,7 @@ html,body{overflow-x:clip;max-width:100%}
     align-items:stretch;
     justify-content:flex-start;
     gap:1.75rem;
-    background:rgba(6,6,8,.85);
+    background:#000000;
     border:0;
     border-right:1px solid rgba(255,255,255,.1);
     border-radius:0;
@@ -2631,8 +2631,7 @@ html,body{overflow-x:clip;max-width:100%}
     align-items:stretch;
     gap:.4rem;
     margin:0;
-    padding-top:1.5rem;
-    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:.5rem;
   }
   #nav a{
     display:block;
@@ -2648,19 +2647,23 @@ html,body{overflow-x:clip;max-width:100%}
   }
 
   .hero{padding-top:3rem;padding-bottom:3rem}
-  .hero-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}
   .hero-right{order:-1}
-  .photo-orbit{transform:scale(.9)}
-  .photo-wrap{width:250px;height:300px;border-radius:0}
+  .hero-name{font-size:clamp(2rem,3.2vw,3rem)}
+  .photo-orbit{max-width:480px;transform:scale(.88)}
+  .photo-orbit .orbit-ring{--ring1:125px;--ring2:138px;--ring3:151px;--o1:184px;--o2:232px;--badge:38px;--badge-icon:22px}
+  .photo-wrap{width:190px;height:240px;border-radius:0}
 
   .testimonial-deck-wrap{max-width:1040px;padding-bottom:0}
   .testimonial-deck{
     display:grid !important;
-    grid-template-columns:repeat(2,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    justify-items:stretch;
     align-items:stretch;
     gap:0;
     height:auto !important;
     padding:1px 0 0 1px;
+    perspective:none;
     touch-action:auto;
   }
   .testi-card,
@@ -2668,10 +2671,15 @@ html,body{overflow-x:clip;max-width:100%}
   .testi-card.testi-far,
   .testi-card.testi-out{
     grid-area:auto !important;
+    position:relative !important;
+    top:auto !important;
+    left:auto !important;
     width:auto;
     max-width:none;
     height:auto !important;
     margin:-1px 0 0 -1px;
+    padding:1.4rem 1.6rem;
+    gap:.65rem;
     background:transparent;
     border:1px solid rgba(255,255,255,.2);
     border-radius:0;
@@ -2688,5 +2696,6 @@ html,body{overflow-x:clip;max-width:100%}
   .testi-card > *{opacity:1 !important}
 }
 
+:root{--bg:#000000}
 html,
-body{background-color:#060608 !important}
+body{background-color:#000000 !important}
