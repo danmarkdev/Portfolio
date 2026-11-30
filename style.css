@@ -3160,3 +3160,45 @@ body{background-color:#000000 !important}
   .cmsg-title{margin-bottom:1.9rem}
   .cmsg-btn{height:54px}
 }
+
+.hero-grid{
+  isolation:isolate;
+}
+
+.hero-left{
+  position:relative !important;
+  z-index:1 !important;
+}
+
+.hero-right,
+.hero-right.reveal,
+.hero-right.reveal.visible{
+  position:relative !important;
+  z-index:20 !important;
+  isolation:isolate;
+}
+
+.photo-orbit,
+.orbit-ring{
+  z-index:auto !important;
+}
+
+.photo-orbit .orbit-item{
+  z-index:5 !important;
+}
+
+.photo-orbit .orbit-item.is-active,
+.photo-orbit .orbit-item.is-active .orbit-counter{
+  z-index:9999 !important;
+}
+
+.photo-orbit .orbit-item.is-active .stack-badge{
+  position:relative;
+  z-index:2;
+  background:#0c0c11;
+  border-color:#ffffff;
+}
+
+.photo-orbit .orbit-item.is-active .orbit-tip{
+  z-index:10000;
+}
