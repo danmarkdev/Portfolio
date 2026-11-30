@@ -2874,3 +2874,43 @@ body{background-color:#000000 !important}
 .hero-right:has(.orbit-item.is-active){
   z-index:10;
 }
+
+@media(max-width:700px){
+  .hero .container{
+    width:100%;
+    padding-left:.75rem;
+    padding-right:.75rem;
+  }
+  .hero-name{
+    font-size:1.3rem;
+    line-height:1.2;
+    margin-bottom:1.6rem;
+  }
+  .hero-bio{
+    font-size:1.05rem;
+    line-height:1.75;
+    letter-spacing:normal;
+    text-align:justify;
+    text-align-last:left;
+    text-justify:inter-word;
+    text-wrap:wrap;
+    margin-bottom:1.45rem;
+  }
+  .hero-actions{
+    width:100%;
+    max-width:none;
+    gap:.5rem;
+    align-items:stretch;
+  }
+  .btn-primary,
+  .btn-outline{
+    font-size:.76rem;
+    padding:.55rem .4rem;
+    gap:.5rem;
+  }
+  .btn-primary svg,
+  .btn-outline svg{
+    width:13px;
+    height:13px;
+  }
+}
