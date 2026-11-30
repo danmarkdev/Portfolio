@@ -288,3 +288,54 @@
 
   loadFeedback();
 })();
+
+.fb-wrap{
+  width:100%;
+  max-width:none;
+}
+
+.fb-grid{
+  display:flex;
+  gap:0;
+  width:min(420px,calc(100vw - 16px));
+  max-width:100%;
+  margin:0 auto;
+  padding:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-padding:0;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+
+.fb-grid::-webkit-scrollbar{display:none}
+.fb-grid::after{display:none}
+
+.fb-card{
+  flex:0 0 100%;
+  width:100%;
+  max-width:100%;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  min-height:190px;
+}
+
+@media(max-width:640px){
+  .fb-wrap{width:100%}
+
+  .fb-grid{
+    width:calc(100vw - 16px);
+    max-width:420px;
+    padding:0;
+    gap:0;
+    scroll-padding:0;
+  }
+
+  .fb-card{
+    flex:0 0 100%;
+    width:100%;
+    max-width:100%;
+  }
+}
