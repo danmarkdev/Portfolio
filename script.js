@@ -1136,75 +1136,34 @@ function adjustAllTechTips(){
 (function () {
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (reduce) return;
+  if (reduce || !('IntersectionObserver' in window)) return;
 
-  var SELECTOR = [
-    '.hero-name',
-    '.hero-bio',
-    '.hero-actions',
-    '.photo-frame',
-    '.sec-header',
-    '.edu-header',
-    '.testi-card',
-    '.project-card:not([aria-hidden="true"])',
-    '.cert-marquee-row',
-    '.tech-icon-box',
-    '.edu-year',
-    '.edu-school',
-    '.edu-item',
-    '.fb-open',
-    '.fb-card'
-  ].join(',');
+  var st = document.createElement('style');
+  st.textContent = [
+    '.reveal{',
+      'opacity:0;',
+      'transform:translateY(42px) scale(.94);',
+      'filter:blur(6px) brightness(.75);',
+      'transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s ease;',
+      'will-change:opacity,transform,filter',
+    '}',
+    '.reveal.visible{',
+      'opacity:1;',
+      'transform:none;',
+      'filter:none',
+    '}'
+  ].join('');
+  document.head.appendChild(st);
 
-  var MAX_BLUR = 12;
-  var MAX_SPAN = 360;
-  var mqMobile = window.matchMedia('(max-width: 960px)');
-  var queued = false;
+  try {
+    if (window.obs && typeof window.obs.disconnect === 'function') window.obs.disconnect();
+  } catch (e) {}
 
-  function update() {
-    queued = false;
-    var els = document.querySelectorAll(SELECTOR);
-    var topRef = mqMobile.matches ? 64 : 0;
-    var vh = window.innerHeight;
-    var vals = new Array(els.length);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle('visible', e.isIntersecting);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    for (var i = 0; i < els.length; i++) {
-      var r = els[i].getBoundingClientRect();
-      if (r.height === 0 || r.top - topRef >= 0 || r.top > vh) {
-        vals[i] = 0;
-        continue;
-      }
-      var span = Math.min(r.height, MAX_SPAN) * 0.8;
-      var p = (topRef - r.top) / span;
-      vals[i] = p >= 1 ? 1 : (p <= 0 ? 0 : p);
-    }
-
-    for (var j = 0; j < els.length; j++) {
-      var el = els[j];
-      var p2 = vals[j];
-      var key = p2 <= 0 ? '' : String(Math.round(p2 * 50));
-      if (el.__sf === key) continue;
-      el.__sf = key;
-      el.style.filter = p2 <= 0 ? '' : 'blur(' + (p2 * MAX_BLUR).toFixed(1) + 'px) opacity(' + (1 - p2).toFixed(2) + ')';
-    }
-  }
-
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('load', schedule);
-  window.addEventListener('orientationchange', schedule);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-
-  var fbGrid = document.getElementById('fbGrid');
-  if (fbGrid && 'MutationObserver' in window) {
-    new MutationObserver(schedule).observe(fbGrid, { childList: true });
-  }
-
-  schedule();
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 })();
