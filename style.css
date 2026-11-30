@@ -2569,33 +2569,6 @@ html,body{overflow-x:clip;max-width:100%}
 }
 .project-title-row .project-link-locked:hover{color:#ffffff}
 
-#cyberGridCanvas{display:none}
-
-@media(min-width:961px){
-  #cyberGridCanvas{
-    display:block;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100vw;
-    height:100vh;
-    pointer-events:none;
-    z-index:0;
-  }
-  html.grid-on section[id]{
-    background:transparent;
-    position:relative;
-    z-index:1;
-    opacity:.12;
-    filter:blur(7px);
-    transition:opacity .55s ease, filter .55s ease;
-  }
-  html.grid-on section[id].in-focus{
-    opacity:1;
-    filter:blur(0px);
-  }
-}
-
 @media(min-width:961px){
   body{padding-left:250px}
   section[id]{scroll-margin-top:0}
@@ -2622,7 +2595,7 @@ html,body{overflow-x:clip;max-width:100%}
     display:block;
     text-align:left;
     padding:.7rem 1rem;
-    border:1px solid rgba(255,255,255,.9);
+    border:0;
     border-radius:0;
     letter-spacing:.08em;
   }
@@ -2647,12 +2620,10 @@ html,body{overflow-x:clip;max-width:100%}
   }
 
   .hero{padding-top:3rem;padding-bottom:3rem}
-  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}
+  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem}
   .hero-right{order:-1}
-  .hero-name{font-size:clamp(2rem,3.2vw,3rem)}
-  .photo-orbit{max-width:480px;transform:scale(.88)}
-  .photo-orbit .orbit-ring{--ring1:125px;--ring2:138px;--ring3:151px;--o1:184px;--o2:232px;--badge:38px;--badge-icon:22px}
-  .photo-wrap{width:190px;height:240px;border-radius:0}
+  .hero-name{font-size:clamp(2rem,3vw,2.8rem)}
+  .photo-orbit{transform:scale(.8)}
 
   .testimonial-deck-wrap{max-width:1040px;padding-bottom:0}
   .testimonial-deck{
