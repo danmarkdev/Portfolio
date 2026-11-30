@@ -2847,3 +2847,7 @@ body{background-color:#000000 !important}
     --badge-icon:clamp(17px, calc(var(--w) * .0251), 30px);
   }
 }
+
+.hero-bio{
+  color:#ffffff;
+}
