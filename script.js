@@ -146,7 +146,7 @@ var SFX = (function () {
 })();
 
 (function () {
-  var evts = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
+  var evts = ['pointerdown', 'pointerup', 'pointermove', 'mousemove', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown', 'scroll'];
   function unlock() {
     SFX.unlock();
     if (SFX.isRunning()) {
@@ -179,6 +179,11 @@ document.addEventListener('mouseout', function (e) {
 document.addEventListener('click', function (e) {
   var t = e.target && e.target.closest ? e.target.closest(SFX_SELECTOR) : null;
   if (t) SFX.click();
+});
+
+document.addEventListener('click', function (e) {
+  var t = e.target && e.target.closest ? e.target.closest('.edu-item, .edu-school, .edu-year') : null;
+  if (t) SFX.tick();
 });
 
 (function () {
