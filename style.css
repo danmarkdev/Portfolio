@@ -2955,3 +2955,7 @@ body{background-color:#000000 !important}
     color:#ffffff;
   }
 }
+
+.fb-icon img[alt="Netlify"]{
+  content:url("https://cdn.simpleicons.org/netlify");
+}
