@@ -2851,3 +2851,7 @@ body{background-color:#000000 !important}
 .hero-bio{
   color:#ffffff;
 }
+
+.hero-right:has(.orbit-item.is-active){
+  z-index:10;
+}
