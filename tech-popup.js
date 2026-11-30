@@ -30,10 +30,10 @@
     flex:1;
     min-width:0;
     display:flex;
-    flex-wrap:wrap;
+    flex-wrap:nowrap;
     align-items:center;
     justify-content:space-between;
-    gap:.3rem .6rem;
+    gap:.5rem;
   }
   .tp-body .tech-tip-name{
     font-family:var(--font-body);
@@ -41,19 +41,21 @@
     font-weight:700;
     color:#ffffff;
     white-space:nowrap;
+    flex-shrink:0;
   }
   .tp-body .tech-tip-tag{
     display:inline-block;
     flex-shrink:0;
+    margin-left:auto;
     font-family:var(--font-body);
-    font-size:.56rem;
+    font-size:.52rem;
     font-weight:700;
-    letter-spacing:.06em;
+    letter-spacing:.04em;
     color:#ffffff;
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.6);
     border-radius:0;
-    padding:.25rem .55rem;
+    padding:.25rem .45rem;
     white-space:nowrap;
   }
   .tp-body .tech-tip-desc{
@@ -68,7 +70,7 @@
   }
 
   .tech-icon-box .tech-tip.tp-body{
-    width:320px;
+    width:340px;
     max-width:calc(100vw - 24px);
     pointer-events:none;
     border-radius:0;
@@ -117,13 +119,18 @@
   }
   #techPopupCard.desk,
   #techPopupCard.desk.show{
-    width:320px;
+    width:340px;
     max-width:calc(100vw - 24px);
     transform:none;
     pointer-events:none;
   }
   #techPopupCard .tech-tip-name{font-size:1.05rem}
   #techPopupCard .tech-tip-desc{font-size:.9rem}
+
+  @media (max-width:420px){
+    .tp-body .tech-tip-tag{font-size:.48rem;padding:.22rem .35rem}
+    #techPopupCard .tech-tip-name{font-size:.95rem}
+  }
 
   .orbit-item .orbit-tip{display:none !important}
   `;
