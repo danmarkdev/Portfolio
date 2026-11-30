@@ -2809,14 +2809,15 @@ body{background-color:#000000 !important}
 @media(min-width:961px){
   .hero-grid{
     grid-template-columns:min(560px, calc(var(--w) * .441)) minmax(0,1fr);
-    column-gap:calc(min(391px, calc(var(--w) * .3278)) + clamp(15px, calc(var(--w) * .0218), 26px) - min(280px, calc(var(--w) * .2205)) + 16px);
+    gap:.5rem;
   }
-  .hero-right{order:-1}
+  .hero-right{order:-1;z-index:1}
+  .hero-left{position:relative;z-index:2}
   .hero-name{
     font-size:clamp(2rem, calc(var(--w) * .036), 2.7rem);
   }
   .hero-bio{
-    max-width:100%;
+    max-width:582px;
     font-size:clamp(14.5px, calc(var(--w) * .0138), 16.5px);
     line-height:1.8;
   }
@@ -2842,12 +2843,7 @@ body{background-color:#000000 !important}
     --ring3:min(231px, calc(var(--w) * .1936));
     --o1:min(271px, calc(var(--w) * .2272));
     --o2:min(331px, calc(var(--w) * .2775));
-    --o3:min(391px, calc(var(--w) * .3278));
     --badge:clamp(30px, calc(var(--w) * .0436), 52px);
     --badge-icon:clamp(17px, calc(var(--w) * .0251), 30px);
-  }
-  .orbit-item.orb-out:nth-child(even){
-    --radius:var(--o3);
-    --dur:88s;
   }
 }
