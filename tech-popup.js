@@ -2,14 +2,13 @@
   'use strict';
 
   var css = `
-  /* Shared card look (desktop tooltip + mobile card) */
   .tp-body{
-    background:#0d0d11;
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:14px;
+    background:#0a0a0d;
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:0;
     padding:.9rem 1rem 1rem;
     text-align:left;
-    box-shadow:0 14px 34px -8px rgba(0,0,0,.9);
+    box-shadow:0 14px 34px -8px rgba(0,0,0,.95);
   }
   .tp-body .tech-tip-head{
     display:flex;
@@ -20,9 +19,9 @@
   .tp-body .tech-tip-icon{
     width:32px;
     height:32px;
-    border-radius:8px;
+    border-radius:0;
     flex-shrink:0;
-    border:1px solid rgba(255,255,255,.18) !important;
+    border:1px solid rgba(255,255,255,.3) !important;
     background:#0a0b10 !important;
   }
   .tp-body .tech-tip-icon img,
@@ -52,9 +51,9 @@
     letter-spacing:.06em;
     color:#ffffff;
     background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.3);
-    border-radius:100px;
-    padding:.2rem .55rem;
+    border:1px solid rgba(255,255,255,.6);
+    border-radius:0;
+    padding:.25rem .55rem;
     white-space:nowrap;
   }
   .tp-body .tech-tip-desc{
@@ -64,18 +63,18 @@
     font-size:.85rem;
     font-weight:400;
     line-height:1.5;
-    color:var(--muted);
+    color:#ffffff;
     text-align:left;
   }
 
-  /* Desktop tooltip (above the icon) */
   .tech-icon-box .tech-tip.tp-body{
     width:320px;
     max-width:calc(100vw - 24px);
     pointer-events:none;
+    border-radius:0;
   }
+  .tech-icon-box .tech-tip.tp-body::after{display:none}
 
-  /* open click */
   .tech-icon-box.tip-open{z-index:60}
   .tech-icon-box.tip-open > .fb-icon{border-color:rgba(255,255,255,.85)}
   .tech-icon-box.tip-open .tech-tip{
@@ -87,28 +86,26 @@
     transform:translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0);
   }
 
-  /* only one popup at a time (no 2nd popup from hovering another icon) */
   .tech-icon-grid.has-open .tech-icon-box:not(.tip-open) .tech-tip{
     opacity:0 !important;
     visibility:hidden !important;
   }
 
-  /* Mobile / Touch: hide per-icon tooltips, use the single fixed card */
   @media (max-width:960px), (pointer:coarse){
     .tech-icon-box .tech-tip{display:none !important}
   }
 
-  /* Mobile card (fixed under the navbar) */
   #techPopupCard{
     position:fixed;
     top:5.6rem;
     left:50%;
     width:calc(100vw - 32px);
     max-width:480px;
-    z-index:999;
+    z-index:1100;
     opacity:0;
     visibility:hidden;
     pointer-events:none;
+    border-radius:0;
     transform:translateX(-50%) translateY(-8px);
     transition:opacity .2s ease, transform .2s ease, visibility .2s;
   }
@@ -118,33 +115,17 @@
     pointer-events:auto;
     transform:translateX(-50%) translateY(0);
   }
+  #techPopupCard.desk,
+  #techPopupCard.desk.show{
+    width:320px;
+    max-width:calc(100vw - 24px);
+    transform:none;
+    pointer-events:none;
+  }
   #techPopupCard .tech-tip-name{font-size:1.05rem}
   #techPopupCard .tech-tip-desc{font-size:.9rem}
 
-  /* Orbit icons popup (hero) - same full card as the tech stacks */
-  .orbit-tip.tp-body{
-    display:block;
-    width:320px;
-    max-width:calc(100vw - 24px);
-    padding:.9rem 1rem 1rem;
-    border-radius:14px;
-    text-align:left;
-  }
-  .orbit-tip.tp-body .tech-tip-icon{
-    width:32px;
-    height:32px;
-    border-radius:8px;
-    border:1px solid rgba(255,255,255,.18) !important;
-    background:#0a0b10 !important;
-    box-shadow:none !important;
-  }
-  .orbit-tip.tp-body .tech-tip-icon img,
-  .orbit-tip.tp-body .tech-tip-icon svg{width:20px;height:20px}
-
-  /* Mobile / Touch: orbit icons use the single fixed card too */
-  @media (max-width:960px), (pointer:coarse){
-    .orbit-item .orbit-tip{display:none !important}
-  }
+  .orbit-item .orbit-tip{display:none !important}
   `;
   var st = document.createElement('style');
   st.id = 'tech-popup-css';
@@ -208,6 +189,30 @@
   document.body.appendChild(card);
 
   var openBox = null;
+  var orbitCard = false;
+  var activeOrbit = null;
+
+  function setMobileCard() {
+    card.classList.remove('desk');
+    card.style.left = '';
+    card.style.top = '';
+  }
+
+  function positionDeskCard(anchor) {
+    var r = anchor.getBoundingClientRect();
+    var w = card.offsetWidth;
+    var h = card.offsetHeight;
+    var vw = document.documentElement.clientWidth;
+    var margin = 12;
+    var minLeft = margin + 250;
+    var left = r.left + r.width / 2 - w / 2;
+    if (left < minLeft) left = minLeft;
+    if (left + w > vw - margin) left = vw - margin - w;
+    var top = r.top - h - 12;
+    if (top < margin) top = r.bottom + 12;
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+  }
 
   function place(box) {
     var tip = box.querySelector('.tech-tip');
@@ -244,16 +249,16 @@
     if (openBox && openBox !== box) openBox.classList.remove('tip-open');
     openBox = box;
     orbitCard = false;
+    activeOrbit = null;
     box.classList.add('tip-open');
     if (grid) grid.classList.add('has-open');
 
     if (isMobile()) {
-      
       var tip = box.querySelector('.tech-tip');
       if (tip) card.innerHTML = tip.innerHTML;
+      setMobileCard();
       card.classList.add('show');
     } else {
-      
       card.classList.remove('show');
       place(box);
     }
@@ -274,7 +279,7 @@
     box.addEventListener('mouseenter', function () {
       if (!isMobile()) place(box);
     });
-    
+
     box.addEventListener('click', function (e) {
       e.stopPropagation();
       toggle(box);
@@ -313,9 +318,13 @@
     if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     if (openBox && !isMobile()) place(openBox);
+    if (orbitCard && activeOrbit && !isMobile()) positionDeskCard(activeOrbit);
   });
   window.addEventListener('orientationchange', function () {
-    setTimeout(function () { if (openBox && !isMobile()) place(openBox); }, 200);
+    setTimeout(function () {
+      if (openBox && !isMobile()) place(openBox);
+      if (orbitCard && activeOrbit && !isMobile()) positionDeskCard(activeOrbit);
+    }, 200);
   });
 
   var techTips = {};
@@ -326,31 +335,32 @@
   });
 
   var orbitItems = Array.prototype.slice.call(document.querySelectorAll('#photoOrbit .orbit-item'));
-  var orbitCard = false;
 
   orbitItems.forEach(function (it) {
-    var html = techTips[it.getAttribute('data-name')];
-    it.__tpHtml = html || '';
-    var tip = it.querySelector('.orbit-tip');
-    if (tip && html) {
-      tip.innerHTML = html;
-      tip.classList.add('tp-body');
-    }
+    it.__tpHtml = techTips[it.getAttribute('data-name')] || '';
   });
 
   function syncOrbitCard() {
     var act = document.querySelector('#photoOrbit .orbit-item.is-active');
     if (act) {
-      closeTip(); 
-      if (isMobile() && act.__tpHtml) {
-        
+      closeTip();
+      if (act.__tpHtml) {
         card.innerHTML = act.__tpHtml;
-        card.classList.add('show');
         orbitCard = true;
+        activeOrbit = act.querySelector('.stack-badge') || act;
+        if (isMobile()) {
+          setMobileCard();
+          card.classList.add('show');
+        } else {
+          card.classList.add('desk');
+          card.classList.add('show');
+          positionDeskCard(activeOrbit);
+        }
       }
     } else if (orbitCard) {
       card.classList.remove('show');
       orbitCard = false;
+      activeOrbit = null;
     }
   }
   if ('MutationObserver' in window) {
@@ -367,6 +377,8 @@
     var r = act.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) {
       document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      return;
     }
+    if (!isMobile() && activeOrbit) positionDeskCard(activeOrbit);
   }, { passive: true });
 })();
