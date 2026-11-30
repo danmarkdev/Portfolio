@@ -139,6 +139,14 @@
   var mq = window.matchMedia('(max-width:960px), (pointer:coarse)');
   function isMobile() { return mq.matches; }
 
+  function leftBound() {
+    var margin = 12;
+    if (isMobile()) return margin;
+    var h = document.getElementById('header');
+    var w = h ? h.getBoundingClientRect().right : 250;
+    return w + margin;
+  }
+
   var DESCRIPTIONS = {
     'HTML5': 'The standard markup language that structures web pages, defining headings, text, images, links, and forms.',
     'CSS3': 'Styles and lays out web pages, controlling colors, fonts, spacing, animations, and responsive design across screen sizes.',
@@ -204,7 +212,7 @@
     var h = card.offsetHeight;
     var vw = document.documentElement.clientWidth;
     var margin = 12;
-    var minLeft = margin + 250;
+    var minLeft = leftBound();
     var left = r.left + r.width / 2 - w / 2;
     if (left < minLeft) left = minLeft;
     if (left + w > vw - margin) left = vw - margin - w;
@@ -226,6 +234,7 @@
     var tipW = tip.offsetWidth;
     var vw = document.documentElement.clientWidth;
     var margin = 12;
+    var lb = leftBound();
 
     if (r.top < tipH + 16 + 90) box.classList.add('tip-flip');
 
@@ -233,7 +242,7 @@
     var left = cx - tipW / 2;
     var right = cx + tipW / 2;
     var shift = 0;
-    if (left < margin) shift = margin - left;
+    if (left < lb) shift = lb - left;
     else if (right > vw - margin) shift = (vw - margin) - right;
     box.style.setProperty('--tip-shift', shift + 'px');
   }
