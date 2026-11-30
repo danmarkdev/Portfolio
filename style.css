@@ -3489,3 +3489,36 @@ html body .btn-primary:hover{
   .cert-info h4{font-size:.78rem;margin-bottom:.1rem}
   .cert-info p{font-size:.68rem}
 }
+
+@media(min-width:961px){
+  .hero-left,
+  .hero-left.reveal,
+  .hero-left.reveal.visible{
+    position:relative !important;
+    z-index:50 !important;
+    pointer-events:none !important;
+  }
+
+  .hero-left .hero-actions a{
+    pointer-events:auto !important;
+  }
+
+  .hero-right,
+  .hero-right.reveal,
+  .hero-right.reveal.visible{
+    position:relative !important;
+    z-index:1 !important;
+  }
+
+  .photo-orbit,
+  .orbit-ring{
+    z-index:auto !important;
+  }
+
+  .photo-orbit .orbit-item,
+  .photo-orbit .orbit-item.is-active,
+  .photo-orbit .orbit-item.is-active .orbit-counter,
+  .photo-orbit .orbit-item .orbit-counter{
+    z-index:1 !important;
+  }
+}
