@@ -2809,14 +2809,14 @@ body{background-color:#000000 !important}
 @media(min-width:961px){
   .hero-grid{
     grid-template-columns:min(560px, calc(var(--w) * .441)) minmax(0,1fr);
-    gap:.5rem;
+    column-gap:calc(min(391px, calc(var(--w) * .3278)) + clamp(15px, calc(var(--w) * .0218), 26px) - min(280px, calc(var(--w) * .2205)) + 16px);
   }
   .hero-right{order:-1}
   .hero-name{
     font-size:clamp(2rem, calc(var(--w) * .036), 2.7rem);
   }
   .hero-bio{
-    max-width:582px;
+    max-width:100%;
     font-size:clamp(14.5px, calc(var(--w) * .0138), 16.5px);
     line-height:1.8;
   }
@@ -2824,7 +2824,7 @@ body{background-color:#000000 !important}
   .btn-outline{
     padding:.8rem 1.75rem;
     font-size:.85rem;
-    border-radius:2px;
+    border-radius:10px;
   }
   .photo-orbit{
     max-width:none;
@@ -2849,12 +2849,5 @@ body{background-color:#000000 !important}
   .orbit-item.orb-out:nth-child(even){
     --radius:var(--o3);
     --dur:88s;
-  }
-  .stack-badge,
-  .stack-badge > .fb-icon{
-    border-radius:0;
-  }
-  .stack-badge{
-    border-color:rgba(255,255,255,.5);
   }
 }
