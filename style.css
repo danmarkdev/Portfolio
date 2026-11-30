@@ -2670,3 +2670,38 @@ html,body{overflow-x:clip;max-width:100%}
 :root{--bg:#000000}
 html,
 body{background-color:#000000 !important}
+
+@media(min-width:961px){
+  .hero-grid{
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:2.5rem;
+  }
+
+  .photo-orbit{
+    transform:none;
+    max-width:440px;
+  }
+
+  .photo-wrap{
+    width:238px;
+    height:295px;
+  }
+
+  .orbit-ring{
+    --ring1:148px;
+    --ring2:180px;
+    --ring3:212px;
+    --o1:247px;
+    --o2:309px;
+    --badge:46px;
+    --badge-icon:26px;
+  }
+}
+
+@media(min-width:1200px){
+  .hero-name{font-size:2.8rem}
+}
+
+@media(min-width:961px) and (max-width:1199px){
+  .photo-orbit{transform:scale(.8)}
+}
