@@ -1137,6 +1137,7 @@ function adjustAllTechTips(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var w = 0;
   var h = 0;
+  var side = 0;
   var offsetZ = 0;
   var frame = 0;
   var focusTicking = false;
@@ -1150,6 +1151,8 @@ function adjustAllTechTips(){
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth;
     h = window.innerHeight;
+    var hd = document.getElementById('header');
+    side = desktop.matches && hd ? hd.offsetWidth : 0;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1159,14 +1162,7 @@ function adjustAllTechTips(){
   function draw() {
     ctx.clearRect(0, 0, w, h);
     var cy = h * 0.5;
-    var vx = w * 0.5;
-    var glow = ctx.createRadialGradient(vx, cy, 10, vx, cy, Math.max(w, h) * 0.65);
-    glow.addColorStop(0, 'rgba(255,255,255,0.08)');
-    glow.addColorStop(0.4, 'rgba(160,180,220,0.03)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
+    var vx = side + (w - side) * 0.5;
     var cols = 32;
     var spread = w * 2.2;
     ctx.lineWidth = 1;
