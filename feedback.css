@@ -22,20 +22,20 @@
 .fb-open:active{transform:none}
 .fb-open svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 
-.fb-wrap{width:min(1180px,92%);margin:0 auto}
+.fb-wrap{width:calc(100% - 2.75rem);max-width:1180px;margin:0 auto}
 
 .fb-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:20px;
+  gap:1.2rem;
 }
 
 .fb-card{
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:20px;
-  padding:22px;
+  gap:14px;
+  padding:20px 20px 16px;
   background:transparent;
   border:1px solid rgba(255,255,255,.2);
   border-radius:0;
@@ -46,8 +46,8 @@
 
 .fb-card-top{display:flex;align-items:center;gap:12px}
 .fb-avatar{
-  width:42px;
-  height:42px;
+  width:38px;
+  height:38px;
   flex-shrink:0;
   display:flex;
   align-items:center;
@@ -88,8 +88,8 @@
   flex:1;
   color:#e3e5ee;
   font-family:var(--font-body);
-  font-size:.92rem;
-  line-height:1.6;
+  font-size:.9rem;
+  line-height:1.5;
   text-align:justify;
   text-justify:inter-word;
   overflow-wrap:anywhere;
@@ -100,7 +100,7 @@
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding-top:14px;
+  padding-top:12px;
   border-top:1px solid rgba(255,255,255,.1);
 }
 .fb-date{color:#ffffff;font-family:var(--font-body);font-size:.78rem}
@@ -108,7 +108,7 @@
   display:inline-flex;
   align-items:center;
   gap:7px;
-  padding:.32rem .7rem;
+  padding:.2rem .7rem;
   background:transparent;
   color:#ffffff;
   border:1px solid rgba(255,255,255,.3);
