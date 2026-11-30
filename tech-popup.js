@@ -69,33 +69,11 @@
     text-align:left;
   }
 
-  .tech-icon-box .tech-tip.tp-body{
-    width:340px;
-    max-width:calc(100vw - 24px);
-    pointer-events:none;
-    border-radius:0;
-  }
-  .tech-icon-box .tech-tip.tp-body::after{display:none}
+  .tech-icon-box .tech-tip{display:none !important}
+  .orbit-item .orbit-tip{display:none !important}
 
   .tech-icon-box.tip-open{z-index:60}
   .tech-icon-box.tip-open > .fb-icon{border-color:rgba(255,255,255,.85)}
-  .tech-icon-box.tip-open .tech-tip{
-    opacity:1;
-    visibility:visible;
-    transform:translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0);
-  }
-  .tech-icon-box.tip-flip.tip-open .tech-tip{
-    transform:translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0);
-  }
-
-  .tech-icon-grid.has-open .tech-icon-box:not(.tip-open) .tech-tip{
-    opacity:0 !important;
-    visibility:hidden !important;
-  }
-
-  @media (max-width:960px), (pointer:coarse){
-    .tech-icon-box .tech-tip{display:none !important}
-  }
 
   #techPopupCard{
     position:fixed;
@@ -109,7 +87,7 @@
     pointer-events:none;
     border-radius:0;
     transform:translateX(-50%) translateY(-8px);
-    transition:opacity .2s ease, transform .2s ease, visibility .2s;
+    transition:opacity .15s ease, visibility .15s;
   }
   #techPopupCard.show{
     opacity:1;
@@ -131,15 +109,12 @@
     .tp-body .tech-tip-tag{font-size:.48rem;padding:.22rem .35rem}
     #techPopupCard .tech-tip-name{font-size:.95rem}
   }
-
-  .orbit-item .orbit-tip{display:none !important}
   `;
   var st = document.createElement('style');
   st.id = 'tech-popup-css';
   st.textContent = css;
   document.head.appendChild(st);
 
-  var grid = document.querySelector('.tech-icon-grid');
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.tech-icon-box'));
   if (!boxes.length) return;
 
@@ -188,9 +163,6 @@
   };
 
   boxes.forEach(function (box) {
-    var tip = box.querySelector('.tech-tip');
-    if (tip) tip.classList.add('tp-body');
-
     var nm = box.querySelector('.tech-tip-name');
     var ds = box.querySelector('.tech-tip-desc');
     var key = nm ? nm.textContent.trim() : '';
@@ -204,8 +176,8 @@
   document.body.appendChild(card);
 
   var openBox = null;
+  var anchorEl = null;
   var orbitCard = false;
-  var activeOrbit = null;
 
   function setMobileCard() {
     card.classList.remove('desk');
@@ -221,63 +193,49 @@
     var margin = 12;
     var minLeft = leftBound();
     var left = r.left + r.width / 2 - w / 2;
-    if (left < minLeft) left = minLeft;
     if (left + w > vw - margin) left = vw - margin - w;
+    if (left < minLeft) left = minLeft;
     var top = r.top - h - 12;
     if (top < margin) top = r.bottom + 12;
     card.style.left = left + 'px';
     card.style.top = top + 'px';
   }
 
-  function place(box) {
+  function showCard(html, anchor) {
+    card.innerHTML = html;
+    anchorEl = anchor;
+    if (isMobile()) {
+      setMobileCard();
+      card.classList.add('show');
+    } else {
+      card.classList.add('desk');
+      card.classList.add('show');
+      positionDeskCard(anchor);
+    }
+  }
+
+  function hideCard() {
+    card.classList.remove('show');
+    anchorEl = null;
+  }
+
+  function tipHtml(box) {
     var tip = box.querySelector('.tech-tip');
-    if (!tip) return;
-
-    box.classList.remove('tip-flip');
-    box.style.setProperty('--tip-shift', '0px');
-
-    var r = box.getBoundingClientRect();
-    var tipH = tip.offsetHeight;
-    var tipW = tip.offsetWidth;
-    var vw = document.documentElement.clientWidth;
-    var margin = 12;
-    var lb = leftBound();
-
-    if (r.top < tipH + 16 + 90) box.classList.add('tip-flip');
-
-    var cx = r.left + r.width / 2;
-    var left = cx - tipW / 2;
-    var right = cx + tipW / 2;
-    var shift = 0;
-    if (left < lb) shift = lb - left;
-    else if (right > vw - margin) shift = (vw - margin) - right;
-    box.style.setProperty('--tip-shift', shift + 'px');
+    return tip ? tip.innerHTML : '';
   }
 
   function closeTip() {
     if (openBox) openBox.classList.remove('tip-open');
     openBox = null;
-    card.classList.remove('show');
-    if (grid) grid.classList.remove('has-open');
+    hideCard();
   }
 
   function openTip(box) {
     if (openBox && openBox !== box) openBox.classList.remove('tip-open');
     openBox = box;
     orbitCard = false;
-    activeOrbit = null;
     box.classList.add('tip-open');
-    if (grid) grid.classList.add('has-open');
-
-    if (isMobile()) {
-      var tip = box.querySelector('.tech-tip');
-      if (tip) card.innerHTML = tip.innerHTML;
-      setMobileCard();
-      card.classList.add('show');
-    } else {
-      card.classList.remove('show');
-      place(box);
-    }
+    showCard(tipHtml(box), box);
   }
 
   function toggle(box) {
@@ -293,7 +251,14 @@
     if (nameEl) box.setAttribute('aria-label', nameEl.textContent.trim());
 
     box.addEventListener('mouseenter', function () {
-      if (!isMobile()) place(box);
+      if (isMobile() || openBox) return;
+      orbitCard = false;
+      showCard(tipHtml(box), box);
+    });
+
+    box.addEventListener('mouseleave', function () {
+      if (isMobile() || openBox) return;
+      hideCard();
     });
 
     box.addEventListener('click', function (e) {
@@ -319,12 +284,6 @@
     if (e.key === 'Escape') closeTip();
   });
 
-  window.addEventListener('scroll', function () {
-    if (!openBox) return;
-    var r = openBox.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) closeTip();
-  }, { passive: true });
-
   function onModeChange() { closeTip(); }
   if (mq.addEventListener) mq.addEventListener('change', onModeChange);
   else if (mq.addListener) mq.addListener(onModeChange);
@@ -333,13 +292,11 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
-    if (openBox && !isMobile()) place(openBox);
-    if (orbitCard && activeOrbit && !isMobile()) positionDeskCard(activeOrbit);
+    if (anchorEl && !isMobile()) positionDeskCard(anchorEl);
   });
   window.addEventListener('orientationchange', function () {
     setTimeout(function () {
-      if (openBox && !isMobile()) place(openBox);
-      if (orbitCard && activeOrbit && !isMobile()) positionDeskCard(activeOrbit);
+      if (anchorEl && !isMobile()) positionDeskCard(anchorEl);
     }, 200);
   });
 
@@ -359,24 +316,17 @@
   function syncOrbitCard() {
     var act = document.querySelector('#photoOrbit .orbit-item.is-active');
     if (act) {
-      closeTip();
+      if (openBox) {
+        openBox.classList.remove('tip-open');
+        openBox = null;
+      }
       if (act.__tpHtml) {
-        card.innerHTML = act.__tpHtml;
         orbitCard = true;
-        activeOrbit = act.querySelector('.stack-badge') || act;
-        if (isMobile()) {
-          setMobileCard();
-          card.classList.add('show');
-        } else {
-          card.classList.add('desk');
-          card.classList.add('show');
-          positionDeskCard(activeOrbit);
-        }
+        showCard(act.__tpHtml, act.querySelector('.stack-badge') || act);
       }
     } else if (orbitCard) {
-      card.classList.remove('show');
+      hideCard();
       orbitCard = false;
-      activeOrbit = null;
     }
   }
   if ('MutationObserver' in window) {
@@ -387,14 +337,16 @@
   }
 
   window.addEventListener('scroll', function () {
-    if (!orbitCard) return;
-    var act = document.querySelector('#photoOrbit .orbit-item.is-active');
-    if (!act) return;
-    var r = act.getBoundingClientRect();
+    if (!anchorEl) return;
+    var r = anchorEl.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) {
-      document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      if (orbitCard) {
+        document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      } else {
+        closeTip();
+      }
       return;
     }
-    if (!isMobile() && activeOrbit) positionDeskCard(activeOrbit);
+    if (!isMobile()) positionDeskCard(anchorEl);
   }, { passive: true });
 })();
