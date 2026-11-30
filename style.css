@@ -3166,49 +3166,44 @@ body{background-color:#000000 !important}
     isolation:isolate !important;
   }
 
-  .hero-left,
-  .hero-left.reveal,
-  .hero-left.reveal.visible{
-    position:static !important;
-    z-index:auto !important;
-    transform:none !important;
-  }
-
   .hero-right,
   .hero-right.reveal,
   .hero-right.reveal.visible{
     position:relative !important;
-    z-index:50 !important;
-    transform:none !important;
+    z-index:1 !important;
     isolation:isolate !important;
+    transform:none !important;
   }
 
-  .photo-orbit,
-  .orbit-ring{
-    position:relative;
-    z-index:auto !important;
-    isolation:auto !important;
+  .hero-left,
+  .hero-left.reveal,
+  .hero-left.reveal.visible{
+    position:relative !important;
+    z-index:100 !important;
+    transform:none !important;
+    pointer-events:none !important;
   }
 
-  .orbit-ring{
-    position:absolute;
+  .hero-left .hero-name,
+  .hero-left .hero-bio{
+    pointer-events:none !important;
   }
 
-  .photo-orbit .orbit-item{
+  .hero-left .hero-actions{
+    pointer-events:none !important;
+  }
+
+  .hero-left .hero-actions a{
+    pointer-events:auto !important;
+  }
+
+  .photo-orbit .orbit-item,
+  .photo-orbit .orbit-item.is-active,
+  .photo-orbit .orbit-item.is-active .orbit-counter{
     z-index:5 !important;
   }
 
-  .photo-orbit .orbit-item.is-active,
-  .photo-orbit .orbit-item.is-active .orbit-counter{
-    z-index:9999 !important;
-  }
-
-  .photo-orbit .orbit-item.is-active .stack-badge{
-    background:#0c0c11 !important;
-    border-color:#ffffff !important;
-  }
-
   .photo-orbit .orbit-item.is-active .orbit-tip{
-    z-index:10000 !important;
+    z-index:6 !important;
   }
 }
