@@ -1134,6 +1134,9 @@ function adjustAllTechTips(){
 })();
 
 (function () {
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
   var css = [
     '.sf-top{position:fixed;top:0;left:250px;right:0;height:210px;z-index:900;pointer-events:none;opacity:0}',
     '.sf-top i,.sf-top b{position:absolute;top:0;left:0;right:0;bottom:0;display:block}',
@@ -1143,10 +1146,18 @@ function adjustAllTechTips(){
     '.sf-top i:nth-child(4){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 5%,transparent 40%);mask-image:linear-gradient(to bottom,#000 0%,#000 5%,transparent 40%)}',
     '.sf-top b{background:linear-gradient(to bottom,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 100%)}',
     '@media(max-width:960px){.sf-top{left:0;top:64px;height:150px}}'
-  ].join('');
+  ];
+
+  if (!reduce) {
+    css.push(
+      '.reveal{filter:blur(8px);transition:opacity .65s ease,transform .65s ease,filter .65s ease}',
+      '.reveal.sf-up:not(.visible){transform:translateY(-18px)}',
+      '.reveal.visible{filter:none}'
+    );
+  }
 
   var st = document.createElement('style');
-  st.textContent = css;
+  st.textContent = css.join('');
   document.head.appendChild(st);
 
   var wrap = document.createElement('div');
@@ -1173,4 +1184,21 @@ function adjustAllTechTips(){
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);
   update();
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target;
+        if (e.isIntersecting) {
+          el.classList.remove('sf-up');
+          el.classList.add('visible');
+        } else {
+          el.classList.toggle('sf-up', e.boundingClientRect.top < 0);
+          el.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '-40px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
 })();
