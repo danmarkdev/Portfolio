@@ -3522,3 +3522,7 @@ html body .btn-primary:hover{
     z-index:1 !important;
   }
 }
+
+.edu-dot{
+  border-radius:0;
+}
