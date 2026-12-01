@@ -1,6 +1,6 @@
 (function () {
   var PROJECTS = {
-    
+
     'Clinic Compliance & Records Management System': {
       kicker: '// CAPSTONE SYSTEM',
       badge: 'LIVE DEPLOYMENT',
@@ -142,7 +142,7 @@
   });
 
   var X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
-  var ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  var ARROW_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 
   var pmStyle = document.createElement('style');
   pmStyle.textContent =
@@ -213,7 +213,7 @@
     elKicker.textContent = d.kicker;
     elBadge.textContent = d.badge;
     elBadge.classList.toggle('is-private', !!isPrivate);
-    
+
     elTitle.textContent = cardTitle || d.name;
     if (d.name && norm(d.name) !== norm(cardTitle)) {
       elName.textContent = d.name;
@@ -254,11 +254,10 @@
     elVisit.classList.remove('is-disabled');
     elVisit.removeAttribute('aria-disabled');
     if (isPrivate) {
-      
       elVisit.setAttribute('href', 'contact.html');
       elVisit.removeAttribute('target');
       elVisit.innerHTML = 'Inquire About ' + (d.name || cardTitle) + ' ' + ARROW_ICON;
-    } else { 
+    } else {
       elVisit.setAttribute('href', href);
       elVisit.setAttribute('target', '_blank');
       elVisit.innerHTML = (d.visitLabel || 'Visit Live Site') + ' ' + ARROW_ICON;
@@ -314,7 +313,3 @@
     openOverlay(card);
   }, true);
 })();
-
-var ARROW_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-
-var ARROW_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
