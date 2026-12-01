@@ -274,3 +274,39 @@ body.pm-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .pm-overlay,.pm-wrap{transition:none}
 }
+
+.pm-x,
+.pm-close,
+.pm-visit,
+.pm-badge,
+.pm-shot,
+.pm-chip{
+  border-radius:0;
+}
+
+.pm-x{
+  width:36px;
+  height:36px;
+  border:1px solid rgba(255,255,255,.45);
+}
+.pm-x svg{stroke-linecap:square}
+
+.pm-visit{
+  background:#ffffff;
+  color:#050507;
+  border:1px solid #ffffff;
+}
+.pm-visit svg{
+  width:16px;
+  height:16px;
+  stroke:#050507;
+  stroke-width:2;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.pm-visit.is-disabled{border-radius:0}
+
+@media(min-width:961px){
+  .pm-x{width:36px;height:36px}
+}
