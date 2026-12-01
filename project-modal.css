@@ -310,3 +310,54 @@ body.pm-open{overflow:hidden}
 @media(min-width:961px){
   .pm-x{width:36px;height:36px}
 }
+
+.pm-visit svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+  stroke:#050507;
+  fill:none;
+}
+
+.pm-overlay,
+.pm-title,
+.pm-intro,
+.pm-list li,
+.pm-close,
+.pm-visit{
+  font-family:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+.pm-title{
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+
+.pm-kicker,
+.pm-badge,
+.pm-h,
+.pm-chip,
+.pm-name{
+  font-family:'JetBrains Mono',monospace;
+}
+
+.pm-h{
+  font-weight:700;
+  letter-spacing:.12em;
+  color:rgba(255,255,255,.65);
+}
+
+.pm-list strong{
+  font-weight:700;
+}
+
+.pm-list li,
+.pm-intro{
+  color:rgba(255,255,255,.88);
+}
+
+.pm-close,
+.pm-visit{
+  font-weight:700;
+  letter-spacing:0;
+}
