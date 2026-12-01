@@ -79,7 +79,7 @@
       badge: 'LIVE DEPLOYMENT',
       image: 'Projects/DanIoPing.png',
       name: 'DanIoPing',
-      visitLabel: 'View Live Dashboard',
+      visitLabel: 'View Live Sentinel Dashboard',
       intro: 'An automated keep-alive system built with Node.js and GitHub Actions. DanIoPing sends a scheduled health-check to the Supabase PostgreSQL database behind the portfolio\u2019s Community Feedback section through PostgREST, so the free-tier project never auto-pauses from inactivity.',
       points: [
         ['Prevents Free-Tier Auto-Pause:', 'A daily GitHub Actions job queries the feedback table so Supabase never reaches its 7-day inactivity limit and the feedback wall stays online.'],
