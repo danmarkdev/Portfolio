@@ -3537,3 +3537,26 @@ html body .btn-primary:hover{
     border-bottom:0 !important;
   }
 }
+
+@media(max-width:960px){
+  #testimonials .testimonial-deck{
+    position:relative !important;
+  }
+  #testimonials .testimonial-deck::before,
+  #testimonials .testimonial-deck::after{
+    content:"";
+    position:absolute;
+    left:-1px;
+    right:-1px;
+    height:1px;
+    background:rgba(255,255,255,.25);
+    z-index:50;
+    pointer-events:none;
+  }
+  #testimonials .testimonial-deck::before{
+    top:-1px;
+  }
+  #testimonials .testimonial-deck::after{
+    bottom:-1px;
+  }
+}
