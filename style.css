@@ -3526,3 +3526,12 @@ html body .btn-primary:hover{
 .edu-dot{
   border-radius:0;
 }
+
+@media(max-width:960px){
+  .testimonial-deck{
+    border-top:0 !important;
+  }
+  .testimonial-deck .testi-card:first-child{
+    border-top:1px solid rgba(255,255,255,.25) !important;
+  }
+}
