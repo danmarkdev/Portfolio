@@ -3540,23 +3540,14 @@ html body .btn-primary:hover{
 
 @media(max-width:960px){
   #testimonials .testimonial-deck{
-    position:relative !important;
+    border:0 !important;
+    border-left:1px solid rgba(255,255,255,.25) !important;
+    border-right:1px solid rgba(255,255,255,.25) !important;
   }
-  #testimonials .testimonial-deck::before,
-  #testimonials .testimonial-deck::after{
-    content:"";
-    position:absolute;
-    left:-1px;
-    right:-1px;
-    height:1px;
-    background:rgba(255,255,255,.25);
-    z-index:50;
-    pointer-events:none;
+  #testimonials .testimonial-deck .testi-card:first-child{
+    border-top:1px solid rgba(255,255,255,.25) !important;
   }
-  #testimonials .testimonial-deck::before{
-    top:-1px;
-  }
-  #testimonials .testimonial-deck::after{
-    bottom:-1px;
+  #testimonials .testimonial-deck .testi-card:last-child{
+    border-bottom:1px solid rgba(255,255,255,.25) !important;
   }
 }
