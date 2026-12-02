@@ -3528,10 +3528,12 @@ html body .btn-primary:hover{
 }
 
 @media(max-width:960px){
-  .testimonial-deck{
-    border-top:0 !important;
-  }
-  .testimonial-deck .testi-card:first-child{
+  #testimonials .testimonial-deck-wrap{
     border-top:1px solid rgba(255,255,255,.25) !important;
+    border-bottom:1px solid rgba(255,255,255,.25) !important;
+  }
+  #testimonials .testimonial-deck{
+    border-top:0 !important;
+    border-bottom:0 !important;
   }
 }
