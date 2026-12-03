@@ -27,6 +27,7 @@
 .fb-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:1fr; /* every row = height of the tallest card, so Benedict's card matches Danmark's */
   gap:1.2rem;
 }
 
