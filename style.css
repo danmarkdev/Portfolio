@@ -3652,3 +3652,10 @@ html body .hero-actions .btn-outline svg{
     border-radius:0 !important;
   }
 }
+
+@media(min-width:961px){
+  #nav a,
+  #nav a:visited{
+    color:#ffffff;
+  }
+}
