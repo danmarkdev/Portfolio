@@ -77,7 +77,7 @@
     'Automated Cloud Database Keep-Alive System': {
       kicker: '// DEVOPS & AUTOMATION',
       badge: 'LIVE DEPLOYMENT',
-      image: 'Projects/DanIoPing.png',
+      image: 'Projects/Bot.png',
       name: 'DanIoPing',
       visitLabel: 'View Live Sentinel Dashboard',
       intro: 'An automated keep-alive system built with Node.js and GitHub Actions. DanIoPing sends a scheduled health-check to the Supabase PostgreSQL database behind the portfolio\u2019s Community Feedback section through PostgREST, so the free-tier project never auto-pauses from inactivity.',
