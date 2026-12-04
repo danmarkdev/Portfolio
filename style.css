@@ -3626,3 +3626,25 @@ html body .hero-actions .btn-outline svg{
     font-size:.76rem;
   }
 }
+
+@media (max-width:768px){
+  .hero-actions{
+    flex-direction:column;
+    justify-content:center;
+    align-items:stretch;
+    width:100%;
+    max-width:none;
+    gap:.75rem;
+  }
+  html body .hero-actions .btn-primary,
+  html body .hero-actions .btn-outline{
+    flex:none;
+    width:100%;
+    justify-content:center;
+    text-align:center;
+    padding:.85rem 1rem;
+    font-size:.85rem;
+    font-weight:700;
+    border-radius:0 !important;
+  }
+}
