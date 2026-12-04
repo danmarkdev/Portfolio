@@ -3551,3 +3551,78 @@ html body .btn-primary:hover{
     border-bottom:1px solid rgba(255,255,255,.25) !important;
   }
 }
+
+.hero-actions{
+  display:flex;
+  gap:1rem;
+}
+html body .hero-actions .btn-primary,
+html body .hero-actions .btn-outline{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.85rem 1.8rem;
+  font-size:.92rem;
+  white-space:nowrap;
+  border-radius:0 !important;
+  text-decoration:none;
+}
+html body .hero-actions .btn-primary{
+  font-weight:700;
+  border:none !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.5) !important;
+}
+html body .hero-actions .btn-outline{
+  font-weight:600;
+  background:#121319;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:none;
+  transition:all .25s ease;
+}
+html body .hero-actions .btn-outline:hover{
+  background:#181922;
+  border-color:rgba(255,255,255,.6);
+  color:#ffffff;
+  transform:translateY(-2px);
+  box-shadow:none;
+}
+html body .hero-actions .btn-primary svg,
+html body .hero-actions .btn-outline svg{
+  width:.85rem;
+  height:.85rem;
+  flex-shrink:0;
+  margin:0;
+}
+@media (max-width:768px){
+  .hero-actions{
+    flex-direction:row;
+    justify-content:center;
+    align-items:stretch;
+    width:100%;
+    max-width:none;
+    gap:.5rem;
+  }
+  html body .hero-actions .btn-primary,
+  html body .hero-actions .btn-outline{
+    flex:1;
+    justify-content:center;
+    text-align:center;
+    padding:.6rem .4rem;
+    font-size:.76rem;
+    font-weight:700;
+    border-radius:0 !important;
+  }
+}
+@media (max-width:480px){
+  .hero-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  html body .hero-actions .btn-primary,
+  html body .hero-actions .btn-outline{
+    flex:none;
+    width:100%;
+    font-size:.76rem;
+  }
+}
