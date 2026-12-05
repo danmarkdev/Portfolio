@@ -3743,3 +3743,13 @@ body::after{
     background-image:radial-gradient(closest-side,rgba(255,255,255,.035),transparent) !important;
   }
 }
+
+section#feedback.feedback-section{
+  scroll-margin-top:4rem;
+}
+
+@media(max-width:960px){
+  section#feedback.feedback-section{
+    scroll-margin-top:calc(var(--nav-h) + 1.5rem);
+  }
+}
