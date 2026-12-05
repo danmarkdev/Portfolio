@@ -3659,3 +3659,28 @@ html body .hero-actions .btn-outline svg{
     color:#ffffff;
   }
 }
+
+body{background:#000}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
+  mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.07),transparent 60%);
+}
