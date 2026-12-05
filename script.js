@@ -1168,8 +1168,18 @@ function adjustAllTechTips(){
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 })();
 
-document.addEventListener('pointermove',function(e){
-  var s=document.documentElement.style;
-  s.setProperty('--mx',e.clientX+'px');
-  s.setProperty('--my',e.clientY+'px');
-});
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var root = document.documentElement;
+  var raf = 0, x = 0, y = 0;
+  document.addEventListener('pointermove', function (e) {
+    x = e.clientX;
+    y = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      root.style.setProperty('--mx', x + 'px');
+      root.style.setProperty('--my', y + 'px');
+    });
+  }, { passive: true });
+})();
