@@ -1,12 +1,12 @@
 .feedback-section{padding-top:0;padding-bottom:7rem}
 
-.fb-head{margin-bottom:2.25rem;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.fb-head{margin-bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.8rem}
 
 .fb-open{
   display:inline-flex;
   align-items:center;
   gap:.6rem;
-  padding:.75rem 1.4rem;
+  padding:.7rem 1.5rem;
   background:#000000;
   color:#ffffff;
   border:1px solid rgba(255,255,255,.7);
@@ -14,6 +14,7 @@
   font-family:var(--font-body);
   font-size:.9rem;
   font-weight:700;
+  line-height:1.2;
   cursor:pointer;
   box-shadow:none;
   transition:background .2s ease, border-color .2s ease, transform .15s ease;
@@ -22,21 +23,22 @@
 .fb-open:active{transform:none}
 .fb-open svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
 
-.fb-wrap{width:calc(100% - 2.75rem);max-width:1180px;margin:0 auto}
+.fb-wrap{width:calc(100% - 4rem);max-width:1180px;margin:0 auto}
 
 .fb-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  grid-auto-rows:1fr; /* every row = height of the tallest card, so Benedict's card matches Danmark's */
-  gap:1.2rem;
+  grid-auto-rows:auto;
+  align-items:stretch;
+  gap:20px;
 }
 
 .fb-card{
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:14px;
-  padding:20px 20px 16px;
+  gap:15px;
+  padding:22px;
   background:transparent;
   border:1px solid rgba(255,255,255,.2);
   border-radius:0;
@@ -47,8 +49,8 @@
 
 .fb-card-top{display:flex;align-items:center;gap:12px}
 .fb-avatar{
-  width:38px;
-  height:38px;
+  width:42px;
+  height:42px;
   flex-shrink:0;
   display:flex;
   align-items:center;
@@ -58,7 +60,7 @@
   border-radius:0;
   color:#ffffff;
   font-family:var(--font-heading);
-  font-size:1rem;
+  font-size:1.05rem;
   font-weight:700;
 }
 .fb-who{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
@@ -302,13 +304,14 @@
 @media(max-width:640px){
   .feedback-section{padding-bottom:4rem}
 
-  .fb-head{align-items:stretch;gap:1rem;margin-bottom:1.5rem;padding:0 8px}
+  .fb-head{align-items:stretch;gap:.9rem;margin-bottom:1.5rem;padding:0 8px}
   .fb-open{width:100%;justify-content:center}
   .fb-open:hover{transform:none}
 
   .fb-wrap{width:100%}
   .fb-grid{
     display:flex;
+    align-items:stretch;
     gap:13px;
     padding:0 8px 6px;
     overflow-x:auto;
@@ -326,8 +329,8 @@
     width:min(320px, calc(100vw - 85px));
     max-width:none;
     min-height:0;
-    gap:14px;
-    padding:20px 20px 16px;
+    gap:15px;
+    padding:22px;
     scroll-snap-align:start;
   }
   .fb-card-top{gap:12px}
