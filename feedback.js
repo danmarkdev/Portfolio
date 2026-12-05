@@ -91,7 +91,11 @@
     top.appendChild(starWrap);
     card.appendChild(top);
 
-    card.appendChild(mk('p', 'fb-text', '\u201C' + String(item.message || '') + '\u201D'));
+    var text = mk('p', 'fb-text', '\u201C' + String(item.message || '') + '\u201D');
+    text.addEventListener('click', function () {
+      if (text.classList.contains('more')) text.classList.toggle('open');
+    });
+    card.appendChild(text);
 
     var foot = mk('div', 'fb-foot');
     foot.appendChild(mk('span', 'fb-date', fmtDate(item.created_at)));
@@ -131,6 +135,15 @@
     return card;
   }
 
+  function markMore() {
+    Array.prototype.forEach.call(grid.querySelectorAll('.fb-text'), function (t) {
+      if (!t.classList.contains('open') && t.scrollHeight > t.clientHeight + 1) t.classList.add('more');
+    });
+  }
+  window.addEventListener('resize', markMore);
+  window.addEventListener('load', markMore);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markMore);
+
   function showEmpty(text) {
     empty.textContent = text;
     empty.hidden = false;
@@ -151,6 +164,7 @@
         }
         empty.hidden = true;
         rows.forEach(function (row) { grid.appendChild(buildCard(row)); });
+        markMore();
       })
       .catch(function () {
         showEmpty('Could not load feedback right now.');
@@ -273,6 +287,7 @@
           }
           grid.insertBefore(buildCard(row), firstUnpinned);
           while (grid.children.length > LIMIT) grid.removeChild(grid.lastChild);
+          markMore();
         }
         form.reset();
         rating = 5;
@@ -288,4 +303,3 @@
 
   loadFeedback();
 })();
-
