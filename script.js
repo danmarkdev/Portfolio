@@ -1183,3 +1183,48 @@ function adjustAllTechTips(){
     });
   }, { passive: true });
 })();
+
+(function () {
+  var lock = null;
+  var links = document.querySelectorAll('#nav a, #mnav a');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+
+  function paint(id) {
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function current() {
+    var y = window.scrollY || 0;
+    var list = secs.filter(function (s) { return s.offsetParent !== null; });
+    var cur = list.length ? list[0].id : '';
+    list.forEach(function (s) {
+      if (y >= s.getBoundingClientRect().top + y - 140) cur = s.id;
+    });
+    if (list.length && window.innerHeight + y >= document.documentElement.scrollHeight - 4) {
+      cur = list[list.length - 1].id;
+    }
+    return cur;
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('href');
+      if (h && h.charAt(0) === '#') {
+        lock = h.slice(1);
+        paint(lock);
+      }
+    });
+  });
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      lock = null;
+    }, { passive: true });
+  });
+
+  SCROLL_FNS.push(function () {
+    paint(lock || current());
+  });
+})();
