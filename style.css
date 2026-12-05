@@ -3731,3 +3731,15 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   html body::after{animation:none}
 }
+
+@media(max-width:960px),(hover:none){
+  html body::before{
+    background-image:
+      linear-gradient(rgba(255,255,255,.085) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.085) 1px,transparent 1px) !important;
+  }
+
+  html body::after{
+    background-image:radial-gradient(closest-side,rgba(255,255,255,.035),transparent) !important;
+  }
+}
