@@ -344,3 +344,12 @@
   .fb-dialog{padding:24px 20px}
   .fb-close{top:16px;right:16px}
 }
+
+.fb-open{
+  background:#15161d;
+  border:1px solid #ffffff;
+}
+.fb-open:hover{
+  background:#1b1c25;
+  border-color:#ffffff;
+}
