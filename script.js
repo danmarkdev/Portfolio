@@ -1167,3 +1167,9 @@ function adjustAllTechTips(){
 
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 })();
+
+document.addEventListener('pointermove',function(e){
+  var s=document.documentElement.style;
+  s.setProperty('--mx',e.clientX+'px');
+  s.setProperty('--my',e.clientY+'px');
+});
