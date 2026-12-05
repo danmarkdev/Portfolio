@@ -353,3 +353,23 @@
   background:#1b1c25;
   border-color:#ffffff;
 }
+
+.fb-grid{
+  --fb-card:#0e0f14;
+  --fb-card-hover:#12131a;
+  --fb-chip:#15161d;
+}
+
+.fb-card{
+  border-color:rgba(255,255,255,.3);
+}
+.fb-card:hover{
+  border-color:rgba(255,255,255,.6);
+}
+
+.fb-open{
+  background:#0e0f14;
+}
+.fb-open:hover{
+  background:#12131a;
+}
