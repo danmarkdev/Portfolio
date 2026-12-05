@@ -3660,27 +3660,34 @@ html body .hero-actions .btn-outline svg{
   }
 }
 
-body{background:#000}
+html body{background-color:transparent !important}
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-  background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-  mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);
-}
-
+body::before,
 body::after{
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.07),transparent 60%);
+  background-size:48px 48px;
+}
+
+body::before{
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 20%,transparent 100%);
+}
+
+body::after{
+  background-image:
+    linear-gradient(rgba(255,255,255,.32) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.32) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(circle 240px at var(--mx,60%) var(--my,40%),#000,transparent);
+  mask-image:radial-gradient(circle 240px at var(--mx,60%) var(--my,40%),#000,transparent);
+}
+
+@media(hover:none){
+  body::after{display:none}
 }
