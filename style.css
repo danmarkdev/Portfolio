@@ -3691,3 +3691,43 @@ body::after{
 @media(hover:none){
   body::after{display:none}
 }
+
+@media(max-width:960px),(hover:none){
+  html body::before{
+    display:block !important;
+    background-size:32px 32px !important;
+    background-image:
+      linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) !important;
+    -webkit-mask-image:radial-gradient(ellipse 110% 80% at 50% 38%,#000 25%,transparent 100%) !important;
+    mask-image:radial-gradient(ellipse 110% 80% at 50% 38%,#000 25%,transparent 100%) !important;
+  }
+
+  html body::after{
+    display:block !important;
+    opacity:1 !important;
+    inset:auto !important;
+    top:50% !important;
+    left:50% !important;
+    width:90vmax !important;
+    height:90vmax !important;
+    margin:-45vmax 0 0 -45vmax !important;
+    background-image:radial-gradient(closest-side,rgba(255,255,255,.11),transparent) !important;
+    background-size:auto !important;
+    background-repeat:no-repeat !important;
+    -webkit-mask-image:none !important;
+    mask-image:none !important;
+    animation:bgDrift 16s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+}
+
+@keyframes bgDrift{
+  0%{transform:translate3d(-28vw,-22vh,0)}
+  50%{transform:translate3d(24vw,6vh,0)}
+  100%{transform:translate3d(-8vw,28vh,0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html body::after{animation:none}
+}
