@@ -3763,3 +3763,12 @@ section#feedback.feedback-section{
     text-underline-offset:6px;
   }
 }
+
+@media(min-width:961px){
+  #nav a:not(.nav-cta):not(.active):hover{
+    text-decoration:none;
+    background:none;
+    border-color:transparent;
+    font-weight:500;
+  }
+}
