@@ -3772,3 +3772,60 @@ section#feedback.feedback-section{
     font-weight:500;
   }
 }
+
+.cert-marquee-row,
+.cert-marquee-row.reveal,
+.cert-marquee-row.reveal.visible{
+  -webkit-mask-image:none;
+  mask-image:none;
+  filter:none;
+  will-change:auto;
+  transform:none;
+  position:relative;
+  contain:layout paint;
+}
+
+@media(min-width:701px){
+  .cert-marquee-row::before,
+  .cert-marquee-row::after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:6%;
+    z-index:3;
+    pointer-events:none;
+  }
+  .cert-marquee-row::before{
+    left:0;
+    background:linear-gradient(90deg,#000000,rgba(0,0,0,0));
+  }
+  .cert-marquee-row::after{
+    right:0;
+    background:linear-gradient(270deg,#000000,rgba(0,0,0,0));
+  }
+}
+
+.cert-track{
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  touch-action:pan-y;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+.cert-item{
+  contain:layout paint style;
+  transition:border-color .25s ease;
+}
+.cert-item:hover{transform:none}
+.cert-item:hover .cert-img-wrap img,
+.cert-img-wrap img{
+  transform:none;
+  transition:none;
+}
+
+.cert-track.dragging .cert-item{pointer-events:none}
+
+body.cert-dragging::after{animation-play-state:paused !important}
