@@ -11,6 +11,7 @@ if (LITE) document.documentElement.classList.add('lite-mode');
 
 var SCROLL_FNS = [];
 var SCROLLING = false;
+window.CERT_DRAGGING = false;
 
 var SFX = (function () {
   var audioCtx = null;
@@ -164,6 +165,7 @@ var SFX_SELECTOR = 'a, button, .hamburger, .tech-icon-box, .stack-badge, .projec
 var sfxHovered = null;
 
 document.addEventListener('mouseover', function (e) {
+  if (window.CERT_DRAGGING) return;
   var c = e.target && e.target.closest ? e.target.closest(SFX_SELECTOR) : null;
   if (c && c !== sfxHovered) {
     sfxHovered = c;
@@ -420,21 +422,27 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
 
   var half = 0;
   var pos = 0;
+  var speed = 0;
+  var inView = true;
   var dragging = false;
   var moved = false;
   var startX = 0;
   var startPos = 0;
-  var speed = 0;
-  var activePointerId = null;
+  var curDx = 0;
   var lastSoundDx = 0;
-  var inView = true;
-
-  var momentumVelocity = 0;
-  var momentumActive = false;
-  var lastMoveTime = 0;
-  var lastMovePos = 0;
-  var MAX_VELOCITY = 4200;
+  var activePointerId = null;
+  var vel = 0;
+  var momentum = false;
+  var lastX = 0;
+  var lastT = 0;
+  var lastRendered = null;
+  var MAX_V = 3500;
   var FRICTION = 3.2;
+
+  Array.prototype.forEach.call(track.querySelectorAll('img'), function(im){
+    im.decoding = 'async';
+    im.draggable = false;
+  });
 
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
@@ -447,107 +455,118 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     speed = (half / loopSeconds) * direction;
   }
 
-  function wrap360(p){
-    if(half<=0) return 0;
+  function wrapPos(p){
+    if(half <= 0) return 0;
     p = p % half;
-    if(p<0) p += half;
+    if(p < 0) p += half;
     return p;
   }
 
   function render(){
-    track.style.transform = 'translate3d(' + (-pos) + 'px,0,0)';
+    var x = Math.round(pos);
+    if(x === lastRendered) return;
+    lastRendered = x;
+    track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
   }
 
   var lastTime = null;
   function tick(t){
-    if(lastTime===null) lastTime = t;
+    requestAnimationFrame(tick);
+    if(lastTime === null) lastTime = t;
     var dt = (t - lastTime) / 1000;
     lastTime = t;
-    if(dt > 0.1) dt = 0.1;
+    if(dt > 0.05) dt = 0.05;
 
-    if((!inView || (COARSE && SCROLLING)) && !dragging){
-      requestAnimationFrame(tick);
-      return;
-    }
+    if(document.hidden) return;
+    if(!dragging && (!inView || (COARSE && SCROLLING))) return;
 
-    if(!dragging){
-      if(momentumActive){
-        pos = wrap360(pos + momentumVelocity*dt);
-        momentumVelocity *= Math.pow(1/(1+FRICTION), dt);
-        if(Math.abs(momentumVelocity) < 40){
-          momentumActive = false;
-        }
-      } else {
-        pos = wrap360(pos + speed*dt);
+    if(dragging){
+      if(moved) pos = wrapPos(startPos - curDx);
+    } else if(momentum){
+      pos = wrapPos(pos + vel * dt);
+      vel *= Math.pow(1 / (1 + FRICTION), dt);
+      if(Math.abs(vel) < 40){
+        momentum = false;
+        vel = 0;
       }
-      render();
+    } else {
+      pos = wrapPos(pos + speed * dt);
     }
-    requestAnimationFrame(tick);
+    render();
+  }
+
+  function setDragging(on){
+    track.classList.toggle('dragging', on);
+    document.body.classList.toggle('cert-dragging', on);
+    window.CERT_DRAGGING = on;
   }
 
   function pointerDown(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
     dragging = true;
     moved = false;
-    momentumActive = false;
-    momentumVelocity = 0;
+    momentum = false;
+    vel = 0;
+    curDx = 0;
     startX = e.clientX;
     startPos = pos;
+    lastX = e.clientX;
+    lastT = performance.now();
     lastSoundDx = 0;
-    lastMoveTime = performance.now();
-    lastMovePos = pos;
     activePointerId = e.pointerId;
   }
 
   function pointerMove(e){
     if(!dragging) return;
     var dx = e.clientX - startX;
-    if(!moved && Math.abs(dx) > 15){
+    if(!moved && Math.abs(dx) > 12){
       moved = true;
-      track.classList.add('dragging');
+      setDragging(true);
       SFX.tick();
       lastSoundDx = dx;
       if(track.setPointerCapture){
         try{ track.setPointerCapture(activePointerId); }catch(err){}
       }
     }
-    if(moved){
-      pos = wrap360(startPos - dx);
-      render();
+    if(!moved) return;
 
-      if(Math.abs(dx - lastSoundDx) > 40){
-        SFX.tick();
-        lastSoundDx = dx;
-      }
+    curDx = dx;
 
-      var now = performance.now();
-      var dt = now - lastMoveTime;
-      if(dt > 0){
-        var rawVelocity = (pos - lastMovePos) / dt * 1000;
-        momentumVelocity = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, rawVelocity));
-        lastMoveTime = now;
-        lastMovePos = pos;
-      }
+    var now = performance.now();
+    var dt = now - lastT;
+    if(dt > 0){
+      var inst = -(e.clientX - lastX) / dt * 1000;
+      vel = vel * 0.6 + inst * 0.4;
+      lastX = e.clientX;
+      lastT = now;
+    }
+
+    if(Math.abs(dx - lastSoundDx) > 60){
+      SFX.tick();
+      lastSoundDx = dx;
     }
   }
 
   function pointerUp(){
     if(!dragging) return;
     dragging = false;
-    track.classList.remove('dragging');
-    if(moved && track.releasePointerCapture){
-      try{ track.releasePointerCapture(activePointerId); }catch(err){}
-    }
-    if(moved && Math.abs(momentumVelocity) > 40){
-      momentumActive = true;
+    if(moved){
+      setDragging(false);
+      if(track.releasePointerCapture){
+        try{ track.releasePointerCapture(activePointerId); }catch(err){}
+      }
+      if(performance.now() - lastT > 80) vel = 0;
+      vel = Math.max(-MAX_V, Math.min(MAX_V, vel));
+      if(Math.abs(vel) > 40) momentum = true;
     }
   }
 
   track.style.animation = 'none';
   track.addEventListener('pointerdown', pointerDown);
-  track.addEventListener('pointermove', pointerMove);
+  track.addEventListener('pointermove', pointerMove, { passive:true });
   track.addEventListener('pointerup', pointerUp);
   track.addEventListener('pointercancel', pointerUp);
-  track.addEventListener('pointerleave', function(){ if(dragging) pointerUp(); });
+  track.addEventListener('lostpointercapture', pointerUp);
 
   track.addEventListener('click', function(e){
     if(moved){ e.preventDefault(); e.stopPropagation(); }
@@ -1107,7 +1126,7 @@ function adjustAllTechTips(){
   },true);
 
   document.addEventListener('pointermove',function(e){
-    if(!down)return;
+    if(!down||moved)return;
     if(Math.abs(e.clientX-startX)>6||Math.abs(e.clientY-startY)>6)moved=true;
   },true);
 
@@ -1173,6 +1192,7 @@ function adjustAllTechTips(){
   var root = document.documentElement;
   var raf = 0, x = 0, y = 0;
   document.addEventListener('pointermove', function (e) {
+    if (window.CERT_DRAGGING) return;
     x = e.clientX;
     y = e.clientY;
     if (raf) return;
