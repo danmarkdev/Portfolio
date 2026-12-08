@@ -373,3 +373,23 @@
 .fb-open:hover{
   background:#12131a;
 }
+
+@media(max-width:960px),(pointer:coarse){
+  .fb-modal{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:rgba(3,3,5,.94);
+  }
+  .fb-dialog,
+  .fb-modal.open .fb-dialog{
+    transform:none;
+    transition:none;
+  }
+  .fb-field input,
+  .fb-field textarea{
+    font-size:16px;
+    -webkit-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+  }
+}
