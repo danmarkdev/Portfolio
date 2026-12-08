@@ -6,7 +6,7 @@
         window.requestAnimationFrame(cb);
         return;
       }
-      cb(t);
+      cb(t); 
     });
   };
 })();
@@ -459,7 +459,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var wrap = track ? track.closest('.projects-marquee, .cert-marquee-row') : null;
   if(!track || !wrap) return;
 
-  var native = COARSE;
+  var native = false;
   var copies = native ? 4 : 2;
   var half = 0;
   var pos = 0;
