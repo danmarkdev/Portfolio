@@ -441,20 +441,12 @@ function marqueeLoop(t){
 }
 marqueeLoop.__keep = true;
 
-/* =====================================================================
-   CERT MARQUEE (desktop + mobile gumagamit ng transform + pointer drag)
-   - JS ang gumagawa ng clones (kusang tinatanggal ang hardcoded aria-hidden
-     duplicates sa HTML)
-   - eksaktong "period" ang kinukuha (kasama ang gap/margin)
-   - ang pointerup/pointercancel ay nasa window para hindi ma-stuck ang drag
-   ===================================================================== */
 function initSwipeMarquee(trackId, loopSeconds, direction){
   direction = direction || 1;
   var track = document.getElementById(trackId);
   var wrap = track ? track.closest('.projects-marquee, .cert-marquee-row') : null;
   if(!track || !wrap) return;
 
-  // Tanggalin ang hardcoded duplicates sa HTML; JS na ang gagawa ng clones
   Array.prototype.slice.call(track.children).forEach(function(k){
     if(k.getAttribute('aria-hidden') === 'true') track.removeChild(k);
   });
@@ -645,9 +637,10 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     }
   }
 
-  function pointerUp(){
+  function pointerUp(e){
     if(!dragging) return;
-    dragging = false; // laging nabibitawan na ngayon
+    if(e && e.pointerId !== undefined && activePointerId !== null && e.pointerId !== activePointerId) return;
+    dragging = false;
     if(moved){
       setDragging(false);
       if(track.releasePointerCapture){
@@ -670,8 +663,10 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
 
   track.addEventListener('pointerdown', pointerDown);
   track.addEventListener('pointermove', pointerMove, { passive:true });
-  track.addEventListener('lostpointercapture', pointerUp);
-  // Ito ang fix sa pag-stop: sa window na, para hindi mamiss ang release
+  track.addEventListener('lostpointercapture', function(e){
+    if(e.target !== track) return;
+    pointerUp(e);
+  });
   window.addEventListener('pointerup', pointerUp);
   window.addEventListener('pointercancel', pointerUp);
   window.addEventListener('blur', pointerUp);
