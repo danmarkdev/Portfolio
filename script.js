@@ -6,7 +6,7 @@
         window.requestAnimationFrame(cb);
         return;
       }
-      cb(t); 
+      cb(t);
     });
   };
 })();
@@ -459,7 +459,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var wrap = track ? track.closest('.projects-marquee, .cert-marquee-row') : null;
   if(!track || !wrap) return;
 
-  var native = false;
+  var native = COARSE;
   var copies = native ? 4 : 2;
   var half = 0;
   var pos = 0;
@@ -1433,4 +1433,16 @@ function adjustAllTechTips(){
   SCROLL_FNS.push(function () {
     paint(lock || current());
   });
+})();
+
+(function () {
+  function releaseTracks(e) {
+    document.querySelectorAll('.cert-track').forEach(function (t) {
+      if (e && e.target && t.contains(e.target)) return;
+      t.dispatchEvent(new PointerEvent('pointerup'));
+    });
+  }
+  window.addEventListener('pointerup', releaseTracks, true);
+  window.addEventListener('pointercancel', releaseTracks, true);
+  window.addEventListener('blur', function () { releaseTracks(); });
 })();
