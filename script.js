@@ -628,12 +628,16 @@ function sendMsg(){
     });
 }
 
-document.addEventListener('copy',function(e){ e.preventDefault(); });
-document.addEventListener('cut',function(e){ e.preventDefault(); });
-document.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+function isEditable(t){
+  return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], .fb-dialog'));
+}
+document.addEventListener('copy',function(e){ if(!isEditable(e.target)) e.preventDefault(); });
+document.addEventListener('cut',function(e){ if(!isEditable(e.target)) e.preventDefault(); });
+document.addEventListener('contextmenu',function(e){ if(!isEditable(e.target)) e.preventDefault(); });
 document.addEventListener('keydown',function(e){
-  if((e.ctrlKey||e.metaKey)&&['c','x','u','s','a'].includes(e.key.toLowerCase())) e.preventDefault();
   if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['i','j'].includes(e.key.toLowerCase()))) e.preventDefault();
+  if(isEditable(e.target)) return;
+  if((e.ctrlKey||e.metaKey)&&['c','x','u','s','a'].includes(e.key.toLowerCase())) e.preventDefault();
 });
 
 (function () {
