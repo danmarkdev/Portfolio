@@ -1,3 +1,16 @@
+(function () {
+  var nativeRAF = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = function (cb) {
+    return nativeRAF(function (t) {
+      if (window.CERT_DRAGGING && !cb.__keep) {
+        window.requestAnimationFrame(cb);
+        return;
+      }
+      cb(t);
+    });
+  };
+})();
+
 var COARSE = false;
 var LITE = false;
 try {
@@ -417,6 +430,7 @@ document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
 var MARQUEE_STEPS = [];
 var MARQUEE_LAST = null;
 var MARQUEE_STARTED = false;
+var NATIVE_STYLE_ADDED = false;
 
 function marqueeLoop(t){
   requestAnimationFrame(marqueeLoop);
@@ -427,6 +441,17 @@ function marqueeLoop(t){
   if(document.hidden) return;
   for(var i = 0; i < MARQUEE_STEPS.length; i++) MARQUEE_STEPS[i](dt);
 }
+marqueeLoop.__keep = true;
+
+function addNativeScrollStyle(){
+  if(NATIVE_STYLE_ADDED) return;
+  NATIVE_STYLE_ADDED = true;
+  var st = document.createElement('style');
+  st.textContent =
+    '.cert-native-scroll{scrollbar-width:none;-ms-overflow-style:none}' +
+    '.cert-native-scroll::-webkit-scrollbar{display:none;width:0;height:0}';
+  document.head.appendChild(st);
+}
 
 function initSwipeMarquee(trackId, loopSeconds, direction){
   direction = direction || 1;
@@ -434,10 +459,13 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var wrap = track ? track.closest('.projects-marquee, .cert-marquee-row') : null;
   if(!track || !wrap) return;
 
+  var native = COARSE;
   var half = 0;
   var pos = 0;
   var speed = 0;
   var inView = true;
+  var ready = false;
+
   var dragging = false;
   var moved = false;
   var startX = 0;
@@ -450,24 +478,22 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var lastX = 0;
   var lastT = 0;
   var lastRendered = null;
+  var wheelUntil = 0;
   var MAX_V = 3500;
   var FRICTION = 3.2;
 
-  track.style.willChange = 'transform';
-  track.style.backfaceVisibility = 'hidden';
-  track.style.touchAction = 'pan-y';
-  track.style.userSelect = 'none';
-  track.style.webkitUserSelect = 'none';
-  track.style.webkitTouchCallout = 'none';
-  wrap.style.touchAction = 'pan-y';
-  wrap.style.overscrollBehaviorX = 'contain';
+  var touching = false;
+  var userScroll = false;
+  var userScrollT = null;
+  var lastSet = 0;
+  var lastTickPos = 0;
 
   Array.prototype.forEach.call(track.querySelectorAll('img'), function(im){
     im.decoding = 'async';
     im.loading = 'eager';
     im.draggable = false;
     im.style.webkitUserDrag = 'none';
-    im.style.pointerEvents = 'none';
+    im.style.webkitTouchCallout = 'none';
     if(im.decode){
       im.decode().catch(function(){});
     }
@@ -479,9 +505,26 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     },{ rootMargin:'120px' }).observe(wrap);
   }
 
+  track.style.animation = 'none';
+  track.style.userSelect = 'none';
+  track.style.webkitUserSelect = 'none';
+  track.style.webkitTouchCallout = 'none';
+
   function measure(){
     half = track.scrollWidth / 2;
     speed = (half / loopSeconds) * direction;
+    if(native && half > 0){
+      if(!ready){
+        ready = true;
+        pos = half;
+        lastSet = pos;
+        wrap.scrollLeft = pos;
+      } else if(pos < half * 0.5 || pos > half * 1.5){
+        pos = half;
+        lastSet = pos;
+        wrap.scrollLeft = pos;
+      }
+    }
   }
 
   function wrapPos(p){
@@ -491,6 +534,90 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     return p;
   }
 
+  if(native){
+    addNativeScrollStyle();
+    wrap.classList.add('cert-native-scroll');
+    wrap.style.overflowX = 'auto';
+    wrap.style.overflowY = 'hidden';
+    wrap.style.webkitOverflowScrolling = 'touch';
+    wrap.style.touchAction = 'pan-x pan-y';
+    wrap.style.overscrollBehaviorX = 'contain';
+    track.style.transform = 'none';
+    track.style.willChange = 'auto';
+    track.style.touchAction = 'pan-x pan-y';
+
+    var settle = function(){
+      if(half <= 0) return;
+      var sl = wrap.scrollLeft;
+      if(sl >= half * 0.5 && sl <= half * 1.5){
+        pos = sl;
+        lastSet = sl;
+        return;
+      }
+      var p = wrapPos(sl);
+      var t = (p > half / 2) ? p : p + half;
+      pos = t;
+      lastSet = t;
+      wrap.scrollLeft = t;
+    };
+
+    wrap.addEventListener('scroll', function(){
+      var sl = wrap.scrollLeft;
+      if(Math.abs(sl - lastSet) < 2) return;
+      userScroll = true;
+      pos = sl;
+      clearTimeout(userScrollT);
+      userScrollT = setTimeout(function(){
+        userScroll = false;
+        if(!touching) settle();
+      }, 180);
+      if(Math.abs(sl - lastTickPos) > 140){
+        lastTickPos = sl;
+        SFX.tick();
+      }
+    }, { passive:true });
+
+    wrap.addEventListener('touchstart', function(){
+      touching = true;
+      momentum = false;
+    }, { passive:true });
+
+    var touchDone = function(){
+      touching = false;
+      setTimeout(function(){
+        if(!touching && !userScroll) settle();
+      }, 80);
+    };
+    wrap.addEventListener('touchend', touchDone, { passive:true });
+    wrap.addEventListener('touchcancel', touchDone, { passive:true });
+
+    var nativeStep = function(dt){
+      if(!ready || !inView || touching || userScroll) return;
+      pos += speed * dt;
+      if(pos >= half * 1.5) pos -= half;
+      else if(pos <= half * 0.5) pos += half;
+      lastSet = pos;
+      wrap.scrollLeft = pos;
+    };
+
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    measure();
+
+    MARQUEE_STEPS.push(nativeStep);
+    if(!MARQUEE_STARTED){
+      MARQUEE_STARTED = true;
+      requestAnimationFrame(marqueeLoop);
+    }
+    return;
+  }
+
+  track.style.willChange = 'transform';
+  track.style.backfaceVisibility = 'hidden';
+  track.style.touchAction = 'pan-y';
+  wrap.style.touchAction = 'pan-y';
+  wrap.style.overscrollBehaviorX = 'contain';
+
   function render(){
     if(lastRendered !== null && Math.abs(pos - lastRendered) < 0.02) return;
     lastRendered = pos;
@@ -498,7 +625,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   }
 
   function step(dt){
-    if(!dragging && (!inView || (COARSE && SCROLLING))) return;
+    if(!dragging && !inView) return;
 
     if(dragging){
       if(moved) pos = wrapPos(startPos - curDx);
@@ -509,7 +636,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
         momentum = false;
         vel = 0;
       }
-    } else {
+    } else if(performance.now() >= wheelUntil){
       pos = wrapPos(pos + speed * dt);
     }
     render();
@@ -586,7 +713,15 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     }
   }
 
-  track.style.animation = 'none';
+  wrap.addEventListener('wheel', function(e){
+    if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    momentum = false;
+    vel = 0;
+    pos = wrapPos(pos + e.deltaX);
+    wheelUntil = performance.now() + 900;
+  }, { passive:false });
+
   track.addEventListener('pointerdown', pointerDown);
   track.addEventListener('pointermove', pointerMove, { passive:true });
   track.addEventListener('pointerup', pointerUp);
