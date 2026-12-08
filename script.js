@@ -460,6 +460,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   if(!track || !wrap) return;
 
   var native = COARSE;
+  var copies = native ? 4 : 2;
   var half = 0;
   var pos = 0;
   var speed = 0;
@@ -511,16 +512,16 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   track.style.webkitTouchCallout = 'none';
 
   function measure(){
-    half = track.scrollWidth / 2;
+    half = track.scrollWidth / copies;
     speed = (half / loopSeconds) * direction;
     if(native && half > 0){
       if(!ready){
         ready = true;
-        pos = half;
+        pos = half * 2;
         lastSet = pos;
         wrap.scrollLeft = pos;
-      } else if(pos < half * 0.5 || pos > half * 1.5){
-        pos = half;
+      } else if(pos < half * 1.25 || pos > half * 2.75){
+        pos = half * 2;
         lastSet = pos;
         wrap.scrollLeft = pos;
       }
@@ -542,20 +543,35 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     wrap.style.webkitOverflowScrolling = 'touch';
     wrap.style.touchAction = 'pan-x pan-y';
     wrap.style.overscrollBehaviorX = 'contain';
+    wrap.style.scrollBehavior = 'auto';
+    wrap.style.scrollSnapType = 'none';
     track.style.transform = 'none';
     track.style.willChange = 'auto';
     track.style.touchAction = 'pan-x pan-y';
 
+    Array.prototype.slice.call(track.children).forEach(function(k){
+      var cl = k.cloneNode(true);
+      cl.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function(n){ n.removeAttribute('id'); });
+      if(cl.id) cl.removeAttribute('id');
+      Array.prototype.forEach.call(cl.querySelectorAll('img'), function(im){
+        im.decoding = 'async';
+        im.loading = 'eager';
+        im.draggable = false;
+      });
+      track.appendChild(cl);
+    });
+
     var settle = function(){
       if(half <= 0) return;
       var sl = wrap.scrollLeft;
-      if(sl >= half * 0.5 && sl <= half * 1.5){
+      if(sl >= half * 1.25 && sl <= half * 2.75){
         pos = sl;
         lastSet = sl;
         return;
       }
       var p = wrapPos(sl);
-      var t = (p > half / 2) ? p : p + half;
+      var t = (p >= half / 2) ? p + half : p + half * 2;
       pos = t;
       lastSet = t;
       wrap.scrollLeft = t;
@@ -594,8 +610,8 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     var nativeStep = function(dt){
       if(!ready || !inView || touching || userScroll) return;
       pos += speed * dt;
-      if(pos >= half * 1.5) pos -= half;
-      else if(pos <= half * 0.5) pos += half;
+      if(pos > half * 2.75) pos -= half;
+      else if(pos < half * 1.25) pos += half;
       lastSet = pos;
       wrap.scrollLeft = pos;
     };
