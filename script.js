@@ -414,6 +414,20 @@ var obs=new IntersectionObserver(function(entries){
 },{threshold:.05,rootMargin:'0px 0px 120px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
 
+var MARQUEE_STEPS = [];
+var MARQUEE_LAST = null;
+var MARQUEE_STARTED = false;
+
+function marqueeLoop(t){
+  requestAnimationFrame(marqueeLoop);
+  if(MARQUEE_LAST === null) MARQUEE_LAST = t;
+  var dt = (t - MARQUEE_LAST) / 1000;
+  MARQUEE_LAST = t;
+  if(dt > 0.05) dt = 0.05;
+  if(document.hidden) return;
+  for(var i = 0; i < MARQUEE_STEPS.length; i++) MARQUEE_STEPS[i](dt);
+}
+
 function initSwipeMarquee(trackId, loopSeconds, direction){
   direction = direction || 1;
   var track = document.getElementById(trackId);
@@ -439,9 +453,24 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var MAX_V = 3500;
   var FRICTION = 3.2;
 
+  track.style.willChange = 'transform';
+  track.style.backfaceVisibility = 'hidden';
+  track.style.touchAction = 'pan-y';
+  track.style.userSelect = 'none';
+  track.style.webkitUserSelect = 'none';
+  track.style.webkitTouchCallout = 'none';
+  wrap.style.touchAction = 'pan-y';
+  wrap.style.overscrollBehaviorX = 'contain';
+
   Array.prototype.forEach.call(track.querySelectorAll('img'), function(im){
     im.decoding = 'async';
+    im.loading = 'eager';
     im.draggable = false;
+    im.style.webkitUserDrag = 'none';
+    im.style.pointerEvents = 'none';
+    if(im.decode){
+      im.decode().catch(function(){});
+    }
   });
 
   if('IntersectionObserver' in window){
@@ -463,21 +492,12 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   }
 
   function render(){
-    var x = Math.round(pos);
-    if(x === lastRendered) return;
-    lastRendered = x;
-    track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+    if(lastRendered !== null && Math.abs(pos - lastRendered) < 0.02) return;
+    lastRendered = pos;
+    track.style.transform = 'translate3d(' + (-pos).toFixed(2) + 'px,0,0)';
   }
 
-  var lastTime = null;
-  function tick(t){
-    requestAnimationFrame(tick);
-    if(lastTime === null) lastTime = t;
-    var dt = (t - lastTime) / 1000;
-    lastTime = t;
-    if(dt > 0.05) dt = 0.05;
-
-    if(document.hidden) return;
+  function step(dt){
     if(!dragging && (!inView || (COARSE && SCROLLING))) return;
 
     if(dragging){
@@ -523,7 +543,12 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
       moved = true;
       setDragging(true);
       SFX.tick();
-      lastSoundDx = dx;
+      startX = e.clientX;
+      startPos = pos;
+      lastX = e.clientX;
+      lastT = performance.now();
+      lastSoundDx = 0;
+      dx = 0;
       if(track.setPointerCapture){
         try{ track.setPointerCapture(activePointerId); }catch(err){}
       }
@@ -541,7 +566,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
       lastT = now;
     }
 
-    if(Math.abs(dx - lastSoundDx) > 60){
+    if(Math.abs(dx - lastSoundDx) > 90){
       SFX.tick();
       lastSoundDx = dx;
     }
@@ -575,7 +600,12 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   measure();
-  requestAnimationFrame(tick);
+
+  MARQUEE_STEPS.push(step);
+  if(!MARQUEE_STARTED){
+    MARQUEE_STARTED = true;
+    requestAnimationFrame(marqueeLoop);
+  }
 }
 
 initSwipeMarquee('certTrack', 75, 1);
@@ -1173,7 +1203,8 @@ function adjustAllTechTips(){
     '.reveal.visible{',
       'opacity:1;',
       'transform:none;',
-      'filter:none',
+      'filter:none;',
+      'will-change:auto',
     '}'
   ].join('');
   document.head.appendChild(st);
