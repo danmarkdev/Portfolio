@@ -3829,3 +3829,9 @@ section#feedback.feedback-section{
 .cert-track.dragging .cert-item{pointer-events:none}
 
 body.cert-dragging::after{animation-play-state:paused !important}
+
+.cert-track{gap:0 !important}
+.cert-item{margin-right:1.25rem}
+@media(max-width:700px){
+  .cert-item{margin-right:.5rem}
+}
