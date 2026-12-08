@@ -226,7 +226,6 @@ document.addEventListener('click', function (e) {
   btn.addEventListener('click', function () {
     SFX.setMuted(!SFX.isMuted());
     paint();
-  
   });
 
   paint();
@@ -430,7 +429,6 @@ document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
 var MARQUEE_STEPS = [];
 var MARQUEE_LAST = null;
 var MARQUEE_STARTED = false;
-var NATIVE_STYLE_ADDED = false;
 
 function marqueeLoop(t){
   requestAnimationFrame(marqueeLoop);
@@ -443,29 +441,31 @@ function marqueeLoop(t){
 }
 marqueeLoop.__keep = true;
 
-function addNativeScrollStyle(){
-  if(NATIVE_STYLE_ADDED) return;
-  NATIVE_STYLE_ADDED = true;
-  var st = document.createElement('style');
-  st.textContent =
-    '.cert-native-scroll{scrollbar-width:none;-ms-overflow-style:none}' +
-    '.cert-native-scroll::-webkit-scrollbar{display:none;width:0;height:0}';
-  document.head.appendChild(st);
-}
-
+/* =====================================================================
+   CERT MARQUEE (desktop + mobile gumagamit ng transform + pointer drag)
+   - JS ang gumagawa ng clones (kusang tinatanggal ang hardcoded aria-hidden
+     duplicates sa HTML)
+   - eksaktong "period" ang kinukuha (kasama ang gap/margin)
+   - ang pointerup/pointercancel ay nasa window para hindi ma-stuck ang drag
+   ===================================================================== */
 function initSwipeMarquee(trackId, loopSeconds, direction){
   direction = direction || 1;
   var track = document.getElementById(trackId);
   var wrap = track ? track.closest('.projects-marquee, .cert-marquee-row') : null;
   if(!track || !wrap) return;
 
-  var native = COARSE;
-  var copies = native ? 4 : 2;
-  var half = 0;
+  // Tanggalin ang hardcoded duplicates sa HTML; JS na ang gagawa ng clones
+  Array.prototype.slice.call(track.children).forEach(function(k){
+    if(k.getAttribute('aria-hidden') === 'true') track.removeChild(k);
+  });
+  var items = Array.prototype.slice.call(track.children);
+  if(!items.length) return;
+
+  var period = 0;
   var pos = 0;
   var speed = 0;
+  var lastW = 0;
   var inView = true;
-  var ready = false;
 
   var dragging = false;
   var moved = false;
@@ -483,22 +483,67 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   var MAX_V = 3500;
   var FRICTION = 3.2;
 
-  var touching = false;
-  var userScroll = false;
-  var userScrollT = null;
-  var lastSet = 0;
-  var lastTickPos = 0;
+  function prepImgs(root){
+    Array.prototype.forEach.call(root.querySelectorAll('img'), function(im){
+      im.decoding = 'async';
+      im.loading = 'eager';
+      im.draggable = false;
+      im.style.webkitUserDrag = 'none';
+      im.style.webkitTouchCallout = 'none';
+    });
+  }
+  prepImgs(track);
 
-  Array.prototype.forEach.call(track.querySelectorAll('img'), function(im){
-    im.decoding = 'async';
-    im.loading = 'eager';
-    im.draggable = false;
-    im.style.webkitUserDrag = 'none';
-    im.style.webkitTouchCallout = 'none';
-    if(im.decode){
-      im.decode().catch(function(){});
+  function makeClone(it){
+    var cl = it.cloneNode(true);
+    cl.classList.add('is-clone');
+    cl.setAttribute('aria-hidden', 'true');
+    Array.prototype.forEach.call(cl.querySelectorAll('img'), function(im){ im.alt = ''; });
+    prepImgs(cl);
+    return cl;
+  }
+
+  function wrapPos(p){
+    if(period <= 0) return 0;
+    p = p % period;
+    if(p < 0) p += period;
+    return p;
+  }
+
+  function build(){
+    Array.prototype.slice.call(track.querySelectorAll('.is-clone')).forEach(function(n){
+      track.removeChild(n);
+    });
+    var probe = makeClone(items[0]);
+    track.appendChild(probe);
+    var p = probe.offsetLeft - items[0].offsetLeft;
+    track.removeChild(probe);
+    if(p <= 0) return false;
+    period = p;
+
+    var vw = wrap.clientWidth || window.innerWidth;
+    var sets = Math.max(2, Math.ceil(1 + vw / period) + 1);
+    for(var c = 1; c < sets; c++){
+      items.forEach(function(it){ track.appendChild(makeClone(it)); });
     }
-  });
+    speed = (period / loopSeconds) * direction;
+    return true;
+  }
+
+  function render(){
+    if(lastRendered !== null && Math.abs(pos - lastRendered) < 0.02) return;
+    lastRendered = pos;
+    track.style.transform = 'translate3d(' + (-pos).toFixed(2) + 'px,0,0)';
+  }
+
+  function rebuild(first){
+    var frac = (!first && period) ? wrapPos(pos) / period : 0;
+    if(!build()) return;
+    lastW = wrap.clientWidth;
+    pos = frac * period;
+    lastRendered = null;
+    render();
+  }
 
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
@@ -510,137 +555,22 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
   track.style.userSelect = 'none';
   track.style.webkitUserSelect = 'none';
   track.style.webkitTouchCallout = 'none';
-
-  function measure(){
-    half = track.scrollWidth / copies;
-    speed = (half / loopSeconds) * direction;
-    if(native && half > 0){
-      if(!ready){
-        ready = true;
-        pos = half * 2;
-        lastSet = pos;
-        wrap.scrollLeft = pos;
-      } else if(pos < half * 1.25 || pos > half * 2.75){
-        pos = half * 2;
-        lastSet = pos;
-        wrap.scrollLeft = pos;
-      }
-    }
-  }
-
-  function wrapPos(p){
-    if(half <= 0) return 0;
-    p = p % half;
-    if(p < 0) p += half;
-    return p;
-  }
-
-  if(native){
-    addNativeScrollStyle();
-    wrap.classList.add('cert-native-scroll');
-    wrap.style.overflowX = 'auto';
-    wrap.style.overflowY = 'hidden';
-    wrap.style.webkitOverflowScrolling = 'touch';
-    wrap.style.touchAction = 'pan-x pan-y';
-    wrap.style.overscrollBehaviorX = 'contain';
-    wrap.style.scrollBehavior = 'auto';
-    wrap.style.scrollSnapType = 'none';
-    track.style.transform = 'none';
-    track.style.willChange = 'auto';
-    track.style.touchAction = 'pan-x pan-y';
-
-    Array.prototype.slice.call(track.children).forEach(function(k){
-      var cl = k.cloneNode(true);
-      cl.setAttribute('aria-hidden', 'true');
-      Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function(n){ n.removeAttribute('id'); });
-      if(cl.id) cl.removeAttribute('id');
-      Array.prototype.forEach.call(cl.querySelectorAll('img'), function(im){
-        im.decoding = 'async';
-        im.loading = 'eager';
-        im.draggable = false;
-      });
-      track.appendChild(cl);
-    });
-
-    var settle = function(){
-      if(half <= 0) return;
-      var sl = wrap.scrollLeft;
-      if(sl >= half * 1.25 && sl <= half * 2.75){
-        pos = sl;
-        lastSet = sl;
-        return;
-      }
-      var p = wrapPos(sl);
-      var t = (p >= half / 2) ? p + half : p + half * 2;
-      pos = t;
-      lastSet = t;
-      wrap.scrollLeft = t;
-    };
-
-    wrap.addEventListener('scroll', function(){
-      var sl = wrap.scrollLeft;
-      if(Math.abs(sl - lastSet) < 2) return;
-      userScroll = true;
-      pos = sl;
-      clearTimeout(userScrollT);
-      userScrollT = setTimeout(function(){
-        userScroll = false;
-        if(!touching) settle();
-      }, 180);
-      if(Math.abs(sl - lastTickPos) > 140){
-        lastTickPos = sl;
-        SFX.tick();
-      }
-    }, { passive:true });
-
-    wrap.addEventListener('touchstart', function(){
-      touching = true;
-      momentum = false;
-    }, { passive:true });
-
-    var touchDone = function(){
-      touching = false;
-      setTimeout(function(){
-        if(!touching && !userScroll) settle();
-      }, 80);
-    };
-    wrap.addEventListener('touchend', touchDone, { passive:true });
-    wrap.addEventListener('touchcancel', touchDone, { passive:true });
-
-    var nativeStep = function(dt){
-      if(!ready || !inView || touching || userScroll) return;
-      pos += speed * dt;
-      if(pos > half * 2.75) pos -= half;
-      else if(pos < half * 1.25) pos += half;
-      lastSet = pos;
-      wrap.scrollLeft = pos;
-    };
-
-    window.addEventListener('resize', measure);
-    window.addEventListener('load', measure);
-    measure();
-
-    MARQUEE_STEPS.push(nativeStep);
-    if(!MARQUEE_STARTED){
-      MARQUEE_STARTED = true;
-      requestAnimationFrame(marqueeLoop);
-    }
-    return;
-  }
-
   track.style.willChange = 'transform';
   track.style.backfaceVisibility = 'hidden';
   track.style.touchAction = 'pan-y';
   wrap.style.touchAction = 'pan-y';
   wrap.style.overscrollBehaviorX = 'contain';
 
-  function render(){
-    if(lastRendered !== null && Math.abs(pos - lastRendered) < 0.02) return;
-    lastRendered = pos;
-    track.style.transform = 'translate3d(' + (-pos).toFixed(2) + 'px,0,0)';
+  var rT;
+  function onResize(){
+    clearTimeout(rT);
+    rT = setTimeout(function(){
+      if(wrap.clientWidth !== lastW) rebuild(false);
+    }, 150);
   }
 
   function step(dt){
+    if(!period) return;
     if(!dragging && !inView) return;
 
     if(dragging){
@@ -701,9 +631,9 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
     curDx = dx;
 
     var now = performance.now();
-    var dt = now - lastT;
-    if(dt > 0){
-      var inst = -(e.clientX - lastX) / dt * 1000;
+    var dtm = now - lastT;
+    if(dtm > 0){
+      var inst = -(e.clientX - lastX) / dtm * 1000;
       vel = vel * 0.6 + inst * 0.4;
       lastX = e.clientX;
       lastT = now;
@@ -717,7 +647,7 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
 
   function pointerUp(){
     if(!dragging) return;
-    dragging = false;
+    dragging = false; // laging nabibitawan na ngayon
     if(moved){
       setDragging(false);
       if(track.releasePointerCapture){
@@ -740,17 +670,20 @@ function initSwipeMarquee(trackId, loopSeconds, direction){
 
   track.addEventListener('pointerdown', pointerDown);
   track.addEventListener('pointermove', pointerMove, { passive:true });
-  track.addEventListener('pointerup', pointerUp);
-  track.addEventListener('pointercancel', pointerUp);
   track.addEventListener('lostpointercapture', pointerUp);
+  // Ito ang fix sa pag-stop: sa window na, para hindi mamiss ang release
+  window.addEventListener('pointerup', pointerUp);
+  window.addEventListener('pointercancel', pointerUp);
+  window.addEventListener('blur', pointerUp);
 
   track.addEventListener('click', function(e){
     if(moved){ e.preventDefault(); e.stopPropagation(); }
   }, true);
 
-  window.addEventListener('resize', measure);
-  window.addEventListener('load', measure);
-  measure();
+  window.addEventListener('resize', onResize);
+  window.addEventListener('load', function(){ rebuild(false); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ rebuild(false); });
+  rebuild(true);
 
   MARQUEE_STEPS.push(step);
   if(!MARQUEE_STARTED){
@@ -1433,16 +1366,4 @@ function adjustAllTechTips(){
   SCROLL_FNS.push(function () {
     paint(lock || current());
   });
-})();
-
-(function () {
-  function releaseTracks(e) {
-    document.querySelectorAll('.cert-track').forEach(function (t) {
-      if (e && e.target && t.contains(e.target)) return;
-      t.dispatchEvent(new PointerEvent('pointerup'));
-    });
-  }
-  window.addEventListener('pointerup', releaseTracks, true);
-  window.addEventListener('pointercancel', releaseTracks, true);
-  window.addEventListener('blur', function () { releaseTracks(); });
 })();
