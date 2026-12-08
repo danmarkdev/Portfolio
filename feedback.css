@@ -396,3 +396,10 @@
     -webkit-touch-callout:default;
   }
 }
+
+@media(min-width:1381px){
+  .fb-wrap{width:calc(100% - 3rem)}
+  .fb-grid{gap:16px}
+  .fb-card{padding:18px}
+  .fb-text{font-size:.8rem;line-height:1.5}
+}
