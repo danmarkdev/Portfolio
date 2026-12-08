@@ -22,6 +22,9 @@
   var submitBtn = document.getElementById('fbSubmit');
   if (!grid || !modal || !form) return;
 
+  var TOUCH = false;
+  try { TOUCH = window.matchMedia('(pointer: coarse)').matches; } catch (e) { TOUCH = false; }
+
   var configured = /^https?:\/\//.test(SUPABASE_URL) && SUPABASE_KEY.indexOf('YOUR_') !== 0;
   var rating = 5;
   var openedAt = 0;
@@ -211,6 +214,7 @@
   }
 
   function keepScroll() {
+    if (TOUCH) return;
     if (Math.abs(currentY() - lockY) > 1) {
       window.scrollTo({ top: lockY, left: 0, behavior: 'instant' });
     }
@@ -222,6 +226,7 @@
     lockY = currentY();
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    if (TOUCH) return;
     setTimeout(function () {
       try { nameEl.focus({ preventScroll: true }); } catch (err) { nameEl.focus(); }
       keepScroll();
@@ -243,7 +248,7 @@
     e.preventDefault();
   }
   modal.addEventListener('wheel', blockOutside, { passive: false });
-  modal.addEventListener('touchmove', blockOutside, { passive: false });
+  if (!TOUCH) modal.addEventListener('touchmove', blockOutside, { passive: false });
 
   openBtn.addEventListener('click', openModal);
   closeBtn.addEventListener('click', closeModal);
