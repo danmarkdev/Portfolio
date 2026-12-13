@@ -1478,3 +1478,58 @@ function adjustAllTechTips(){
 
   wrap.insertBefore(layer, wrap.firstChild);
 })();
+
+(function () {
+  var wrap = document.getElementById('welcome');
+  if (!wrap) return;
+
+  var nameEl = wrap.querySelector('.welcome-name');
+  if (nameEl) nameEl.setAttribute('data-full', 'Danmark Rosalejos');
+
+  var old = wrap.querySelector('.welcome-icons');
+  if (old) old.remove();
+
+  var slugs = [
+    'html5', 'css3', 'javascript', 'typescript', 'react', 'tailwindcss',
+    'bootstrap', 'php', 'laravel', 'nodedotjs', 'mysql', 'mongodb',
+    'supabase', 'sqlite', 'git', 'github', 'vercel', 'python',
+    'postgresql', 'npm', 'figma', 'docker'
+  ];
+
+  var layer = document.createElement('div');
+  layer.className = 'welcome-icons';
+
+  var COLS = 6, ROWS = 4, n = 0;
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+   
+      if (c >= 1 && c <= 4 && r >= 1 && r <= 2) continue;
+      if (n >= slugs.length) break;
+
+      var x = (c + 0.5) / COLS * 100 + (Math.random() * 6 - 3);
+      var y = (r + 0.5) / ROWS * 100 + (Math.random() * 8 - 4);
+
+      var el = document.createElement('span');
+      el.className = 'welcome-ico';
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      el.style.setProperty('--s', (32 + Math.random() * 18).toFixed(0) + 'px');
+      el.style.setProperty('--o', (0.16 + Math.random() * 0.12).toFixed(2));
+      el.style.setProperty('--t', (5 + Math.random() * 4).toFixed(1) + 's');
+      el.style.setProperty('--d', (Math.random() * 1.2).toFixed(2) + 's');
+
+      var img = document.createElement('img');
+      img.src = 'https://cdn.simpleicons.org/' + slugs[n++] + '/ffffff';
+      img.alt = '';
+      img.decoding = 'async';
+     
+      img.onerror = (function (node) {
+        return function () { node.remove(); };
+      })(el);
+      el.appendChild(img);
+      layer.appendChild(el);
+    }
+  }
+
+  wrap.insertBefore(layer, wrap.firstChild);
+})();
