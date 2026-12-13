@@ -1362,8 +1362,3 @@ function adjustAllTechTips(){
     paint(lock || current());
   });
 })();
-
-(function () {
-  var wrap = document.getElementById('welcome');
-  var out = document.getElementById('welcomeText');
-  if (!wrap || !out) return;
