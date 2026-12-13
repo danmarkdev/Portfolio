@@ -4105,3 +4105,28 @@ html body .welcome .welcome-role{
 @media(prefers-reduced-motion:reduce){
   .welcome-ico{animation:welcomeIcoIn 1s ease forwards}
 }
+
+html body .welcome .welcome-eyebrow{display:none !important}
+
+html body .welcome .welcome-name{
+  position:relative;
+  display:inline-block;
+  text-align:left;
+  white-space:nowrap;
+}
+html body .welcome .welcome-name::before{
+  content:attr(data-full);
+  display:block;
+  visibility:hidden;
+  white-space:nowrap;
+}
+html body .welcome .welcome-name > span{
+  position:absolute;
+  left:0;
+  top:0;
+  white-space:nowrap;
+}
+
+html body .welcome-ico img{
+  filter:none;
+}
