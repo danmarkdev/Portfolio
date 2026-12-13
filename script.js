@@ -1598,3 +1598,61 @@ function adjustAllTechTips(){
 
   wrap.insertBefore(layer, wrap.firstChild);
 })();
+
+(function () {
+  var wrap = document.getElementById('welcome');
+  if (!wrap) return;
+
+  wrap.querySelectorAll('.welcome-icons').forEach(function (n) { n.remove(); });
+
+  var slugs = [
+    'html5', 'javascript', 'react', 'tailwindcss', 'bootstrap', 'php',
+    'laravel', 'nodedotjs', 'mysql', 'mongodb', 'supabase', 'sqlite',
+    'git', 'github', 'vercel', 'netlify', 'xampp', 'render'
+  ];
+
+  var mobile = window.innerWidth <= 700;
+  var COLS = mobile ? 4 : 6;
+  var ROWS = mobile ? 7 : 4;
+
+  var layer = document.createElement('div');
+  layer.className = 'welcome-icons';
+
+  var n = 0;
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      
+      if (mobile) {
+        if (r === 3) continue;
+      } else {
+        if (r === 1 && c >= 1 && c <= 4) continue;
+        if (r === 2 && c >= 2 && c <= 3) continue; 
+      }
+
+      var x = (c + 0.5) / COLS * 100 + (Math.random() * 4 - 2);
+      var y = (r + 0.5) / ROWS * 100 + (Math.random() * 5 - 2.5);
+
+      var el = document.createElement('span');
+      el.className = 'welcome-ico';
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      el.style.setProperty('--s', (mobile ? 28 : 32) + Math.round(Math.random() * 16) + 'px');
+      el.style.setProperty('--o', (0.16 + Math.random() * 0.12).toFixed(2));
+      el.style.setProperty('--t', (5 + Math.random() * 4).toFixed(1) + 's');
+      el.style.setProperty('--d', (Math.random() * 1.2).toFixed(2) + 's');
+
+      var img = document.createElement('img');
+      img.src = 'https://cdn.simpleicons.org/' + slugs[n % slugs.length] + '/ffffff';
+      n++;
+      img.alt = '';
+      img.decoding = 'async';
+      img.onerror = (function (node) {
+        return function () { node.remove(); };
+      })(el);
+      el.appendChild(img);
+      layer.appendChild(el);
+    }
+  }
+
+  wrap.insertBefore(layer, wrap.firstChild);
+})();
