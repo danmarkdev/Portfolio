@@ -1390,3 +1390,43 @@ function adjustAllTechTips(){
 
   setTimeout(type, 400);
 })();
+
+(function () {
+  var wrap = document.getElementById('welcome');
+  var out = document.getElementById('welcomeText');
+  if (!wrap || !out) return;
+
+  var FULL = 'Danmark Rosalejos';
+  var nameEl = wrap.querySelector('.welcome-name');
+
+  var frame = document.createElement('div');
+  frame.className = 'welcome-frame';
+  frame.innerHTML =
+    '<span class="wc wc-tl"></span><span class="wc wc-tr"></span>' +
+    '<span class="wc wc-bl"></span><span class="wc wc-br"></span>' +
+    '<p class="welcome-eyebrow">Welcome to my portfolio</p>';
+  wrap.insertBefore(frame, nameEl);
+  frame.appendChild(nameEl);
+
+  var role = document.createElement('p');
+  role.className = 'welcome-role';
+  role.innerHTML = 'Software Engineer &bull; Web &amp; AI Developer';
+  frame.appendChild(role);
+  
+  var bottom = document.createElement('div');
+  bottom.className = 'welcome-bottom';
+  bottom.innerHTML =
+    '<div class="welcome-bar"><span class="welcome-fill"></span></div>' +
+    '<span class="welcome-pct">0%</span>';
+  wrap.appendChild(bottom);
+
+  var fill = bottom.querySelector('.welcome-fill');
+  var pct = bottom.querySelector('.welcome-pct');
+
+  new MutationObserver(function () {
+    var p = Math.min(100, out.textContent.length / FULL.length * 100);
+    fill.style.transform = 'scaleX(' + p / 100 + ')';
+    pct.textContent = Math.round(p) + '%';
+    if (p >= 100) wrap.classList.add('done');
+  }).observe(out, { childList: true, characterData: true, subtree: true });
+})();
