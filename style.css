@@ -4130,3 +4130,31 @@ html body .welcome .welcome-name > span{
 html body .welcome-ico img{
   filter:none;
 }
+
+html body .welcome{
+  background:#000000;
+}
+html body .welcome::before{
+  inset:0;
+  animation:none;
+  background-size:48px 48px;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 75% 70% at 60% 45%,#000 20%,transparent 100%);
+}
+html body .welcome::after{
+  background:none;
+}
+
+@media(max-width:960px),(hover:none){
+  html body .welcome::before{
+    background-size:32px 32px;
+    background-image:
+      linear-gradient(rgba(255,255,255,.085) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.085) 1px,transparent 1px);
+    -webkit-mask-image:radial-gradient(ellipse 110% 80% at 50% 38%,#000 25%,transparent 100%);
+    mask-image:radial-gradient(ellipse 110% 80% at 50% 38%,#000 25%,transparent 100%);
+  }
+}
