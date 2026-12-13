@@ -1533,3 +1533,68 @@ function adjustAllTechTips(){
 
   wrap.insertBefore(layer, wrap.firstChild);
 })();
+
+(function () {
+  var wrap = document.getElementById('welcome');
+  if (!wrap) return;
+
+  wrap.querySelectorAll('.welcome-icons').forEach(function (n) { n.remove(); });
+
+  var slugs = [
+    'html5', 'css3', 'javascript', 'bootstrap', 'tailwindcss', 'react',
+    'php', 'laravel', 'nodedotjs', 'openjdk', 'csharp', 'dotnet',
+    'mysql', 'sqlite', 'mongodb', 'supabase', 'git', 'github',
+    'vercel', 'netlify', 'render', 'xampp', 'visualstudiocode',
+    'visualstudio', 'apachenetbeanside', 'mxlinux'
+  ];
+
+  for (var k = slugs.length - 1; k > 0; k--) {
+    var j = Math.floor(Math.random() * (k + 1));
+    var tmp = slugs[k]; slugs[k] = slugs[j]; slugs[j] = tmp;
+  }
+
+  var mobile = window.innerWidth <= 700;
+  var COLS = mobile ? 5 : 8;
+  var ROWS = mobile ? 8 : 5;
+  
+  var safe = mobile
+    ? { x1: 6,  x2: 94, y1: 38, y2: 62 }
+    : { x1: 24, x2: 76, y1: 34, y2: 66 };
+
+  var layer = document.createElement('div');
+  layer.className = 'welcome-icons';
+
+  var n = 0;
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      var cx = (c + 0.5) / COLS * 100;
+      var cy = (r + 0.5) / ROWS * 100;
+      if (cx > safe.x1 && cx < safe.x2 && cy > safe.y1 && cy < safe.y2) continue;
+
+      var x = cx + (Math.random() * 4 - 2);
+      var y = cy + (Math.random() * 4 - 2);
+
+      var el = document.createElement('span');
+      el.className = 'welcome-ico';
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      el.style.setProperty('--s', (mobile ? 28 : 34) + Math.round(Math.random() * 10) + 'px');
+      el.style.setProperty('--o', (0.16 + Math.random() * 0.12).toFixed(2));
+      el.style.setProperty('--t', (5 + Math.random() * 4).toFixed(1) + 's');
+      el.style.setProperty('--d', (Math.random() * 1.2).toFixed(2) + 's');
+
+      var img = document.createElement('img');
+      img.src = 'https://cdn.simpleicons.org/' + slugs[n % slugs.length] + '/ffffff';
+      n++;
+      img.alt = '';
+      img.decoding = 'async';
+      img.onerror = (function (node) {
+        return function () { node.remove(); };
+      })(el);
+      el.appendChild(img);
+      layer.appendChild(el);
+    }
+  }
+
+  wrap.insertBefore(layer, wrap.firstChild);
+})();
