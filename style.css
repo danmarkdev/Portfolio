@@ -3858,3 +3858,20 @@ html body .cert-item.is-clone{
 html body .cert-img-wrap{
   background:#000000 !important;
 }
+
+@media(min-width:961px){
+  html body #testimonials .testimonial-deck .testi-card{
+    position:relative !important;
+    z-index:1 !important;
+    outline:none !important;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  html body #testimonials .testimonial-deck .testi-card:hover,
+  html body #testimonials .testimonial-deck .testi-card:active,
+  html body #testimonials .testimonial-deck .testi-card:focus,
+  html body #testimonials .testimonial-deck .testi-card:focus-within{
+    z-index:5 !important;
+    border-color:#ffffff !important;
+  }
+}
