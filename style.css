@@ -3934,3 +3934,131 @@ body.is-loading{overflow:hidden}
   .welcome::before{background-size:32px 32px}
   .welcome-name{letter-spacing:.05em}
 }
+
+/* ===== Welcome loader: upgrade (override) ===== */
+html body .welcome{
+  overflow:hidden;
+  flex-direction:column;
+  opacity:1;
+  transform:translateY(0);
+  transition:transform .75s cubic-bezier(.76,0,.24,1), visibility 0s linear .75s;
+  animation:welcomeFailsafe2 .75s cubic-bezier(.76,0,.24,1) 7s forwards;
+}
+html body .welcome.hide{
+  opacity:1;
+  transform:translateY(-100%);
+  visibility:hidden;
+}
+
+html body .welcome::before{
+  inset:-48px;
+  background-size:48px 48px;
+  background-image:
+    linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 10%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 10%,transparent 100%);
+  animation:welcomeGrid 4s linear infinite;
+}
+
+html body .welcome::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle 380px at 50% 50%,rgba(255,255,255,.08),transparent 70%);
+}
+
+.welcome-frame{
+  position:relative;
+  z-index:1;
+  padding:3rem 3.5rem;
+  text-align:center;
+}
+.welcome-frame .welcome-name{margin:0}
+
+.wc{
+  position:absolute;
+  width:22px;
+  height:22px;
+  border:0 solid rgba(255,255,255,.7);
+  opacity:0;
+  animation:welcomeIn .6s ease .2s forwards;
+}
+.wc-tl{top:0;left:0;border-top-width:2px;border-left-width:2px}
+.wc-tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
+.wc-bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.wc-br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+
+.welcome-eyebrow{
+  font-family:var(--font-body);
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:rgba(230,230,238,.6);
+  margin:0 0 1.1rem;
+  opacity:0;
+  animation:welcomeIn .8s ease .3s forwards;
+}
+.welcome-role{
+  font-family:var(--font-mono);
+  font-size:.85rem;
+  letter-spacing:.12em;
+  color:rgba(230,230,238,.7);
+  margin:1rem 0 0;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.welcome.done .welcome-role{opacity:1;transform:none}
+.welcome.done .welcome-name span::after{animation:none;opacity:0}
+
+.welcome-bottom{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:2.2rem;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.6rem;
+}
+.welcome-bar{
+  width:min(260px,60vw);
+  height:2px;
+  background:rgba(255,255,255,.15);
+  overflow:hidden;
+}
+.welcome-fill{
+  display:block;
+  width:100%;
+  height:100%;
+  background:#e6e6ee;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .15s linear;
+}
+.welcome-pct{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.2em;
+  color:rgba(230,230,238,.55);
+}
+
+@keyframes welcomeIn{to{opacity:1}}
+@keyframes welcomeGrid{to{transform:translateY(48px)}}
+@keyframes welcomeFailsafe2{to{transform:translateY(-100%);visibility:hidden}}
+
+@media(max-width:700px){
+  html body .welcome::before{
+    inset:-32px;
+    background-size:32px 32px;
+    animation-name:welcomeGridM;
+  }
+  @keyframes welcomeGridM{to{transform:translateY(32px)}}
+  .welcome-frame{padding:2.2rem 1.6rem}
+  .welcome-eyebrow{font-size:.62rem;letter-spacing:.25em}
+  .welcome-role{font-size:.68rem}
+}
