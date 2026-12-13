@@ -4158,3 +4158,41 @@ html body .welcome::after{
     mask-image:radial-gradient(ellipse 110% 80% at 50% 38%,#000 25%,transparent 100%);
   }
 }
+
+/* ===== Welcome loader: v6 (minimal + code-style) ===== */
+
+/* itago ang lahat ng icons */
+html body .welcome .welcome-icons{display:none !important}
+
+/* code lines */
+.welcome-code{
+  font-family:var(--font-mono);
+  font-size:.9rem;
+  font-weight:500;
+  letter-spacing:.04em;
+  color:rgba(230,230,238,.55);
+  white-space:nowrap;
+}
+.welcome-code .kw{color:rgba(230,230,238,.9)}
+.welcome-code .pn{color:rgba(230,230,238,.4)}
+
+.welcome-code-top{
+  margin-bottom:1.1rem;
+  opacity:0;
+  animation:welcomeIn .7s ease .35s forwards;
+}
+.welcome-code-bottom{
+  margin-top:1rem;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+html body .welcome.done .welcome-code-bottom{
+  opacity:1;
+  transform:none;
+}
+
+@media(max-width:700px){
+  .welcome-code{font-size:.7rem}
+  .welcome-code-top{margin-bottom:.8rem}
+}
