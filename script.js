@@ -1431,45 +1431,50 @@ function adjustAllTechTips(){
   }).observe(out, { childList: true, characterData: true, subtree: true });
 })();
 
-html body .welcome .welcome-bottom,
-html body .welcome .welcome-role{
-  display:none !important;
-}
+(function () {
+  var wrap = document.getElementById('welcome');
+  if (!wrap) return;
 
-.welcome-icons{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  overflow:hidden;
-}
-.welcome-ico{
-  position:absolute;
-  width:var(--s,40px);
-  height:var(--s,40px);
-  margin:calc(var(--s,40px) / -2) 0 0 calc(var(--s,40px) / -2);
-  opacity:0;
-  animation:
-    welcomeIcoIn 1s ease var(--d,0s) forwards,
-    welcomeIcoFloat var(--t,7s) ease-in-out var(--d,0s) infinite alternate;
-}
-.welcome-ico img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-  filter:brightness(0) invert(1);
-}
+  var SI = 'https://cdn.simpleicons.org/';
+  var DV = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
+  var icons = [
+    SI + 'html5', DV + 'css3/css3-original.svg', SI + 'javascript', SI + 'react',
+    SI + 'tailwindcss', SI + 'bootstrap', SI + 'php', SI + 'laravel',
+    SI + 'nodedotjs', DV + 'java/java-original.svg', SI + 'mysql', SI + 'mongodb',
+    SI + 'supabase', DV + 'sqlite/sqlite-original.svg', SI + 'git', SI + 'github',
+    SI + 'vercel', DV + 'vscode/vscode-original.svg'
+  ];
 
-@keyframes welcomeIcoIn{to{opacity:var(--o,.16)}}
-@keyframes welcomeIcoFloat{
-  from{transform:translate3d(0,-12px,0) rotate(-6deg)}
-  to{transform:translate3d(0,14px,0) rotate(6deg)}
-}
+  var layer = document.createElement('div');
+  layer.className = 'welcome-icons';
 
-@media(max-width:700px){
-  .welcome-ico{--s:30px}
-}
-@media(prefers-reduced-motion:reduce){
-  .welcome-ico{animation:welcomeIcoIn 1s ease forwards}
-}
+  var COLS = 5, ROWS = 4, n = 0;
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      
+      if (c >= 1 && c <= 3 && r >= 1 && r <= 2) continue;
+      if (n >= icons.length) break;
+
+      var x = (c + 0.5) / COLS * 100 + (Math.random() * 8 - 4);
+      var y = (r + 0.5) / ROWS * 100 + (Math.random() * 10 - 5);
+
+      var el = document.createElement('span');
+      el.className = 'welcome-ico';
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      el.style.setProperty('--s', (30 + Math.random() * 22).toFixed(0) + 'px');
+      el.style.setProperty('--o', (0.12 + Math.random() * 0.12).toFixed(2));
+      el.style.setProperty('--t', (5 + Math.random() * 4).toFixed(1) + 's');
+      el.style.setProperty('--d', (Math.random() * 1.2).toFixed(2) + 's');
+
+      var img = document.createElement('img');
+      img.src = icons[n++];
+      img.alt = '';
+      img.decoding = 'async';
+      el.appendChild(img);
+      layer.appendChild(el);
+    }
+  }
+
+  wrap.insertBefore(layer, wrap.firstChild);
+})();
