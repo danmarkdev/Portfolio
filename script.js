@@ -1362,3 +1362,31 @@ function adjustAllTechTips(){
     paint(lock || current());
   });
 })();
+
+(function () {
+  var wrap = document.getElementById('welcome');
+  var out = document.getElementById('welcomeText');
+  if (!wrap || !out) return;
+
+  var text = 'Danmark Rosalejos';
+  var i = 0;
+  document.body.classList.add('is-loading');
+
+  function finish() {
+    wrap.classList.add('hide');
+    document.body.classList.remove('is-loading');
+    setTimeout(function () { wrap.remove(); }, 800);
+  }
+
+  function type() {
+    if (i <= text.length) {
+      out.textContent = text.slice(0, i);
+      i++;
+      setTimeout(type, 80 + Math.random() * 70);
+    } else {
+      setTimeout(finish, 800);
+    }
+  }
+
+  setTimeout(type, 400);
+})();
