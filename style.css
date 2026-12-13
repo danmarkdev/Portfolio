@@ -3835,3 +3835,26 @@ body.cert-dragging::after{animation-play-state:paused !important}
 @media(max-width:700px){
   .cert-item{margin-right:.5rem}
 }
+
+html body #testimonials .testimonial-deck,
+html body #testimonials .testimonial-deck .testi-card,
+html body #testimonials .testimonial-deck .testi-card:hover,
+html body #testimonials .testimonial-deck .testi-card.testi-active,
+html body #testimonials .testimonial-deck .testi-card.testi-far,
+html body #testimonials .testimonial-deck .testi-card.testi-out,
+html body #testimonials .testimonial-deck .testi-card:not(.testi-active){
+  background:#000000 !important;
+}
+
+html body .cert-item,
+html body .cert-item:hover,
+html body .cert-item:active,
+html body .cert-item:focus,
+html body .cert-item:focus-within,
+html body .cert-track.dragging .cert-item,
+html body .cert-item.is-clone{
+  background:#000000 !important;
+}
+html body .cert-img-wrap{
+  background:#000000 !important;
+}
