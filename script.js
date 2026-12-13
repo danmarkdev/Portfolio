@@ -1656,26 +1656,3 @@ function adjustAllTechTips(){
 
   wrap.insertBefore(layer, wrap.firstChild);
 })();
-
-/* ===== Welcome loader: v6 (code-style lines) ===== */
-(function () {
-  var wrap = document.getElementById('welcome');
-  if (!wrap) return;
-
-  // tanggalin ang icons para hindi na mag-load
-  wrap.querySelectorAll('.welcome-icons').forEach(function (n) { n.remove(); });
-
-  var frame = wrap.querySelector('.welcome-frame');
-  var nameEl = wrap.querySelector('.welcome-name');
-  if (!frame || !nameEl) return;
-
-  var top = document.createElement('p');
-  top.className = 'welcome-code welcome-code-top';
-  top.innerHTML = '<span class="kw">const</span> developer <span class="pn">=</span>';
-  frame.insertBefore(top, nameEl);
-
-  var bottom = document.createElement('p');
-  bottom.className = 'welcome-code welcome-code-bottom';
-  bottom.innerHTML = '<span class="pn">// </span>Hello, World!';
-  frame.appendChild(bottom);
-})();
