@@ -28,26 +28,26 @@
 
 <header id="header">
   <a href="#home" class="logo">Dan.Dev</a>
-  <nav id="nav">
-    <a href="#about">About</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#projects">Projects</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#education">Education</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#feedback">Feedback</a>
-  </nav>
+  <div class="mobile-nav" id="mnav">
+  <a href="#home" onclick="closeMenu()">About</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#skills" onclick="closeMenu()">Expertise</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#certificates" onclick="closeMenu()">Certificates</a>
+  <a href="#feedback" onclick="closeMenu()">Feedback</a>
+</div>
   <button class="hamburger" id="hbg" aria-label="Toggle menu" aria-expanded="false"> 
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <div class="mobile-nav" id="mnav">
-  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#home" onclick="closeMenu()">About</a>
   <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
   <a href="#projects" onclick="closeMenu()">Projects</a>
-  <a href="#expertise" onclick="closeMenu()">Expertise</a>
-  <a href="#education" onclick="closeMenu()">education</a>
+  <a href="#skills" onclick="closeMenu()">Expertise</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
   <a href="#certificates" onclick="closeMenu()">Certificates</a>
   <a href="#feedback" onclick="closeMenu()">Feedback</a>
 </div>
