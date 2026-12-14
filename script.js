@@ -2019,3 +2019,15 @@ function adjustAllTechTips(){
   img.onload = function () { if (build()) start(); };
   img.src = SRC;
 })();
+
+(function () {
+  var root = document.documentElement;
+  var timer;
+  window.addEventListener('scroll', function () {
+    if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      root.classList.remove('is-scrolling');
+    }, 140);
+  }, { passive: true });
+})();
