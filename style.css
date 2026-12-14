@@ -5556,3 +5556,52 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
     padding:.95rem 2rem;
   }
 }
+
+.hx-langs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  margin:1.8rem 0 0;
+  max-width:520px;
+}
+
+.hx-lang{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(0,0,0,.55);
+  transition:border-color .2s ease, transform .2s ease;
+}
+
+.hx-lang img{
+  width:24px;
+  height:24px;
+  object-fit:contain;
+  filter:brightness(0) invert(1);
+}
+
+.hx-lang:hover{
+  border-color:#ffffff;
+  transform:translateY(-2px);
+}
+
+@media(max-width:960px){
+  .hx-langs{
+    margin-top:1.4rem;
+    max-width:none;
+  }
+}
+
+@media(max-width:480px){
+  .hx-lang{
+    width:38px;
+    height:38px;
+  }
+  .hx-lang img{
+    width:20px;
+    height:20px;
+  }
+}
