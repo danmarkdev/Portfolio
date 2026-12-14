@@ -5804,3 +5804,13 @@ html:has(.pc-dialog[open]){overflow:hidden}
   .ts-rail{gap:.75rem}
   .ts-card{flex-basis:85%;padding:1.25rem}
 }
+
+.pc-stage{position:relative}
+.pc-card{scroll-snap-stop:always}
+.pc-stage .pc-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:#000;border-color:#fff}
+.pc-stage .pc-prev{left:.75rem}
+.pc-stage .pc-next{right:.75rem}
+
+@media(hover:hover) and (pointer:fine) and (min-width:701px){
+  .pc-rail{overflow-x:hidden;cursor:auto}
+}
