@@ -5828,3 +5828,12 @@ html:has(.pc-dialog[open]){overflow:hidden}
   .pc-rail.drag{cursor:grabbing}
   .pc-card{scroll-snap-align:start}
 }
+
+@media(min-width:701px){
+  .pc-rail{
+    padding-left:1.5rem !important;
+    padding-right:1.5rem !important;
+    scroll-padding-left:1.5rem;
+    scroll-padding-right:1.5rem;
+  }
+}
