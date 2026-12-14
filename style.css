@@ -5815,3 +5815,16 @@ html:has(.pc-dialog[open]){overflow:hidden}
   .pc-rail{overflow-x:hidden;cursor:auto}
 }
 
+.pc-nav,
+.pc-stage .pc-arrow{display:none !important}
+
+@media(min-width:701px){
+  .pc-rail{
+    padding-left:0 !important;
+    padding-right:0 !important;
+    overflow-x:auto !important;
+    cursor:grab;
+  }
+  .pc-rail.drag{cursor:grabbing}
+  .pc-card{scroll-snap-align:start}
+}
