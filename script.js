@@ -2668,3 +2668,24 @@ function adjustAllTechTips(){
   };
   probe.src = 'portrait.jpeg';
 })();
+
+;(function () {
+  var d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+  if (d && d.get && d.configurable) {
+    Object.defineProperty(window, 'devicePixelRatio', {
+      configurable: true,
+      get: function () { return Math.min(d.get.call(window), 1.5); }
+    });
+  }
+
+  var s = document.createElement('style');
+  s.textContent =
+    '.hero.hx > .hx-card{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:rgba(0,0,0,.88) !important}' +
+    '.hx-bg{contain:layout paint}' +
+    'canvas.portrait-v2{will-change:transform;transform:translateZ(0)}' +
+    '#glowFx{will-change:transform,opacity}';
+  document.head.appendChild(s);
+
+  var old = document.getElementById('globe3d');
+  if (old) old.remove();
+})();
