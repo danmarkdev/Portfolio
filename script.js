@@ -2099,3 +2099,162 @@ function adjustAllTechTips(){
     }
   }, true);
 })();
+
+(function () {
+  var seen = false;
+  try { seen = sessionStorage.getItem('welcome_seen') === '1'; } catch (e) {}
+  if (seen) return;
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var hr = 12;
+  try {
+    hr = parseInt(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', hour12: false }), 10) % 24;
+  } catch (e) {}
+  var greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+
+  var STEPS = [
+    { cmd: 'whoami', out: 'danmark.rosalejos' },
+    { cmd: 'cat role.txt', out: 'Full-Stack Web Developer / AI Systems Builder' },
+    { cmd: 'ls stack/', out: 'html  css  javascript  php  node  mysql  supabase' },
+    { cmd: 'npm run build', progress: true }
+  ];
+
+  var css =
+    '#welcome{position:fixed;inset:0;z-index:5000;color:#fff;font-family:"JetBrains Mono",monospace;overflow:hidden;-webkit-user-select:none;user-select:none}' +
+    '#welcome .wl-panel{position:absolute;left:0;right:0;height:50.6%;background-color:#000;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px;transition:transform 1.05s cubic-bezier(.76,0,.24,1);will-change:transform}' +
+    '#welcome .wl-top{top:0;background-position:center bottom}' +
+    '#welcome .wl-bot{bottom:0;background-position:center top}' +
+    '#welcome .wl-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1rem,3vw,2.2rem);transition:opacity .35s ease}' +
+    '#welcome .wl-ui.out{opacity:0}' +
+    '#welcome .wl-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.74rem;letter-spacing:.04em;color:#a4a7b8}' +
+    '#welcome .wl-bar b{color:#fff;font-weight:700}' +
+    '#welcome .wl-right{display:flex;align-items:center;gap:1rem}' +
+    '#welcome .wl-clock{color:#fff;font-variant-numeric:tabular-nums}' +
+    '#welcome .wl-skip{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;padding:.35rem .8rem;cursor:pointer;transition:background .2s ease,color .2s ease}' +
+    '#welcome .wl-skip:hover{background:#fff;color:#000}' +
+    '#welcome .wl-mid{display:flex;align-items:center;justify-content:center}' +
+    '#welcome .wl-term{position:relative;width:min(680px,100%);background:rgba(0,0,0,.88);border:1px solid rgba(255,255,255,.3);box-shadow:0 30px 80px -20px rgba(0,0,0,.95)}' +
+    '#welcome .wl-term::before,#welcome .wl-term::after{content:"";position:absolute;width:12px;height:12px;border:1px solid #fff}' +
+    '#welcome .wl-term::before{top:-1px;left:-1px;border-right:0;border-bottom:0}' +
+    '#welcome .wl-term::after{bottom:-1px;right:-1px;border-left:0;border-top:0}' +
+    '#welcome .wl-tbar{display:flex;align-items:center;gap:.5rem;padding:.65rem .9rem;border-bottom:1px solid rgba(255,255,255,.2);font-size:.7rem;color:#a4a7b8}' +
+    '#welcome .wl-sq{width:9px;height:9px;border:1px solid rgba(255,255,255,.55)}' +
+    '#welcome .wl-sq:first-child{background:#fff}' +
+    '#welcome .wl-tname{margin-left:.5rem}' +
+    '#welcome .wl-body{padding:1.2rem 1.2rem 1.4rem;font-size:.86rem;line-height:1.75;min-height:290px}' +
+    '#welcome .wl-row{display:flex;flex-wrap:wrap;gap:.6rem;word-break:break-word}' +
+    '#welcome .wl-dim{color:#70748a}' +
+    '#welcome .wl-prompt{color:#22c55e;font-weight:700}' +
+    '#welcome .wl-out{color:#d6d9e4;padding-left:1.15rem;opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}' +
+    '#welcome .wl-out.show{opacity:1;transform:none}' +
+    '#welcome .wl-typing .wl-cmd::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.18em;background:#fff;animation:wlBlink 1s steps(1) infinite}' +
+    '#welcome .wl-ok{color:#22c55e;font-weight:700}' +
+    '#welcome .wl-bar-prog{color:#fff;letter-spacing:.02em}' +
+    '#welcome .wl-enter-wrap{margin-top:1.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}' +
+    '#welcome .wl-ready .wl-enter-wrap{opacity:1;transform:none;pointer-events:auto}' +
+    '#welcome .wl-enter{position:relative;background:#fff;color:#000;border:0;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9rem;padding:.85rem 1.6rem;cursor:pointer;transition:transform .2s ease}' +
+    '#welcome .wl-enter:hover{transform:translateY(-2px)}' +
+    '#welcome .wl-hint{font-size:.7rem;color:#70748a}' +
+    '#welcome .wl-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.7rem;color:#70748a}' +
+    '#welcome .wl-track{flex:1;height:2px;background:rgba(255,255,255,.16)}' +
+    '#welcome .wl-fill{height:100%;background:#fff;transform:scaleX(0);transform-origin:left center;box-shadow:0 0 12px rgba(255,255,255,.7)}' +
+    '#welcome .wl-flare{position:absolute;left:0;top:50%;width:100%;height:2px;background:#fff;z-index:3;opacity:0;transform:translateY(-50%) scaleX(0);box-shadow:0 0 28px 4px rgba(255,255,255,.75);transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .2s ease}' +
+    '#welcome .wl-flare.on{opacity:1;transform:translateY(-50%) scaleX(1)}' +
+    '#welcome.open .wl-top{transform:translateY(-101%)}' +
+    '#welcome.open .wl-bot{transform:translateY(101%)}' +
+    '#welcome.open .wl-flare{opacity:0;transition:opacity .35s .12s ease}' +
+    '@keyframes wlBlink{50%{opacity:0}}' +
+    '@media(hover:none){#welcome .wl-hint{display:none}}' +
+    '@media(max-width:600px){#welcome .wl-bar{font-size:.64rem}#welcome .wl-body{font-size:.74rem;min-height:260px;padding:1rem}#welcome .wl-foot{font-size:.62rem}}' +
+    '@media(prefers-reduced-motion:reduce){#welcome .wl-panel,#welcome .wl-flare{transition:none}#welcome .wl-typing .wl-cmd::after{animation:none}}';
+
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var root = document.createElement('div');
+  root.id = 'welcome';
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-label', 'Welcome');
+  root.innerHTML =
+    '<div class="wl-panel wl-top"></div>' +
+    '<div class="wl-panel wl-bot"></div>' +
+    '<div class="wl-ui" id="wlUi">' +
+      '<div class="wl-bar">' +
+        '<span><b>Dan.Dev</b> / portfolio</span>' +
+        '<span class="wl-right"><span class="wl-clock" id="wlClock">--:--:--</span><button type="button" class="wl-skip" id="wlSkip">Skip</button></span>' +
+      '</div>' +
+      '<div class="wl-mid">' +
+        '<div class="wl-term" id="wlTerm">' +
+          '<div class="wl-tbar"><span class="wl-sq"></span><span class="wl-sq"></span><span class="wl-sq"></span><span class="wl-tname">danmark@portfolio: ~</span></div>' +
+          '<div class="wl-body" id="wlBody">' +
+            '<div class="wl-row wl-dim">// ' + greet + ', visitor. Booting portfolio...</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wl-foot"><span id="wlStatus">status: booting</span><div class="wl-track"><div class="wl-fill" id="wlFill"></div></div><span id="wlNum">000%</span></div>' +
+    '</div>' +
+    '<div class="wl-flare" id="wlFlare"></div>';
+  document.body.appendChild(root);
+  document.documentElement.style.overflow = 'hidden';
+
+  var ui = document.getElementById('wlUi');
+  var body = document.getElementById('wlBody');
+  var clock = document.getElementById('wlClock');
+  var flare = document.getElementById('wlFlare');
+  var skip = document.getElementById('wlSkip');
+  var fill = document.getElementById('wlFill');
+  var num = document.getElementById('wlNum');
+  var status = document.getElementById('wlStatus');
+
+  var leaving = false;
+  var ready = false;
+  var timers = [];
+  var enterBtn = null;
+
+  function later(fn, ms) {
+    var id = setTimeout(fn, reduce ? 0 : ms);
+    timers.push(id);
+    return id;
+  }
+
+  function setProgress(p) {
+    var pct = Math.round(p * 100);
+    fill.style.transform = 'scaleX(' + p + ')';
+    num.textContent = ('00' + pct).slice(-3) + '%';
+  }
+
+  function tickClock() {
+    try {
+      clock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' PHT';
+    } catch (e) {}
+  }
+  tickClock();
+  var clockTimer = setInterval(tickClock, 1000);
+
+  function addRow() {
+    var row = document.createElement('div');
+    row.className = 'wl-row';
+    body.appendChild(row);
+    return row;
+  }
+
+  function addOut(text) {
+    var o = document.createElement('div');
+    o.className = 'wl-out';
+    o.textContent = text;
+    body.appendChild(o);
+    later(function () { o.classList.add('show'); }, 30);
+    return o;
+  }
+
+  function typeInto(el, text, done) {
+    if (reduce) { el.textContent = text; done(); return; }
+    var i = 0;
+    function next() {
+      if (leaving) return;
+      i++;
+      el.textContent = text.slice(0, i);
+      if (i
