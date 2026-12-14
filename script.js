@@ -3047,3 +3047,153 @@ function adjustAllTechTips(){
 
   raf = requestAnimationFrame(frame);
 })();
+
+(function () {
+  var wrap = document.querySelector('#photoStage .photo-wrap');
+  var img = wrap && wrap.querySelector('.portrait-img');
+  if (!img) return;
+
+  var mq = window.matchMedia('(max-width: 960px)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLS = mq.matches ? 95 : 150;
+  var RADIUS = mq.matches ? 55 : 90;
+  var FORCE = mq.matches ? 24 : 40;
+  var ALPHA = [0.4, 0.6, 0.8, 1];
+
+  var canvas = document.createElement('canvas');
+  var ctx = canvas.getContext('2d');
+  var groups = [[], [], [], []];
+  var mouse = { x: -9999, y: -9999 };
+  var W = 0, H = 0, x0 = 0, y0 = 0, pw = 0, ph = 0, start = 0, visible = true;
+
+  function build() {
+    var rows = Math.round(COLS * img.naturalHeight / img.naturalWidth);
+    var off = document.createElement('canvas');
+    off.width = COLS;
+    off.height = rows;
+    var o = off.getContext('2d', { willReadFrequently: true });
+    o.drawImage(img, 0, 0, COLS, rows);
+    var data = o.getImageData(0, 0, COLS, rows).data;
+    var clear = 0;
+    for (var i = 3; i < data.length; i += 4) if (data[i] < 128) clear++;
+    var cutout = clear > COLS * rows * 0.05;
+
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < COLS; x++) {
+        var p = (y * COLS + x) * 4;
+        if (data[p + 3] < 128) continue;
+        var lum = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
+        if (!cutout && lum < 0.12) continue;
+        var b = Math.min(1, Math.max(0, (lum - 0.5) * 1.25 + 0.55));
+        groups[Math.min(3, Math.floor(b * 4))].push({
+          u: (x + 0.5) / COLS,
+          v: (y + 0.5) / rows,
+          b: b,
+          s: Math.random() * 6.283,
+          ox: (Math.random() - 0.5) * 600,
+          oy: (Math.random() - 0.5) * 600,
+          mx: 0,
+          my: 0
+        });
+      }
+    }
+  }
+
+  function layout() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = wrap.clientWidth;
+    H = wrap.clientHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var bw = img.offsetWidth;
+    var bh = img.offsetHeight;
+    var ratio = img.naturalWidth / img.naturalHeight;
+    pw = Math.min(bw, bh * ratio);
+    ph = pw / ratio;
+    x0 = img.offsetLeft + (bw - pw) / 2;
+    y0 = img.offsetTop + (mq.matches ? bh - ph : 0);
+  }
+
+  function draw(now) {
+    var cell = pw / COLS;
+    var t = now - start;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+
+    for (var k = 0; k < 4; k++) {
+      ctx.globalAlpha = ALPHA[k];
+      ctx.beginPath();
+      for (var n = 0; n < groups[k].length; n++) {
+        var d = groups[k][n];
+        var e = still ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, (t - d.s * 100) / 1400)), 3);
+        var x = x0 + d.u * pw + d.ox * (1 - e) + (still ? 0 : Math.sin(now * 0.0015 + d.s) * 0.9);
+        var y = y0 + d.v * ph + d.oy * (1 - e) + (still ? 0 : Math.cos(now * 0.0013 + d.s) * 0.9);
+        var dx = x - mouse.x;
+        var dy = y - mouse.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var tx = 0, ty = 0;
+        if (dist > 0 && dist < RADIUS) {
+          var push = (1 - dist / RADIUS) * FORCE;
+          tx = dx / dist * push;
+          ty = dy / dist * push;
+        }
+        d.mx += (tx - d.mx) * 0.12;
+        d.my += (ty - d.my) * 0.12;
+        var r = cell * (0.22 + 0.4 * d.b);
+        ctx.moveTo(x + d.mx + r, y + d.my);
+        ctx.arc(x + d.mx, y + d.my, r, 0, 6.283);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    if (!start && !document.querySelector('#welcome:not(.open)')) start = now;
+    if (start && visible) draw(now);
+    requestAnimationFrame(loop);
+  }
+
+  function reset() {
+    mouse.x = mouse.y = -9999;
+  }
+
+  function init() {
+    try { build(); } catch (e) { return; }
+
+    var style = document.createElement('style');
+    style.textContent =
+      '.photo-wrap.dots-on>.portrait-img{visibility:hidden;animation:none}' +
+      '.dots-canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}';
+    document.head.appendChild(style);
+
+    canvas.className = 'dots-canvas';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', img.alt);
+    wrap.classList.add('dots-on');
+    wrap.appendChild(canvas);
+    layout();
+
+    new ResizeObserver(layout).observe(wrap);
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }).observe(wrap);
+
+    window.addEventListener('pointermove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    }, { passive: true });
+    window.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'touch') reset();
+    });
+    window.addEventListener('pointercancel', reset);
+    document.documentElement.addEventListener('pointerleave', reset);
+
+    requestAnimationFrame(loop);
+  }
+
+  if (img.complete && img.naturalWidth) init();
+  else img.addEventListener('load', init);
+})();
