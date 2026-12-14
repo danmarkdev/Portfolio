@@ -1904,3 +1904,125 @@ function adjustAllTechTips(){
     card.remove();
   });
 })();
+
+;(function () {
+  var section = document.getElementById('testimonials');
+  var old = section && section.querySelector('.testimonial-deck-wrap');
+  if (!old) return;
+
+  var ROLES = {
+    'Josh Aguilera': 'Capstone Panelist',
+    'Julia Sardalla': 'Friend · Julia AI user',
+    'Clark Zablan': 'Classmate',
+    'Shanell Jamandre': 'Classmate'
+  };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  var root = el('div', 'ts');
+  var rail = el('div', 'ts-rail');
+  var dotBox = el('div', 'ts-dots');
+  rail.tabIndex = 0;
+  rail.setAttribute('aria-label', 'Testimonials, use left and right arrow keys');
+
+  var cards = Array.prototype.map.call(old.querySelectorAll('.testi-card'), function (c) {
+    var name = c.querySelector('.testi-name').textContent.trim();
+    var score = parseInt(c.querySelector('.testi-rating').textContent, 10) || 10;
+    var card = el('article', 'ts-card');
+    var head = el('div', 'ts-head');
+    var who = el('div');
+    var stars = el('div', 'ts-stars', '★★★★★'.slice(0, Math.round(score / 2)));
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', 'Rated ' + score + ' out of 10');
+    who.appendChild(el('h3', 'ts-name', name));
+    who.appendChild(el('p', 'ts-role', ROLES[name] || ''));
+    head.appendChild(el('span', 'ts-avatar', name.charAt(0)));
+    head.appendChild(who);
+    card.appendChild(head);
+    card.appendChild(stars);
+    card.appendChild(el('p', 'ts-text', '“' + c.querySelector('.testi-text').textContent.trim() + '”'));
+    rail.appendChild(card);
+    return card;
+  });
+
+  root.appendChild(rail);
+  root.appendChild(dotBox);
+  old.replaceWith(root);
+
+  var eyebrow = section.querySelector('.sec-eyebrow');
+  if (eyebrow) eyebrow.textContent = 'What people say';
+
+  function step() {
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth;
+  }
+
+  function max() {
+    return rail.scrollWidth - rail.clientWidth;
+  }
+
+  function current() {
+    if (rail.scrollLeft >= max() - 2) return dotBox.children.length - 1;
+    return Math.round(rail.scrollLeft / step());
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(dotBox.children.length - 1, i));
+    var left = i === dotBox.children.length - 1 ? max() : i * step();
+    rail.scrollTo({ left: left, behavior: 'smooth' });
+  }
+
+  function paint() {
+    var now = current();
+    Array.prototype.forEach.call(dotBox.children, function (d, i) {
+      d.setAttribute('aria-current', i === now);
+    });
+  }
+
+  function build() {
+    var count = max() > 4 ? Math.round(max() / step()) + 1 : 1;
+    dotBox.textContent = '';
+    dotBox.hidden = count < 2;
+    for (var i = 0; i < count; i++) {
+      var d = el('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Testimonials page ' + (i + 1));
+      d.onclick = goTo.bind(null, i);
+      dotBox.appendChild(d);
+    }
+    paint();
+  }
+
+  rail.addEventListener('scroll', paint, { passive: true });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+  });
+
+  var down = false, startX = 0, startLeft = 0;
+  rail.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true;
+    startX = e.clientX;
+    startLeft = rail.scrollLeft;
+    rail.classList.add('drag');
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (down) rail.scrollLeft = startLeft - (e.clientX - startX);
+  });
+  window.addEventListener('pointerup', function () {
+    if (!down) return;
+    down = false;
+    var i = current();
+    rail.classList.remove('drag');
+    goTo(i);
+  });
+
+  window.addEventListener('resize', build);
+  window.addEventListener('load', build);
+  build();
+})();
