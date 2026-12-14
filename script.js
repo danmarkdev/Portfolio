@@ -2689,3 +2689,28 @@ function adjustAllTechTips(){
   var old = document.getElementById('globe3d');
   if (old) old.remove();
 })();
+
+html body::after{
+  display:none !important;
+}
+
+#glowFx{
+  position:fixed;
+  left:0;
+  top:0;
+  width:520px;
+  height:520px;
+  z-index:-1;
+  pointer-events:none;
+  opacity:0;
+  overflow:visible;
+  contain:none;
+  animation:none;
+  margin:0;
+  transform:translate3d(-9999px,0,0);
+  will-change:transform,opacity;
+  transition:opacity .35s ease;
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0));
+  -webkit-mask-image:none;
+  mask-image:none;
+}
