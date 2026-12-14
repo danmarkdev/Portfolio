@@ -3897,3 +3897,182 @@ html body .cert-img-wrap{
     width:120% !important; height:112% !important;
   }
 }
+
+.projects-marquee .project-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  row-gap:2.4rem;
+  padding:0;
+  width:100%;
+  counter-reset:proj;
+}
+
+.projects-marquee .project-track::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:2px;
+  margin-left:-1px;
+  background:#ffffff;
+}
+
+.projects-marquee .project-track > .project-card{
+  grid-column:1;
+  justify-self:start;
+  width:calc(50% - 28px);
+  margin:0;
+  min-height:0;
+  padding:1.25rem;
+  gap:1rem;
+  overflow:visible;
+  background:#000000;
+  border:1px solid rgba(255,255,255,.4);
+  counter-increment:proj;
+}
+
+.projects-marquee .project-track > .project-card:nth-child(even){
+  justify-self:end;
+}
+
+.projects-marquee .project-track > .project-card:hover{
+  background:#0d0d12;
+  border-color:rgba(255,255,255,.75);
+}
+
+.projects-marquee .project-img-wrap{
+  aspect-ratio:16/8;
+}
+
+.projects-marquee .project-track > .project-card::before{
+  content:counter(proj,decimal-leading-zero);
+  position:absolute;
+  top:calc(1.25rem + 8px);
+  left:calc(1.25rem + 8px);
+  z-index:2;
+  padding:3px 9px;
+  background:#ffffff;
+  color:#000000;
+  font-family:var(--font-body);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+  line-height:1.4;
+}
+
+.projects-marquee .project-track > .project-card:nth-child(1)::before{content:counter(proj,decimal-leading-zero) " · Capstone"}
+.projects-marquee .project-track > .project-card:nth-child(2)::before{content:counter(proj,decimal-leading-zero) " · Private"}
+.projects-marquee .project-track > .project-card:nth-child(3)::before{content:counter(proj,decimal-leading-zero) " · Live"}
+.projects-marquee .project-track > .project-card:nth-child(4)::before{content:counter(proj,decimal-leading-zero) " · Live"}
+
+.projects-marquee .project-track > .project-card::after{
+  content:"";
+  position:absolute;
+  top:1.5rem;
+  right:-35px;
+  left:auto;
+  width:35px;
+  height:14px;
+  background:
+    linear-gradient(#ffffff,#ffffff) 0 50% / 21px 2px no-repeat,
+    linear-gradient(#ffffff,#ffffff) 100% 50% / 14px 14px no-repeat;
+  pointer-events:none;
+}
+
+.projects-marquee .project-track > .project-card:nth-child(even)::after{
+  right:auto;
+  left:-35px;
+  background:
+    linear-gradient(#ffffff,#ffffff) 100% 50% / 21px 2px no-repeat,
+    linear-gradient(#ffffff,#ffffff) 0 50% / 14px 14px no-repeat;
+}
+
+.projects-marquee .project-body::after{
+  display:inline-block;
+  align-self:flex-start;
+  margin-top:auto;
+  padding:.25rem .65rem;
+  border:1px solid rgba(255,255,255,.4);
+  color:#ffffff;
+  font-family:var(--font-body);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.03em;
+}
+
+.projects-marquee .project-track > .project-card:nth-child(1) .project-body::after{content:"PHP / MySQL / JavaScript"}
+.projects-marquee .project-track > .project-card:nth-child(2) .project-body::after{content:"Node.js / AI"}
+.projects-marquee .project-track > .project-card:nth-child(3) .project-body::after{content:"Node.js / Tailwind CSS"}
+.projects-marquee .project-track > .project-card:nth-child(4) .project-body::after{content:"Node.js / GitHub Actions / Supabase"}
+
+@media(min-width:961px){
+  .projects-marquee{width:min(1040px,94%)}
+}
+
+@media(max-width:960px){
+  .projects-marquee{
+    width:calc(100% - 2.5rem);
+    max-width:640px;
+  }
+
+  .projects-marquee .project-track{
+    row-gap:1.6rem;
+  }
+
+  .projects-marquee .project-track::before{
+    left:6px;
+    margin-left:0;
+  }
+
+  .projects-marquee .project-track > .project-card,
+  .projects-marquee .project-track > .project-card:nth-child(even){
+    justify-self:stretch;
+    width:auto;
+    margin-left:30px;
+    padding:1rem;
+  }
+
+  .projects-marquee .project-track > .project-card::before{
+    top:calc(1rem + 8px);
+    left:calc(1rem + 8px);
+  }
+
+  .projects-marquee .project-track > .project-card::after,
+  .projects-marquee .project-track > .project-card:nth-child(even)::after{
+    top:1.25rem;
+    right:auto;
+    left:-30px;
+    width:30px;
+    background:
+      linear-gradient(#ffffff,#ffffff) 0 50% / 14px 14px no-repeat,
+      linear-gradient(#ffffff,#ffffff) 100% 50% / 16px 2px no-repeat;
+  }
+
+  .projects-marquee .project-img-wrap{
+    aspect-ratio:16/9;
+  }
+}
+
+@keyframes projInL{from{opacity:0;translate:-48px 0}to{opacity:1;translate:0 0}}
+@keyframes projInR{from{opacity:0;translate:48px 0}to{opacity:1;translate:0 0}}
+@keyframes projInUp{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .projects-marquee .project-track > .project-card{
+      animation:projInUp linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 40%;
+    }
+  }
+  @media(prefers-reduced-motion:no-preference) and (min-width:961px){
+    .projects-marquee .project-track > .project-card{
+      animation-name:projInL;
+    }
+    .projects-marquee .project-track > .project-card:nth-child(even){
+      animation-name:projInR;
+    }
+  }
+}
