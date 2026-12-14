@@ -2058,3 +2058,44 @@ function adjustAllTechTips(){
   reset();
   window.addEventListener('load', function () { setTimeout(reset, 0); });
 })();
+
+;(function () {
+  var rail = document.querySelector('.pc-rail');
+  if (!rail) return;
+
+  var down = false, moved = false, startX = 0, startLeft = 0;
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !rail.contains(e.target)) return;
+    down = true;
+    moved = false;
+    startX = e.clientX;
+    startLeft = rail.scrollLeft;
+  }, true);
+
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      rail.classList.add('drag');
+    }
+    if (moved) rail.scrollLeft = startLeft - dx;
+  });
+
+  function end() {
+    if (!down) return;
+    down = false;
+    rail.classList.remove('drag');
+  }
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+
+  rail.addEventListener('click', function (e) {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }, true);
+})();
