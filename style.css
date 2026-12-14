@@ -4795,3 +4795,95 @@ html body section#certificates .cert-img-wrap{
     font-size:.65rem;
   }
 }
+
+html body #testimonials .testimonial-deck-wrap{
+  max-width:900px;
+  border:0 !important;
+}
+html body #testimonials .testimonial-deck{
+  display:flex !important;
+  flex-direction:column;
+  gap:1.25rem;
+  height:auto !important;
+  padding:0;
+  border:0 !important;
+}
+html body #testimonials .testimonial-deck .testi-card.testi-card:nth-child(n){
+  align-self:flex-start;
+  width:calc(100% - 62px);
+  max-width:560px;
+  margin:0 0 0 62px;
+  padding:1.1rem 1.35rem;
+  gap:.6rem;
+  overflow:visible;
+  border:1px solid #ffffff !important;
+  border-radius:0;
+  background:#000000 !important;
+}
+html body #testimonials .testimonial-deck .testi-card.testi-card:nth-child(even){
+  align-self:flex-end;
+  margin:0 62px 0 0;
+  background:#ffffff !important;
+}
+html body #testimonials .testi-card .testi-avatar{
+  position:absolute;
+  left:-62px;
+  bottom:-1px;
+  width:46px;
+  height:46px;
+  border:1px solid #ffffff;
+  border-radius:0;
+  background:#000000;
+  color:#ffffff;
+}
+html body #testimonials .testi-card:nth-child(even) .testi-avatar{
+  left:auto;
+  right:-62px;
+}
+html body #testimonials .testi-quote-icon{
+  display:none;
+}
+html body #testimonials .testi-text{
+  margin:0;
+  text-align:left;
+}
+html body #testimonials .testi-card:nth-child(even) .testi-name,
+html body #testimonials .testi-card:nth-child(even) .testi-text,
+html body #testimonials .testi-card:nth-child(even) .testi-rating{
+  color:#000000;
+}
+html body #testimonials .testi-card:nth-child(even) .testi-rating{
+  border:1px solid #000000;
+  background:transparent;
+}
+
+@media(max-width:700px){
+  html body #testimonials .testimonial-deck{
+    gap:1rem;
+  }
+  html body #testimonials .testimonial-deck .testi-card.testi-card:nth-child(n){
+    width:calc(100% - 44px);
+    margin:0 0 0 44px;
+    padding:.85rem .9rem;
+  }
+  html body #testimonials .testimonial-deck .testi-card.testi-card:nth-child(even){
+    margin:0 44px 0 0;
+  }
+  html body #testimonials .testi-card .testi-avatar{
+    left:-44px;
+    width:34px;
+    height:34px;
+    font-size:.85rem;
+  }
+  html body #testimonials .testi-card:nth-child(even) .testi-avatar{
+    left:auto;
+    right:-44px;
+  }
+  html body #testimonials .testi-card .testi-name{
+    font-size:.9rem;
+    white-space:normal;
+  }
+  html body #testimonials .testi-card .testi-text{
+    font-size:.82rem;
+  }
+}
