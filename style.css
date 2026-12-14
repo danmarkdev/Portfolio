@@ -5770,3 +5770,12 @@ html:has(.pc-dialog[open]){overflow:hidden}
   .pc-card,.pc-card:hover{flex:none;width:100%;max-width:420px;transform:none}
   .pc-nav{display:none}
 }
+
+.pc-card .pc-tags{display:none}
+.pc-card .pc-body h3{width:100%;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+.pc-card .pc-desc{display:block;width:100%;overflow:visible;-webkit-line-clamp:unset;text-align:justify;text-align-last:center;hyphens:none}
+.pc-card .pc-more{margin-top:auto}
+
+@media(max-width:700px){
+  .pc-card .pc-body h3{min-height:0}
+}
