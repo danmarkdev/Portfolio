@@ -4243,3 +4243,57 @@ html.is-scrolling #photoOrbit .orbit-counter{
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
 }
+
+@media(min-width:961px){
+  .hero{
+    padding-top:1rem;
+    padding-bottom:2rem;
+  }
+  .hero .photo-orbit{
+    --os:clamp(440px,66vh,680px);
+    width:var(--os);
+    max-width:none;
+    height:var(--os);
+    aspect-ratio:auto;
+    margin:0 auto;
+  }
+  .hero .photo-orbit::after{
+    content:"";
+    position:absolute;
+    inset:20%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero .photo-orbit .photo-wrap{
+    width:calc(var(--os) * .42);
+    height:calc(var(--os) * .52);
+  }
+  .hero .photo-orbit .orbit-ring{
+    --ring1:calc(var(--os) * .26);
+    --ring2:calc(var(--os) * .295);
+    --ring3:calc(var(--os) * .33);
+    --o1:calc(var(--os) * .385);
+    --o2:calc(var(--os) * .45);
+    --badge:calc(var(--os) * .08);
+    --badge-icon:calc(var(--os) * .045);
+  }
+  .hero .hero-left{
+    margin-top:.5rem;
+  }
+  .hero .hero-name{
+    font-size:clamp(2.4rem,4vw,3.4rem);
+    margin-bottom:.8rem;
+    text-shadow:0 2px 24px rgba(0,0,0,.9);
+  }
+  .hero .hero-bio{
+    max-width:660px;
+    font-size:1.08rem;
+    color:#e4e6f0;
+    margin-bottom:1.4rem;
+    text-shadow:0 2px 18px rgba(0,0,0,.9);
+  }
+  #globe3d{
+    opacity:.5;
+  }
+}
