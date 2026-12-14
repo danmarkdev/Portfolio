@@ -5479,3 +5479,28 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
     font-size:min(.76rem,2.8vw);
   }
 }
+
+@media(min-width:961px){
+  .hero.hx .hx-bg .photo-wrap{
+    left:44%;
+    top:2%;
+    width:56%;
+    height:128%;
+  }
+}
+
+@media(max-width:960px){
+  .hx-title{
+    display:block;
+    text-align:center;
+  }
+}
+
+@media(max-width:600px){
+  .hx-bio{
+    max-width:100%;
+    font-size:calc((100vw - 2.5rem) / 30.2);
+    text-align:justify;
+    text-align-last:left;
+  }
+}
