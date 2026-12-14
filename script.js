@@ -1788,3 +1788,16 @@ function adjustAllTechTips(){
   src.onload = start;
   src.src = SRC;
 })();
+
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.photo-wrap.portrait-on > canvas.portrait-canvas{' +
+      'left:-35% !important;top:-22% !important;' +
+      'width:170% !important;height:152% !important}' +
+    '@media(hover:hover) and (pointer:fine){' +
+      '.photo-wrap.portrait-on > canvas.portrait-canvas{' +
+        'filter:drop-shadow(0 0 .6px rgba(255,255,255,.9)) drop-shadow(0 0 1.4px rgba(255,255,255,.45)) !important}' +
+    '}';
+  document.head.appendChild(st);
+})();
