@@ -2260,3 +2260,71 @@ function adjustAllTechTips(){
   img.src = SRC;
 })();
 
+.hx-card{
+  position:relative;
+  display:block;
+  width:min(400px,100%);
+  margin:0 0 1.5rem;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(0,0,0,.6);
+  font-family:var(--font-mono);
+  text-transform:uppercase;
+}
+.hx-card::before,
+.hx-card::after{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  border:1px solid #ffffff;
+}
+.hx-card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.hx-card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+.hx-card-top{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  padding:.7rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,.2);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#ffffff;
+}
+
+.hx-card-grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+}
+.hx-card-grid > div{padding:.7rem 1rem}
+.hx-card-grid > div + div{border-left:1px solid rgba(255,255,255,.2)}
+.hx-card-grid small{
+  display:block;
+  margin-bottom:.3rem;
+  font-size:.55rem;
+  letter-spacing:.2em;
+  color:#8a8ea3;
+}
+.hx-card-grid strong{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1.4;
+  color:#ffffff;
+}
+.hx-card-grid time::after{
+  content:" PHT";
+  font-weight:500;
+  color:#8a8ea3;
+}
+
+@media(max-width:960px){
+  .hx-card{margin-bottom:1.2rem}
+}
+@media(max-width:480px){
+  .hx-card{width:100%}
+  .hx-card-top{font-size:.62rem;letter-spacing:.12em;padding:.6rem .8rem}
+  .hx-card-grid > div{padding:.6rem .8rem}
+  .hx-card-grid strong{font-size:.66rem;letter-spacing:.05em}
+}
