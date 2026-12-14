@@ -5815,35 +5815,3 @@ html:has(.pc-dialog[open]){overflow:hidden}
   .pc-rail{overflow-x:hidden;cursor:auto}
 }
 
-.pc-rail{gap:0}
-.pc-card,
-.pc-card:hover{
-  transform:none !important;
-  margin-left:-1px;
-}
-.pc-card:hover{border-color:#fff;z-index:2}
-
-.pc-nav,
-.pc-stage .pc-arrow{display:none !important}
-
-.pc-card,
-.pc-card:hover{transform:none !important}
-
-@media(min-width:701px){
-  .pc-rail{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:0;
-    width:min(780px,92%);
-    margin:0 auto;
-    padding:2.5rem 0;
-    overflow:visible;
-    scroll-snap-type:none;
-    cursor:auto;
-  }
-  .pc-card{
-    flex:none;
-    margin:0 0 -1px -1px;
-  }
-  .pc-card:hover{border-color:#fff;z-index:2}
-}
