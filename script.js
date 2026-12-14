@@ -1471,3 +1471,85 @@ function adjustAllTechTips(){
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', reset);
 })();
+
+;(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#progress3d{position:fixed;top:0;left:0;width:100%;height:3px;background:#fff;transform-origin:0 50%;transform:scaleX(0);z-index:2000;pointer-events:none}' +
+    '.ribbons{position:relative;height:170px;overflow:hidden;z-index:1}' +
+    '.ribbon{position:absolute;top:58px;left:-5%;width:110%;padding:14px 0;white-space:nowrap;overflow:hidden;font:700 1.2rem var(--font-heading)}' +
+    '.ribbon-white{background:#fff;color:#000;transform:rotate(-3deg)}' +
+    '.ribbon-black{background:#000;color:#fff;border-top:1px solid #fff;border-bottom:1px solid #fff;transform:rotate(3deg)}' +
+    '.ribbon span{display:inline-block}' +
+    '.hero-name .word{display:inline-block;white-space:nowrap}' +
+    '.hero-name .letter{display:inline-block;transform-origin:50% 100%}';
+  document.head.appendChild(style);
+
+  var bar = document.createElement('div');
+  bar.id = 'progress3d';
+  document.body.appendChild(bar);
+  
+  var tracks = [];
+  var hero = document.getElementById('about');
+  if (hero) {
+    var box = document.createElement('div');
+    box.className = 'ribbons';
+    box.setAttribute('aria-hidden', 'true');
+    [
+      ['ribbon-black', 'Web apps ✦ AI systems ✦ Full-stack ✦ UI design ✦ Deployment ✦ '],
+      ['ribbon-white', 'JavaScript ✦ React ✦ Node.js ✦ PHP ✦ Laravel ✦ MySQL ✦ Supabase ✦ Java ✦ C# ✦ ']
+    ].forEach(function (item) {
+      var strip = document.createElement('div');
+      strip.className = 'ribbon ' + item[0];
+      var text = document.createElement('span');
+      text.textContent = item[1].repeat(6);
+      strip.appendChild(text);
+      box.appendChild(strip);
+      tracks.push(text);
+    });
+    hero.parentNode.insertBefore(box, hero.nextSibling);
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (reduce) return;
+    tracks.forEach(function (t, i) {
+      var move = (y * 0.3) % 600;
+      t.style.transform = 'translateX(' + (i ? -move : move - 600) + 'px)';
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var name = document.querySelector('.hero-name');
+  if (!name || reduce || !name.animate) return;
+  var full = name.textContent.trim();
+  name.setAttribute('aria-label', full);
+  name.textContent = '';
+  var count = 0;
+  full.split(' ').forEach(function (w, i) {
+    if (i) name.appendChild(document.createTextNode(' '));
+    var word = document.createElement('span');
+    word.className = 'word';
+    word.setAttribute('aria-hidden', 'true');
+    Array.from(w).forEach(function (ch) {
+      var letter = document.createElement('span');
+      letter.className = 'letter';
+      letter.textContent = ch;
+      word.appendChild(letter);
+      letter.animate(
+        [
+          { opacity: 0, transform: 'perspective(600px) translateY(100%) rotateX(-90deg)' },
+          { opacity: 1, transform: 'perspective(600px) translateY(0) rotateX(0deg)' }
+        ],
+        { duration: 800, delay: 150 + count++ * 55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
+      );
+    });
+    name.appendChild(word);
+  });
+})();
