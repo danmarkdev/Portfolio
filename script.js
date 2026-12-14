@@ -2045,3 +2045,16 @@ function adjustAllTechTips(){
     if (e.pointerType === 'mouse' && rail.contains(e.target)) e.stopPropagation();
   }, true);
 })();
+
+;(function () {
+  var rail = document.querySelector('.pc-rail');
+  if (!rail) return;
+
+  var nav = document.querySelector('.pc-nav');
+  if (nav) nav.remove();
+  document.querySelectorAll('.pc-arrow').forEach(function (a) { a.remove(); });
+
+  function reset() { rail.scrollLeft = 0; }
+  reset();
+  window.addEventListener('load', function () { setTimeout(reset, 0); });
+})();
