@@ -5814,3 +5814,11 @@ html:has(.pc-dialog[open]){overflow:hidden}
 @media(hover:hover) and (pointer:fine) and (min-width:701px){
   .pc-rail{overflow-x:hidden;cursor:auto}
 }
+
+.pc-rail{gap:0}
+.pc-card,
+.pc-card:hover{
+  transform:none !important;
+  margin-left:-1px;
+}
+.pc-card:hover{border-color:#fff;z-index:2}
