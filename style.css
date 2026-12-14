@@ -4887,3 +4887,36 @@ html body #testimonials .testi-card:nth-child(even) .testi-rating{
     font-size:.82rem;
   }
 }
+
+.nav-sep{display:block;height:1px;background:rgba(255,255,255,.1);margin:.9rem 0 .5rem}
+.nav-ext{display:flex !important;align-items:center;gap:.65rem}
+.nav-ext svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
+
+#header{overflow-y:auto;scrollbar-width:none}
+
+@media(max-width:960px){
+  .mobile-nav .nav-sep{width:100%;max-width:324px;margin:.4rem 0}
+  .mobile-nav a.nav-ext{gap:.6rem}
+  .mobile-nav.open a:nth-child(8){transition-delay:.42s}
+  .mobile-nav.open a:nth-child(9){transition-delay:.47s}
+  .mobile-nav.open a:nth-child(10){transition-delay:.52s}
+}
+
+.hx-title{
+  font-family:var(--font-body);        
+  font-weight:800;
+  text-transform:none;
+  line-height:1.05;
+  letter-spacing:.02em;
+  font-size:clamp(2.6rem,min(5.6vw,11vh),5rem);
+}
+.hx-outline{-webkit-text-stroke:1.2px #ffffff}
+.hx-left{width:min(660px,56%)}
+
+@media(max-width:960px){
+  .hx-title{font-size:clamp(2.8rem,13.5vw,4.6rem)}
+  .hx-left{width:100%}
+}
+@media(max-width:380px){
+  .hx-title{font-size:2.6rem}
+}
