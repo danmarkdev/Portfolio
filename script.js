@@ -1362,3 +1362,112 @@ function adjustAllTechTips(){
     paint(lock || current());
   });
 })();
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  var style = document.createElement('style');
+  style.textContent =
+    'html body .reveal:not(.visible){transform:perspective(1200px) rotateX(16deg) translateY(60px)}' +
+    '#globe3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}' +
+    '#photoOrbit{transition:transform .25s ease-out}';
+  document.head.appendChild(style);
+
+  var hero = document.getElementById('about');
+  var orbit = document.getElementById('photoOrbit');
+  var mx = 0, my = 0;
+
+  if (hero && orbit) {
+    var canvas = document.createElement('canvas');
+    canvas.id = 'globe3d';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(canvas, hero.firstChild);
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, cx = 0, cy = 0, R = 0, angle = 0, visible = true;
+
+    var N = window.innerWidth < 700 ? 350 : 800;
+    var points = [];
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2;
+      var r = Math.sqrt(1 - y * y);
+      var t = i * Math.PI * (3 - Math.sqrt(5));
+      points.push([Math.cos(t) * r, y, Math.sin(t) * r]);
+    }
+
+    var resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var h = hero.getBoundingClientRect();
+      var o = orbit.getBoundingClientRect();
+      W = h.width;
+      H = h.height;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = o.left - h.left + o.width / 2;
+      cy = o.top - h.top + o.height / 2;
+      R = o.width * 0.62;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('load', resize);
+
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+
+    var draw = function () {
+      requestAnimationFrame(draw);
+      if (!visible) return;
+      angle += 0.0025;
+      var a = angle + mx * 0.8;
+      var b = 0.35 + my * 0.5;
+      var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+      for (var i = 0; i < points.length; i++) {
+        var p = points[i];
+        var x = p[0] * ca - p[2] * sa;
+        var z = p[0] * sa + p[2] * ca;
+        var y2 = p[1] * cb - z * sb;
+        var z2 = p[1] * sb + z * cb;
+        var s = 3 / (3 + z2);
+        ctx.globalAlpha = 0.12 + (1 - z2) * 0.25;
+        ctx.beginPath();
+        ctx.arc(cx + x * R * s, cy + y2 * R * s, 1.3 * s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+    draw();
+  }
+
+  if (!fine) return;
+
+  window.addEventListener('pointermove', function (e) {
+    mx = e.clientX / window.innerWidth - 0.5;
+    my = e.clientY / window.innerHeight - 0.5;
+    if (orbit) {
+      orbit.style.transform =
+        'perspective(900px) rotateY(' + (mx * 18) + 'deg) rotateX(' + (-my * 18) + 'deg)';
+    }
+  }, { passive: true });
+
+  var current = null;
+  function reset() {
+    if (current) current.style.removeProperty('transform');
+    current = null;
+  }
+  document.addEventListener('pointermove', function (e) {
+    var card = e.target.closest
+      ? e.target.closest('.project-card, .testi-card, .cert-item')
+      : null;
+    if (card !== current) reset();
+    if (!card || window.CERT_DRAGGING) return;
+    current = card;
+    var r = card.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.setProperty('transform',
+      'perspective(800px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg)',
+      'important');
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', reset);
+})();
