@@ -1553,3 +1553,8 @@ function adjustAllTechTips(){
     name.appendChild(word);
   });
 })();
+
+;(function () {
+  var ribbons = document.querySelector('.ribbons');
+  if (ribbons) ribbons.remove();
+})();
