@@ -5751,3 +5751,22 @@ html:has(.pc-dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .pc-card{transform:none;transition:none}
 }
+
+.pc-head{display:block;width:90%;margin:0 auto;text-align:center}
+.pc-git{display:none}
+
+.pc-card{position:relative;border-color:rgba(255,255,255,.18)}
+.pc-card::before,.pc-card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #fff;pointer-events:none}
+.pc-card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.pc-card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.pc-card img{width:calc(100% - 1.5rem);margin:.75rem .75rem 0;border:1px solid rgba(255,255,255,.18);object-position:top}
+.pc-card .pc-body{align-items:center;text-align:center}
+.pc-card .pc-tags{justify-content:center;margin-top:auto}
+.pc-card .pc-tags span{border:0;background:rgba(255,255,255,.1)}
+.pc-card .pc-more{width:100%;margin-top:.4rem;min-height:48px;background:#fff;color:#000;text-decoration:none}
+
+@media(max-width:700px){
+  .pc-rail{flex-direction:column;align-items:center;overflow:visible;scroll-snap-type:none;gap:1.5rem;padding:2rem 1.25rem 0;cursor:auto}
+  .pc-card,.pc-card:hover{flex:none;width:100%;max-width:420px;transform:none}
+  .pc-nav{display:none}
+}
