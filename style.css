@@ -5199,3 +5199,70 @@ html body #testimonials .testi-card:nth-child(even) .testi-rating{
     backdrop-filter:blur(6px);
   }
 }
+ @property --mx{syntax:"<length>";inherits:false;initial-value:0px}
+@property --my{syntax:"<length>";inherits:false;initial-value:0px}
+
+html body::after{
+  display:none !important;
+  animation:none !important;
+}
+
+#glowFx{
+  position:fixed;
+  left:0;
+  top:0;
+  width:520px;
+  height:520px;
+  z-index:-1;
+  pointer-events:none;
+  opacity:0;
+  overflow:hidden;
+  transform:translate3d(-9999px,0,0);
+  will-change:transform,opacity;
+  contain:layout paint;
+  transition:opacity .3s ease;
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0));
+  -webkit-mask-image:radial-gradient(closest-side,#000 0%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 0%,transparent 100%);
+}
+
+#glowFx .glow-grid{
+  position:absolute;
+  left:0;
+  top:0;
+  width:568px;
+  height:568px;
+  will-change:transform;
+  background-size:48px 48px;
+  background-image:
+    linear-gradient(rgba(255,255,255,.32) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.32) 1px,transparent 1px);
+}
+
+#glowFx.glow-ambient{
+  left:50%;
+  top:50%;
+  width:70vmax;
+  height:70vmax;
+  margin:-35vmax 0 0 -35vmax;
+  opacity:1;
+  transform:translate3d(-20vw,-15vh,0);
+  background:radial-gradient(closest-side,rgba(255,255,255,.05),rgba(255,255,255,0));
+  -webkit-mask-image:none;
+  mask-image:none;
+  animation:glowDrift 18s ease-in-out infinite alternate;
+}
+
+#glowFx.glow-ambient .glow-grid{display:none}
+
+@keyframes glowDrift{
+  0%{transform:translate3d(-20vw,-15vh,0)}
+  50%{transform:translate3d(18vw,6vh,0)}
+  100%{transform:translate3d(-6vw,22vh,0)}
+}
+
+html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
+
+@media(prefers-reduced-motion:reduce){
+  #glowFx.glow-ambient{animation:none}
+}
