@@ -2658,3 +2658,13 @@ function adjustAllTechTips(){
   document.documentElement.addEventListener('pointerleave', hide);
   window.addEventListener('blur', hide);
 })();
+
+;(function () {
+  var probe = new Image();
+  probe.onerror = function () {
+    var s = document.createElement('style');
+    s.textContent = '.photo-wrap canvas.portrait-canvas.portrait-new:not(.portrait-v2){display:block !important}';
+    document.head.appendChild(s);
+  };
+  probe.src = 'portrait.jpeg';
+})();
