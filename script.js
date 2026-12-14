@@ -9,7 +9,7 @@
       cb(t);
     }); 
   };
-})();
+})(); 
 
 var COARSE = false;
 var LITE = false;
@@ -1406,7 +1406,7 @@ function adjustAllTechTips(){
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = o.left - h.left + o.width / 2;
       cy = o.top - h.top + o.height / 2;
-      R = o.width * 0.62;
+      R = o.width * 0.42;
     };
     resize();
     window.addEventListener('resize', resize);
