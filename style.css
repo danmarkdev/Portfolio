@@ -5695,3 +5695,7 @@ html body::after{
     display:none;
   }
 }
+
+#progress3d{
+  display:none !important;
+}
