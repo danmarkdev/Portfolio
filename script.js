@@ -2261,44 +2261,10 @@ function adjustAllTechTips(){
 })();
 
 ;(function () {
-  var box = document.querySelector('.hx-left');
-  if (!box) return;
-  var bio = box.querySelector('.hx-bio');
-  var actions = box.querySelector('.hero-actions');
-  if (!bio || !actions) return;
-
+  var bio = document.querySelector('.hx-left .hx-bio');
+  if (!bio) return;
   var role = document.createElement('p');
-  role.className = 'hx-role';
   role.textContent = 'Full-Stack Web Developer';
-  box.insertBefore(role, bio);
-
-  var row = document.createElement('div');
-  row.className = 'hx-social';
-  [
-    ['LinkedIn', 'https://www.linkedin.com/in/danmark-rosalejos-2b89503b1/'],
-    ['GitHub', 'https://github.com/danmarkdev']
-  ].forEach(function (item) {
-    var link = document.createElement('a');
-    link.textContent = item[0] + ' ↗';
-    link.href = item[1];
-    link.target = '_blank';
-    link.rel = 'noopener';
-    row.appendChild(link);
-  });
-  actions.insertAdjacentElement('afterend', row);
-
-  var st = document.createElement('style');
-  st.textContent =
-    '.hx-role{margin-top:1.3rem;font-family:var(--font-heading);font-size:1.15rem;font-weight:600;color:#fff}' +
-    '.hx-left .hx-role + .hx-bio{margin-top:.9rem}' +
-    '.hx-social{display:flex;gap:1rem;margin:1rem 0 0 1.2rem}' +
-    '.hx-social a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.2rem;border:1px solid rgba(255,255,255,.3);background:#000;color:#fff;font:600 .85rem var(--font-body)}' +
-    '.hx-social a:hover{border-color:#fff}' +
-    '@media(max-width:960px){' +
-      '.hx-left{padding-bottom:2rem}' +
-      '.hx-role{font-size:1rem}' +
-      '.hx-social{margin:.5rem 0 0;gap:.5rem}' +
-      '.hx-social a{flex:1;font-size:.76rem}' +
-    '}';
-  document.head.appendChild(st);
+  role.style.cssText = 'margin:1.3rem 0 -.7rem;font:600 1.1rem var(--font-heading);color:#fff';
+  bio.parentNode.insertBefore(role, bio);
 })();
