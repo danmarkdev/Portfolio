@@ -1563,7 +1563,7 @@ function adjustAllTechTips(){
   var wrap = document.querySelector('#photoOrbit .photo-wrap');
   if (!wrap) return;
 
-  var SRC = 'me.png';
+  var SRC = 'danmark.png';
   var COARSE = false;
   var REDUCE = false;
   try {
