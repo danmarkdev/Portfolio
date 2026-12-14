@@ -5504,3 +5504,27 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
     text-align-last:left;
   }
 }
+
+@media(min-width:961px){
+  .hero.hx .hx-bg .photo-wrap{
+    left:44%;
+    top:3%;
+    width:56%;
+    height:108%;
+  }
+}
+
+@media(max-width:960px){
+  .hx-bg{
+    height:min(56vh,500px);
+  }
+  .hx-shade{
+    height:min(56vh,500px);
+  }
+  .hero.hx .hx-bg .photo-wrap{
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+  }
+}
