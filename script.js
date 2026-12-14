@@ -2050,7 +2050,7 @@ function adjustAllTechTips(){
   var wrap = document.querySelector('#photoOrbit .photo-wrap');
   if (!wrap) return;
 
-  var SRC = 'danmark (2).png';
+  var SRC = 'danmarkk.png';
   var COARSE = false, REDUCE = false;
   try {
     COARSE = window.matchMedia('(pointer: coarse)').matches;
