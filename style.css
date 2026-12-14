@@ -3876,3 +3876,24 @@ html body .cert-img-wrap{
   }
 }
 
+.photo-cover{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:repeating-linear-gradient(45deg,#0a0a0d 0 8px,#101015 8px 16px);
+  transition:opacity .4s ease;
+}
+.photo-cover span{
+  font-family:var(--font-heading);
+  font-size:clamp(2rem,6vw,3.4rem);
+  font-weight:700; letter-spacing:.08em;
+  color:rgba(255,255,255,.35);
+}
+.photo-wrap.portrait-on > .photo-cover{display:none}
+
+@media(max-width:700px){
+  .photo-wrap{width:170px;height:200px;border:0}
+  .photo-wrap.portrait-on > canvas.portrait-canvas{
+    left:-10% !important; top:-6% !important;
+    width:120% !important; height:112% !important;
+  }
+}
