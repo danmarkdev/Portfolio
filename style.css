@@ -5266,3 +5266,11 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   #glowFx.glow-ambient{animation:none}
 }
+
+@media(min-width:961px){
+  .hero.hx > .hx-card{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:rgba(0,0,0,.88);
+  }
+}
