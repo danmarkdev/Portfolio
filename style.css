@@ -4297,3 +4297,60 @@ html.is-scrolling #photoOrbit .orbit-counter{
     opacity:.5;
   }
 }
+
+@media(min-width:961px){
+  .hero{
+    min-height:100vh;
+    padding-top:1.5rem;
+    padding-bottom:1.5rem;
+  }
+  .hero .container.hero-grid{
+    width:calc(100% - 4rem);
+    max-width:1280px;
+    grid-template-columns:minmax(0,1fr) auto;
+    justify-items:stretch;
+    align-items:center;
+    text-align:left;
+    gap:2rem;
+  }
+  .hero-right{
+    order:1;
+    width:auto;
+  }
+  .hero-left,
+  .hero-left.reveal,
+  .hero-left.reveal.visible{
+    order:0;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .hero .photo-orbit{
+    --os:clamp(380px,min(72vh,38vw),640px);
+    width:var(--os);
+    height:var(--os);
+    max-width:none;
+    aspect-ratio:auto;
+    margin:0;
+  }
+  .hero .hero-left{
+    margin-top:0;
+  }
+  .hero .hero-name{
+    font-size:clamp(2.2rem,3.6vw,3.4rem);
+    text-align:left;
+    white-space:normal;
+    margin-bottom:1rem;
+  }
+  .hero .hero-bio{
+    max-width:520px;
+    margin:0 0 1.6rem;
+    text-align:left;
+    text-wrap:pretty;
+    font-size:1.08rem;
+  }
+  .hero-actions{
+    justify-content:flex-start;
+  }
+}
