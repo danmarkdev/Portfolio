@@ -5627,3 +5627,30 @@ html body::after{
     height:100%;
   }
 }
+@media(min-width:961px){
+  .hero.hx .hx-bg .photo-wrap .portrait-img{
+    display:block;
+    width:62%;
+    height:80%;
+    margin:2% auto 0;
+    object-fit:contain;
+    object-position:center top;
+  }
+}
+
+@media(max-width:960px){
+  .hero.hx .hx-bg .photo-wrap .portrait-img{
+    display:block;
+    width:80%;
+    height:100%;
+    margin:0 auto;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+}
+
+@media(max-width:480px){
+  .hero.hx .hx-bg .photo-wrap .portrait-img{
+    width:92%;
+  }
+}
