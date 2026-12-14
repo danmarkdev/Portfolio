@@ -2260,3 +2260,401 @@ function adjustAllTechTips(){
   img.src = SRC;
 })();
 
+;(function () {
+  var wrap = document.querySelector('#photoOrbit .photo-wrap');
+  if (!wrap) return;
+
+  var SRC = 'portrait.jpeg';
+  var CROP = { x: 0.305, y: 0.36, w: 0.335, h: 0.64 };
+  var HEAD = { cx: 0.469, cy: 0.503, rx: 0.182, ry: 0.142 };
+  var FLOOR = 22;
+
+  var COARSE = false, REDUCE = false;
+  try {
+    COARSE = window.matchMedia('(pointer: coarse)').matches;
+    REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {}
+
+  var COLS = COARSE ? 110 : 190;
+  var RADIUS = COARSE ? 60 : 85;
+  var FORCE = COARSE ? 26 : 36;
+  var ALPHAS = [0.5, 0.7, 0.88, 1];
+  var INTRO = 2400;
+  var MARGIN = RADIUS + FORCE + 4;
+  var HOLD = 800;
+
+  var st = document.createElement('style');
+  st.textContent =
+    '.photo-wrap canvas.portrait-canvas:not(.portrait-v2){display:none !important}' +
+    '.photo-wrap.portrait-on > canvas.portrait-v2{position:absolute;display:block !important;pointer-events:none}';
+  document.head.appendChild(st);
+
+  var img = new Image();
+  var canvas = null, ctx = null;
+  var rows = 0, N = 0;
+  var U, V, B, BK, OX, OY, SEED, MX, MY, GI;
+  var buckets = [[], [], [], []];
+  var scratch = [[], [], [], []];
+  var W = 0, H = 0, left = 0, top = 0, pw = 0, ph = 0, cell = 0;
+  var mouse = { x: -9999, y: -9999 };
+  var pend = null;
+  var boxes = [];
+  var lastBox = null;
+  var startTime = 0, visible = true, introDone = false, full = true, raf = 0, busy = false;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function build() {
+    var sw = img.naturalWidth * CROP.w;
+    var sh = img.naturalHeight * CROP.h;
+    rows = Math.max(1, Math.round(COLS * sh / sw));
+    var off = document.createElement('canvas');
+    off.width = COLS;
+    off.height = rows;
+    var o = off.getContext('2d', { willReadFrequently: true });
+    o.imageSmoothingEnabled = true;
+    o.imageSmoothingQuality = 'high';
+    o.drawImage(img, img.naturalWidth * CROP.x, img.naturalHeight * CROP.y, sw, sh, 0, 0, COLS, rows);
+    var data = o.getImageData(0, 0, COLS, rows).data;
+
+    var total = COLS * rows;
+    var hist = new Array(256);
+    for (var h = 0; h < 256; h++) hist[h] = 0;
+    var keep = new Uint8Array(total);
+    var lums = new Float32Array(total);
+    var count = 0;
+
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < COLS; x++) {
+        var k = y * COLS + x;
+        var p = k * 4;
+        var lum = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+        if (lum < FLOOR) continue;
+        var ny = CROP.y + (y + 0.5) / rows * CROP.h;
+        if (ny < HEAD.cy) {
+          var nx = CROP.x + (x + 0.5) / COLS * CROP.w;
+          var ex = (nx - HEAD.cx) / HEAD.rx;
+          var ey = (ny - HEAD.cy) / HEAD.ry;
+          if (ex * ex + ey * ey > 1) continue;
+        }
+        keep[k] = 1;
+        lums[k] = lum;
+        hist[Math.round(lum)]++;
+        count++;
+      }
+    }
+    if (!count) return false;
+
+    var lo = FLOOR, hi = 255, acc = 0;
+    for (var a = 0; a < 256; a++) { acc += hist[a]; if (acc >= count * 0.02) { lo = a; break; } }
+    acc = 0;
+    for (var z = 255; z >= 0; z--) { acc += hist[z]; if (acc >= count * 0.02) { hi = z; break; } }
+    var span = Math.max(1, hi - lo);
+
+    N = count;
+    U = new Float32Array(N); V = new Float32Array(N); B = new Float32Array(N);
+    BK = new Uint8Array(N);
+    OX = new Float32Array(N); OY = new Float32Array(N); SEED = new Float32Array(N);
+    MX = new Float32Array(N); MY = new Float32Array(N);
+    GI = new Int32Array(total).fill(-1);
+
+    var n = 0;
+    for (var m = 0; m < total; m++) {
+      if (!keep[m]) continue;
+      var c = m % COLS;
+      var r = (m - c) / COLS;
+      var bb = Math.pow(clamp((lums[m] - lo) / span, 0, 1), 1.1);
+      U[n] = (c + 0.5) / COLS;
+      V[n] = (r + 0.5) / rows;
+      B[n] = bb;
+      BK[n] = Math.min(3, Math.floor(bb * 4));
+      OX[n] = (Math.random() - 0.5) * 700;
+      OY[n] = (Math.random() - 0.5) * 700;
+      SEED[n] = Math.random() * 6.2832;
+      GI[m] = n;
+      buckets[BK[n]].push(n);
+      n++;
+    }
+    return true;
+  }
+
+  function layout() {
+    if (!canvas) return;
+    var dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    if (!W || !H) { W = 0; return; }
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var aspect = (img.naturalWidth * CROP.w) / (img.naturalHeight * CROP.h);
+    ph = H;
+    pw = ph * aspect;
+    if (pw > W) { pw = W; ph = pw / aspect; }
+    left = (W - pw) / 2;
+    top = (H - ph) / 2;
+    cell = pw / COLS;
+    boxes = [];
+    full = true;
+    schedule();
+  }
+
+  function drawBuckets(bks, elapsed, intro) {
+    ctx.fillStyle = '#ffffff';
+    for (var k = 0; k < 4; k++) {
+      var list = bks[k];
+      if (!list.length) continue;
+      ctx.globalAlpha = ALPHAS[k];
+      ctx.beginPath();
+      for (var n = 0; n < list.length; n++) {
+        var i = list[n];
+        var px = left + U[i] * pw;
+        var py = top + V[i] * ph;
+
+        if (intro) {
+          var e = ease(clamp((elapsed - (SEED[i] / 6.2832) * 700) / 1500, 0, 1));
+          if (e <= 0.01) continue;
+          px += OX[i] * (1 - e);
+          py += OY[i] * (1 - e);
+        }
+
+        var tx = 0, ty = 0;
+        var dx = px - mouse.x, dy = py - mouse.y;
+        if (dx < RADIUS && dx > -RADIUS && dy < RADIUS && dy > -RADIUS) {
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < RADIUS && dist > 0.001) {
+            var push = (1 - dist / RADIUS) * FORCE;
+            tx = dx / dist * push;
+            ty = dy / dist * push;
+          }
+        }
+
+        var mx = MX[i], my = MY[i];
+        if (tx !== mx || ty !== my) {
+          if (Math.abs(tx - mx) + Math.abs(ty - my) > 0.05) busy = true;
+          mx += (tx - mx) * 0.14;
+          my += (ty - my) * 0.14;
+          MX[i] = mx;
+          MY[i] = my;
+        }
+
+        var r = cell * 0.62 * (0.3 + 0.8 * B[i]);
+        if (r < 0.15) continue;
+        var cx = px + mx, cy = py + my;
+        ctx.moveTo(cx + r, cy);
+        ctx.arc(cx, cy, r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function pushBox(b, now) {
+    boxes.push({ t: now, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!W || !visible || document.hidden) return;
+
+    if (pend) {
+      var rect = canvas.getBoundingClientRect();
+      var x = (pend.x - rect.left) * (W / rect.width);
+      var y = (pend.y - rect.top) * (H / rect.height);
+      pend = null;
+      if (x > -MARGIN && x < W + MARGIN && y > -MARGIN && y < H + MARGIN) {
+        if (lastBox) pushBox(lastBox, now);
+        lastBox = { x0: x - MARGIN, y0: y - MARGIN, x1: x + MARGIN, y1: y + MARGIN };
+        pushBox(lastBox, now);
+        mouse.x = x;
+        mouse.y = y;
+      } else if (mouse.x > -5000) {
+        if (lastBox) pushBox(lastBox, now);
+        mouse.x = -9999;
+        mouse.y = -9999;
+      }
+    }
+
+    var elapsed = now - startTime;
+    if (!introDone) {
+      if (!REDUCE && elapsed < INTRO) {
+        ctx.clearRect(0, 0, W, H);
+        drawBuckets(buckets, elapsed, true);
+        schedule();
+        return;
+      }
+      introDone = true;
+      full = true;
+    }
+
+    busy = false;
+
+    if (full) {
+      ctx.clearRect(0, 0, W, H);
+      drawBuckets(buckets, 0, false);
+      full = false;
+      if (busy) {
+        boxes = [{ t: now, x0: 0, y0: 0, x1: W, y1: H }];
+        schedule();
+      }
+      return;
+    }
+
+    boxes = boxes.filter(function (b) { return now - b.t < HOLD; });
+    if (!boxes.length) return;
+
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (var q = 0; q < boxes.length; q++) {
+      var bx = boxes[q];
+      if (bx.x0 < x0) x0 = bx.x0;
+      if (bx.y0 < y0) y0 = bx.y0;
+      if (bx.x1 > x1) x1 = bx.x1;
+      if (bx.y1 > y1) y1 = bx.y1;
+    }
+    x0 = Math.floor(Math.max(0, x0));
+    y0 = Math.floor(Math.max(0, y0));
+    x1 = Math.ceil(Math.min(W, x1));
+    y1 = Math.ceil(Math.min(H, y1));
+
+    if (x1 > x0 && y1 > y0) {
+      var pad = 4;
+      var c0 = Math.max(0, Math.floor((x0 - pad - left) / pw * COLS));
+      var c1 = Math.min(COLS - 1, Math.ceil((x1 + pad - left) / pw * COLS));
+      var r0 = Math.max(0, Math.floor((y0 - pad - top) / ph * rows));
+      var r1 = Math.min(rows - 1, Math.ceil((y1 + pad - top) / ph * rows));
+      for (var b = 0; b < 4; b++) scratch[b].length = 0;
+      for (var r = r0; r <= r1; r++) {
+        var base = r * COLS;
+        for (var c = c0; c <= c1; c++) {
+          var gi = GI[base + c];
+          if (gi >= 0) scratch[BK[gi]].push(gi);
+        }
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0, x1 - x0, y1 - y0);
+      ctx.clip();
+      ctx.clearRect(x0, y0, x1 - x0, y1 - y0);
+      drawBuckets(scratch, 0, false);
+      ctx.restore();
+    }
+
+    schedule();
+  }
+
+  function clearMouse() {
+    pend = null;
+    if (mouse.x > -5000) {
+      if (lastBox) pushBox(lastBox, performance.now());
+      mouse.x = -9999;
+      mouse.y = -9999;
+      schedule();
+    }
+  }
+
+  function start() {
+    canvas = document.createElement('canvas');
+    canvas.className = 'portrait-canvas portrait-new portrait-v2';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Danmark Rosalejos');
+    ctx = canvas.getContext('2d');
+    wrap.classList.add('portrait-on');
+    wrap.appendChild(canvas);
+    startTime = performance.now();
+    layout();
+
+    window.addEventListener('pointermove', function (e) {
+      if (!canvas || !visible) return;
+      pend = { x: e.clientX, y: e.clientY };
+      schedule();
+    }, { passive: true });
+    window.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'touch') clearMouse();
+    }, { passive: true });
+    window.addEventListener('pointercancel', clearMouse, { passive: true });
+    document.documentElement.addEventListener('pointerleave', clearMouse);
+    window.addEventListener('blur', clearMouse);
+
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(canvas);
+    else window.addEventListener('resize', layout);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var was = visible;
+        visible = entries[0].isIntersecting;
+        if (visible && !was) { full = true; schedule(); }
+      }, { rootMargin: '80px' }).observe(wrap);
+    }
+  }
+
+  img.onload = function () { if (build()) start(); };
+  img.src = SRC;
+})();
+
+;(function () {
+  var fine = false;
+  try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+
+  var fx = document.createElement('div');
+  fx.id = 'glowFx';
+  fx.setAttribute('aria-hidden', 'true');
+  var grid = document.createElement('div');
+  grid.className = 'glow-grid';
+  fx.appendChild(grid);
+  document.body.appendChild(fx);
+
+  if (!fine) {
+    fx.classList.add('glow-ambient');
+    return;
+  }
+
+  var HALF = 260;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, shown = false;
+
+  function paint() {
+    var ox = cx - HALF;
+    var oy = cy - HALF;
+    fx.style.transform = 'translate3d(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px,0)';
+    var gx = ((ox % 48) + 48) % 48;
+    var gy = ((oy % 48) + 48) % 48;
+    grid.style.transform = 'translate3d(' + (-gx).toFixed(2) + 'px,' + (-gy).toFixed(2) + 'px,0)';
+  }
+
+  function tick() {
+    raf = 0;
+    cx += (tx - cx) * 0.2;
+    cy += (ty - cy) * 0.2;
+    if (Math.abs(tx - cx) < 0.1 && Math.abs(ty - cy) < 0.1) {
+      cx = tx;
+      cy = ty;
+    } else {
+      raf = requestAnimationFrame(tick);
+    }
+    paint();
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!shown) {
+      shown = true;
+      cx = tx;
+      cy = ty;
+      paint();
+      fx.style.opacity = '1';
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  function hide() {
+    shown = false;
+    fx.style.opacity = '0';
+  }
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+})();
