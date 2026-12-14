@@ -1871,3 +1871,36 @@ function adjustAllTechTips(){
   });
   start();
 })();
+
+;(function () {
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.pc-more')) return;
+    var dialog = document.querySelector('.pc-dialog[open]');
+    if (!dialog || !document.querySelector('.pm-overlay')) return;
+
+    var img = dialog.querySelector('img');
+    var live = dialog.querySelector('.pc-live');
+    var card = document.createElement('div');
+    card.className = 'project-card';
+    card.hidden = true;
+    card.innerHTML =
+      '<div class="project-img-wrap"><img alt=""></div>' +
+      '<h3 class="project-card-title"></h3>' +
+      '<p class="project-card-desc"></p>' +
+      '<a class="project-link-icon"></a>';
+
+    var shot = card.querySelector('img');
+    var link = card.querySelector('a');
+    shot.setAttribute('src', img.getAttribute('src'));
+    shot.alt = img.alt;
+    card.querySelector('h3').textContent = dialog.querySelector('h3').textContent;
+    card.querySelector('p').textContent = dialog.querySelector('p').textContent;
+    link.setAttribute('href', live ? live.href : '#');
+    if (!live) link.classList.add('project-link-locked');
+
+    dialog.close();
+    document.body.appendChild(card);
+    card.click();
+    card.remove();
+  });
+})();
