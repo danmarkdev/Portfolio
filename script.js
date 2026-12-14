@@ -1386,7 +1386,7 @@ function adjustAllTechTips(){
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, cx = 0, cy = 0, R = 0, angle = 0, visible = true;
 
-    var N = window.innerWidth < 700 ? 350 : 800;
+    var N = 0;
     var points = [];
     for (var i = 0; i < N; i++) {
       var y = 1 - (i / (N - 1)) * 2;
@@ -2031,3 +2031,18 @@ function adjustAllTechTips(){
     }, 140);
   }, { passive: true });
 })();
+
+(function () {
+  var el = document.getElementById('hxTime');
+  if (!el) return;
+  function tick() {
+    el.textContent = new Date().toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Manila',
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
