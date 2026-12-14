@@ -5347,3 +5347,56 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
     height:100%;
   }
 }
+
+.hx-title{
+  font-family:var(--font-body);
+  font-size:clamp(2.6rem,min(5.6vw,11vh),5rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:.02em;
+  white-space:normal;
+  color:#ffffff;
+}
+
+.hx-title span{
+  display:block;
+}
+
+.hx-title .hx-outline{
+  color:#000000;
+  -webkit-text-stroke:2.5px #ffffff;
+  paint-order:stroke fill;
+}
+
+.hx-title .hx-solid{
+  color:#ffffff;
+  -webkit-text-stroke:0;
+}
+
+.hx-bio{
+  margin-left:1.2rem;
+  padding-left:1.2rem;
+  border-left:1px solid rgba(255,255,255,.35);
+}
+
+.hx-left .hero-actions{
+  margin-left:1.2rem;
+}
+
+@media(max-width:960px){
+  .hx-title{
+    font-size:clamp(2.8rem,13.5vw,4.6rem);
+  }
+  .hx-bio{
+    margin-left:0;
+  }
+  .hx-left .hero-actions{
+    margin-left:0;
+  }
+}
+
+@media(max-width:380px){
+  .hx-title{
+    font-size:2.6rem;
+  }
+}
