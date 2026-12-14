@@ -2026,3 +2026,22 @@ function adjustAllTechTips(){
   window.addEventListener('load', build);
   build();
 })();
+
+;(function () {
+  var rail = document.querySelector('.pc-rail');
+  var arrows = document.querySelectorAll('.pc-arrow');
+  if (!rail || arrows.length < 2) return;
+
+  var stage = document.createElement('div');
+  stage.className = 'pc-stage';
+  rail.parentNode.insertBefore(stage, rail);
+  stage.appendChild(rail);
+  arrows[0].classList.add('pc-prev');
+  arrows[1].classList.add('pc-next');
+  stage.appendChild(arrows[0]);
+  stage.appendChild(arrows[1]);
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && rail.contains(e.target)) e.stopPropagation();
+  }, true);
+})();
