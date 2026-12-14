@@ -1558,3 +1558,126 @@ function adjustAllTechTips(){
   var ribbons = document.querySelector('.ribbons');
   if (ribbons) ribbons.remove();
 })();
+
+;(function () {
+  var orbit = document.getElementById('photoOrbit');
+  if (!orbit) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var img = new Image();
+  img.onload = start;
+  img.src = 'me.png';
+
+  function start() {
+    /* hide the old photo, orbit icons and globe (only after me.png loads) */
+    var style = document.createElement('style');
+    style.textContent =
+      '#photoOrbit .photo-frame,#photoOrbit .orbit-ring,#globe3d{display:none!important}' +
+      'html body #photoOrbit.photo-orbit::before{display:none}' +
+      '#photoOrbit.photo-orbit{aspect-ratio:4/5;max-width:520px;margin:0 auto}' +
+      '#portrait3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}';
+    document.head.appendChild(style);
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'portrait3d';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Dot portrait of Danmark Rosalejos');
+    orbit.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+
+    /* read the photo as a small grid: one cell = one dot */
+    var cols = window.innerWidth < 700 ? 100 : 140;
+    var rows = Math.round(cols * img.height / img.width);
+    var off = document.createElement('canvas');
+    off.width = cols;
+    off.height = rows;
+    var octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, cols, rows);
+    var data = octx.getImageData(0, 0, cols, rows).data;
+
+    var dots = [];
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var i = (y * cols + x) * 4;
+        if (data[i + 3] < 128) continue;
+        var b = Math.pow(data[i] / 255, 1.15);
+        dots.push({
+          u: (x + 0.5) / cols, v: (y + 0.5) / rows, b: b,
+          ox: (Math.random() - 0.5) * 600, oy: (Math.random() - 0.5) * 600,
+          seed: Math.random() * 6.28
+        });
+      }
+    }
+
+    var W = 0, H = 0, pw = 0, ph = 0, left = 0, top = 0;
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ph = H;
+      pw = ph * img.width / img.height;
+      if (pw > W) { pw = W; ph = pw * img.height / img.width; }
+      left = (W - pw) / 2;
+      top = H - ph;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var mx = -999, my = -999, split = null, visible = true;
+    canvas.addEventListener('pointermove', function (e) {
+      var r = canvas.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+    });
+    canvas.addEventListener('pointerleave', function () { mx = my = -999; });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
+
+    function draw(time) {
+      if (!reduce) requestAnimationFrame(draw);
+      if (!visible) return;
+      var t = (time || 0) / 1000;
+      var cell = pw / cols;
+      var target = mx < -900 ? W / 2 : mx;
+      split = split === null ? target : split + (target - split) * 0.08;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var x = left + d.u * pw, y = top + d.v * ph;
+        var tx = 0, ty = 0;
+        if (!reduce) {
+          var dx = x - mx, dy = y - my;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 70 && dist > 0) {
+            var force = (70 - dist) / 70 * 30;
+            tx = dx / dist * force;
+            ty = dy / dist * force;
+          }
+          d.ox += (tx - d.ox) * 0.07;
+          d.oy += (ty - d.oy) * 0.07;
+          x += d.ox + Math.sin(t * 1.3 + d.seed) * 0.6;
+          y += d.oy + Math.cos(t * 1.1 + d.seed) * 0.6;
+        }
+        var size = cell * (0.35 + d.b * 0.65);
+        var alpha = 0.22 + d.b * 0.78;
+        if (!reduce && x < split) alpha *= 0.45;   /* dim half, like your sample */
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+      }
+
+      if (!reduce) {
+        ctx.globalAlpha = 0.35;
+        ctx.fillRect(split, 0, 1, H);
+      }
+    }
+    if (reduce) {
+      for (var k = 0; k < dots.length; k++) { dots[k].ox = dots[k].oy = 0; }
+      window.addEventListener('resize', function () { draw(0); });
+    }
+    requestAnimationFrame(draw);
+  }
+})();
