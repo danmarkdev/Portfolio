@@ -2690,27 +2690,136 @@ function adjustAllTechTips(){
   if (old) old.remove();
 })();
 
-html body::after{
-  display:none !important;
-}
+;(function () {
+  var fine = false, reduce = false;
+  try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-#glowFx{
-  position:fixed;
-  left:0;
-  top:0;
-  width:520px;
-  height:520px;
-  z-index:-1;
-  pointer-events:none;
-  opacity:0;
-  overflow:visible;
-  contain:none;
-  animation:none;
-  margin:0;
-  transform:translate3d(-9999px,0,0);
-  will-change:transform,opacity;
-  transition:opacity .35s ease;
-  background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0));
-  -webkit-mask-image:none;
-  mask-image:none;
-}
+  var SIZE = 520, HALF = SIZE / 2, CELL = 48, TILE = SIZE + CELL;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  var fx = document.createElement('div');
+  fx.id = 'glowFx';
+  fx.setAttribute('aria-hidden', 'true');
+
+  var canvas = document.createElement('canvas');
+  canvas.width = SIZE * dpr;
+  canvas.height = SIZE * dpr;
+  canvas.style.cssText = 'position:absolute;left:0;top:0;width:' + SIZE + 'px;height:' + SIZE + 'px;display:block';
+  fx.appendChild(canvas);
+  document.body.appendChild(fx);
+  var ctx = canvas.getContext('2d');
+
+  var tile = document.createElement('canvas');
+  tile.width = TILE * dpr;
+  tile.height = TILE * dpr;
+  var tctx = tile.getContext('2d');
+  tctx.fillStyle = 'rgba(255,255,255,.32)';
+  for (var i = 0; i <= TILE; i += CELL) {
+    tctx.fillRect(i * dpr, 0, dpr, TILE * dpr);
+    tctx.fillRect(0, i * dpr, TILE * dpr, dpr);
+  }
+
+  var mask = document.createElement('canvas');
+  mask.width = SIZE * dpr;
+  mask.height = SIZE * dpr;
+  var mctx = mask.getContext('2d');
+  var grad = mctx.createRadialGradient(HALF * dpr, HALF * dpr, 0, HALF * dpr, HALF * dpr, HALF * dpr);
+  grad.addColorStop(0, 'rgba(0,0,0,1)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  mctx.fillStyle = grad;
+  mctx.fillRect(0, 0, mask.width, mask.height);
+
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  var raf = 0, last = 0, shown = false, hideT = 0;
+
+  function paint() {
+    var ox = Math.round(cx - HALF);
+    var oy = Math.round(cy - HALF);
+    var gx = ((ox % CELL) + CELL) % CELL;
+    var gy = ((oy % CELL) + CELL) % CELL;
+    fx.style.transform = 'translate3d(' + ox + 'px,' + oy + 'px,0)';
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(tile, gx * dpr, gy * dpr, SIZE * dpr, SIZE * dpr, 0, 0, SIZE * dpr, SIZE * dpr);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(mask, 0, 0);
+  }
+
+  function frame(now) {
+    raf = 0;
+    var dt = Math.min(now - last, 50);
+    last = now;
+    var k = reduce ? 1 : 1 - Math.exp(-dt / 55);
+    cx += (tx - cx) * k;
+    cy += (ty - cy) * k;
+    var settled = Math.abs(tx - cx) < 0.2 && Math.abs(ty - cy) < 0.2;
+    if (settled) { cx = tx; cy = ty; }
+    paint();
+    if (!settled) raf = requestAnimationFrame(frame);
+  }
+
+  function kick() {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function show() {
+    if (shown) return;
+    shown = true;
+    fx.style.opacity = '1';
+  }
+
+  function hide() {
+    shown = false;
+    fx.style.opacity = '0';
+  }
+
+  function pulse() {
+    if (reduce || !canvas.animate) return;
+    canvas.animate(
+      [
+        { transform: 'scale(.82)', opacity: .55 },
+        { transform: 'scale(1)', opacity: 1 }
+      ],
+      { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' }
+    );
+  }
+
+  function setTarget(e) {
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!shown) {
+      cx = tx;
+      cy = ty;
+      show();
+      paint();
+    }
+    kick();
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (window.CERT_DRAGGING) return;
+    if (e.pointerType === 'touch' && !shown) return;
+    setTarget(e);
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', function (e) {
+    if (window.CERT_DRAGGING) return;
+    clearTimeout(hideT);
+    setTarget(e);
+    pulse();
+  }, { passive: true });
+
+  function release(e) {
+    if (e.pointerType !== 'touch') return;
+    clearTimeout(hideT);
+    hideT = setTimeout(hide, 450);
+  }
+
+  window.addEventListener('pointerup', release, { passive: true });
+  window.addEventListener('pointercancel', release, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+})();
