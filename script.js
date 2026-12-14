@@ -2260,11 +2260,3 @@ function adjustAllTechTips(){
   img.src = SRC;
 })();
 
-;(function () {
-  var bio = document.querySelector('.hx-left .hx-bio');
-  if (!bio) return;
-  var role = document.createElement('p');
-  role.textContent = 'Full-Stack Web Developer';
-  role.style.cssText = 'margin:1.3rem 0 -.7rem;font:600 1.1rem var(--font-heading);color:#fff';
-  bio.parentNode.insertBefore(role, bio);
-})();
