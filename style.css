@@ -5274,3 +5274,52 @@ html.is-scrolling #glowFx.glow-ambient{animation-play-state:paused}
     background:rgba(0,0,0,.88);
   }
 }
+
+.hx-title{
+  font-size:clamp(2.2rem,3.4vw,2.9rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  color:#ffffff;
+}
+
+.hx-title span{
+  display:inline;
+}
+
+.hx-title .hx-outline,
+.hx-title .hx-solid{
+  color:#ffffff;
+  -webkit-text-stroke:0;
+  paint-order:normal;
+}
+
+.hx-bio{
+  margin-left:0;
+  padding-left:0;
+  border-left:0;
+}
+
+.hx-left .hero-actions{
+  margin-left:0;
+}
+
+@media(min-width:961px){
+  .hero.hx .hx-bg .photo-wrap{
+    top:2%;
+    height:128%;
+  }
+}
+
+@media(max-width:960px){
+  .hx-title{
+    font-size:clamp(1.6rem,8vw,2.4rem);
+  }
+  .hx-bg{
+    height:min(66vh,620px);
+  }
+  .hx-shade{
+    height:min(66vh,620px);
+  }
+}
