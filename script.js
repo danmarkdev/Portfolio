@@ -1801,3 +1801,221 @@ function adjustAllTechTips(){
     '}';
   document.head.appendChild(st);
 })();
+
+;(function () {
+  var wrap = document.querySelector('#photoOrbit .photo-wrap');
+  if (!wrap) return;
+
+  var SRC = 'me.png';
+  var COARSE = false, REDUCE = false;
+  try {
+    COARSE = window.matchMedia('(pointer: coarse)').matches;
+    REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {}
+
+  var COLS = COARSE ? 110 : 190;
+  var RADIUS = COARSE ? 60 : 85;
+  var FORCE = COARSE ? 26 : 36;
+  var ALPHAS = [0.5, 0.7, 0.88, 1];
+  var INTRO = 2400;
+
+  var st = document.createElement('style');
+  st.textContent =
+    'canvas.portrait-canvas.portrait-old{display:none !important}' +
+    '.photo-wrap.portrait-on > canvas.portrait-canvas.portrait-hd{filter:none !important}';
+  document.head.appendChild(st);
+
+  var img = new Image();
+  var canvas = null, ctx = null;
+  var N = 0, U, V, B, OX, OY, SEED, MX, MY;
+  var buckets = [[], [], [], []];
+  var W = 0, H = 0, left = 0, top = 0, pw = 0, ph = 0, cell = 0;
+  var mouse = { x: -9999, y: -9999 };
+  var startTime = 0, lastActive = 0, visible = true, dirty = true;
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function hideOld() {
+    Array.prototype.forEach.call(
+      wrap.querySelectorAll('canvas.portrait-canvas:not(.portrait-hd)'),
+      function (c) { c.classList.add('portrait-old'); }
+    );
+  }
+
+  function build() {
+    var cols = COLS;
+    var rows = Math.max(1, Math.round(cols * img.naturalHeight / img.naturalWidth));
+    var off = document.createElement('canvas');
+    off.width = cols;
+    off.height = rows;
+    var o = off.getContext('2d', { willReadFrequently: true });
+    o.imageSmoothingEnabled = true;
+    o.imageSmoothingQuality = 'high';
+    o.drawImage(img, 0, 0, cols, rows);
+    var data = o.getImageData(0, 0, cols, rows).data;
+
+    var hist = new Array(256);
+    for (var h = 0; h < 256; h++) hist[h] = 0;
+    var opaque = 0, total = cols * rows;
+    for (var k = 0; k < total; k++) {
+      var p = k * 4;
+      if (data[p + 3] < 128) continue;
+      opaque++;
+      hist[Math.round(0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2])]++;
+    }
+    if (!opaque || opaque / total > 0.97) return false;
+
+    var lo = 0, hi = 255, acc = 0;
+    for (var a = 0; a < 256; a++) { acc += hist[a]; if (acc >= opaque * 0.02) { lo = a; break; } }
+    acc = 0;
+    for (var z = 255; z >= 0; z--) { acc += hist[z]; if (acc >= opaque * 0.02) { hi = z; break; } }
+    var span = Math.max(1, hi - lo);
+
+    var u = [], v = [], b = [], ox = [], oy = [], sd = [];
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var i = (y * cols + x) * 4;
+        if (data[i + 3] < 128) continue;
+        var lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        var bb = Math.pow(clamp((lum - lo) / span, 0, 1), 1.1);
+        u.push((x + 0.5) / cols);
+        v.push((y + 0.5) / rows);
+        b.push(bb);
+        ox.push((Math.random() - 0.5) * 700);
+        oy.push((Math.random() - 0.5) * 700);
+        sd.push(Math.random() * 6.2832);
+        buckets[Math.min(3, Math.floor(bb * 4))].push(u.length - 1);
+      }
+    }
+    N = u.length;
+    U = Float32Array.from(u); V = Float32Array.from(v); B = Float32Array.from(b);
+    OX = Float32Array.from(ox); OY = Float32Array.from(oy); SEED = Float32Array.from(sd);
+    MX = new Float32Array(N); MY = new Float32Array(N);
+    return true;
+  }
+
+  function layout() {
+    if (!canvas) return;
+    var dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    if (!W || !H) return;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var aspect = img.naturalWidth / img.naturalHeight;
+    ph = H;
+    pw = ph * aspect;
+    if (pw > W) { pw = W; ph = pw / aspect; }
+    left = (W - pw) / 2;
+    top = (H - ph) / 2;
+    cell = pw / COLS;
+    dirty = true;
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible || document.hidden || !W) return;
+
+    var elapsed = now - startTime;
+    var intro = !REDUCE && elapsed < INTRO;
+    var active = intro || (now - lastActive < 800);
+    if (!active && !dirty) return;
+    dirty = false;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+
+    for (var k = 0; k < 4; k++) {
+      var list = buckets[k];
+      if (!list.length) continue;
+      ctx.globalAlpha = ALPHAS[k];
+      ctx.beginPath();
+      for (var n = 0; n < list.length; n++) {
+        var i = list[n];
+        var px = left + U[i] * pw;
+        var py = top + V[i] * ph;
+
+        if (intro) {
+          var e = ease(clamp((elapsed - (SEED[i] / 6.2832) * 700) / 1500, 0, 1));
+          if (e <= 0.01) continue;
+          px += OX[i] * (1 - e);
+          py += OY[i] * (1 - e);
+        }
+
+        var tx = 0, ty = 0;
+        var dx = px - mouse.x, dy = py - mouse.y;
+        if (dx < RADIUS && dx > -RADIUS && dy < RADIUS && dy > -RADIUS) {
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < RADIUS && dist > 0.001) {
+            var push = (1 - dist / RADIUS) * FORCE;
+            tx = dx / dist * push;
+            ty = dy / dist * push;
+          }
+        }
+        MX[i] += (tx - MX[i]) * 0.14;
+        MY[i] += (ty - MY[i]) * 0.14;
+
+        var r = cell * 0.62 * (0.3 + 0.8 * B[i]);
+        if (r < 0.15) continue;
+        var cx = px + MX[i], cy = py + MY[i];
+        ctx.moveTo(cx + r, cy);
+        ctx.arc(cx, cy, r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function setMouse(e) {
+    if (!canvas || !W) return;
+    var rect = canvas.getBoundingClientRect();
+    mouse.x = (e.clientX - rect.left) * (W / rect.width);
+    mouse.y = (e.clientY - rect.top) * (H / rect.height);
+    if (mouse.x > -RADIUS && mouse.x < W + RADIUS && mouse.y > -RADIUS && mouse.y < H + RADIUS) {
+      lastActive = performance.now();
+    }
+  }
+  function clearMouse() { mouse.x = -9999; mouse.y = -9999; lastActive = performance.now(); }
+
+  function start() {
+    canvas = document.createElement('canvas');
+    canvas.className = 'portrait-canvas portrait-hd';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Danmark Rosalejos');
+    ctx = canvas.getContext('2d');
+    wrap.classList.add('portrait-on');
+    wrap.appendChild(canvas);
+    hideOld();
+
+    new MutationObserver(hideOld).observe(wrap, { childList: true });
+
+    layout();
+    startTime = performance.now();
+
+    window.addEventListener('pointermove', setMouse, { passive: true });
+    window.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'touch') clearMouse();
+    }, { passive: true });
+    window.addEventListener('pointercancel', clearMouse, { passive: true });
+    document.documentElement.addEventListener('pointerleave', clearMouse);
+    window.addEventListener('blur', clearMouse);
+
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(canvas);
+    else window.addEventListener('resize', layout);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var was = visible;
+        visible = entries[0].isIntersecting;
+        if (visible && !was) { startTime = performance.now() - 1700; dirty = true; }
+      }, { rootMargin: '80px' }).observe(wrap);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  img.onload = function () { if (build()) start(); };
+  img.src = SRC;
+})();
