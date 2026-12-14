@@ -4920,3 +4920,66 @@ html body #testimonials .testi-card:nth-child(even) .testi-rating{
 @media(max-width:380px){
   .hx-title{font-size:2.6rem}
 }
+
+.hx-status{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.35rem .7rem;
+  margin:0 0 1.4rem;
+  padding:.45rem .9rem;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(0,0,0,.55);
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#ffffff;
+  line-height:1.3;
+}
+.hx-status i{font-style:normal;color:rgba(255,255,255,.4)}
+.hx-status time{font-weight:700;white-space:nowrap}
+.hx-status time::after{content:" PHT";color:rgba(255,255,255,.55);font-weight:500}
+
+.hx-dot{
+  position:relative;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#22c55e;
+  flex-shrink:0;
+}
+.hx-dot::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#22c55e;
+  animation:hxPulse 2s ease-out infinite;
+}
+@keyframes hxPulse{
+  from{transform:scale(1);opacity:.7}
+  to{transform:scale(3.2);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hx-dot::after{animation:none}
+}
+
+@media(max-width:960px){
+  .hx-status{margin-bottom:1.1rem}
+}
+@media(max-width:480px){
+  .hx-status{
+    display:flex;
+    width:100%;
+    font-size:.6rem;
+    letter-spacing:.1em;
+    padding:.5rem .7rem;
+    gap:.3rem .5rem;
+  }
+}
+@media(max-width:360px){
+  .hx-status i:nth-of-type(1),
+  .hx-status span:nth-of-type(2){display:none}
+}
