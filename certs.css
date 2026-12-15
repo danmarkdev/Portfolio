@@ -4,9 +4,9 @@
 .cx{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,4rem) 0 2rem;box-sizing:border-box}
 .cx::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(360px 200px at 12% 30%,rgba(255,255,255,.13),transparent 70%),
-    radial-gradient(420px 220px at 58% 72%,rgba(255,255,255,.10),transparent 70%),
-    radial-gradient(320px 200px at 92% 28%,rgba(255,255,255,.12),transparent 70%)}
+    radial-gradient(ellipse closest-side at 20% 35%,rgba(255,255,255,.12),transparent),
+    radial-gradient(ellipse closest-side at 55% 75%,rgba(255,255,255,.09),transparent),
+    radial-gradient(ellipse closest-side at 85% 30%,rgba(255,255,255,.11),transparent)}
 
 .cx-head{position:relative;max-width:1180px;margin:0 auto 1.6rem;padding:0 clamp(1rem,4vw,2rem);text-align:center}
 .cx-head h2{margin:0;color:#fff;font:700 clamp(2rem,5vw,3.4rem)/1.1 'Space Grotesk','Inter',sans-serif;letter-spacing:-.03em}
@@ -47,6 +47,6 @@
   .cx-card,.cx-card:hover,.cx-card:focus-visible{border:0;box-shadow:0 22px 38px -20px rgba(0,0,0,.95)}
 }
 
-#certificates{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border:0!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important;background-image:none!important}
+#certificates{padding-left:0!important;padding-right:0!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border:0!important;border-left:0!important;border-right:0!important;outline:0!important;box-shadow:none!important;background-image:none!important}
 #certificates::before,#certificates::after{content:none!important;display:none!important}
 #certificates .cx,#certificates .cx-row,#certificates .cx-track,#certificates .cx-head{border:0;outline:0}
