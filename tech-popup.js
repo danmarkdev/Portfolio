@@ -346,3 +346,54 @@
     if (!isMobile()) positionDeskCard(anchorEl);
   }, { passive: true });
 })();
+
+(function () {
+  'use strict';
+
+  var st = document.createElement('style');
+  st.textContent = `
+  #techPopupCard .tp-head{display:flex !important;align-items:center;gap:.7rem;visibility:visible !important;opacity:1 !important}
+  #techPopupCard .tp-icon{
+    width:32px;height:32px;flex-shrink:0;border-radius:0;
+    display:flex !important;align-items:center;justify-content:center;
+    background:#0a0b10 !important;
+    border:1px solid rgba(255,255,255,.3) !important;
+  }
+  #techPopupCard .tp-icon img,
+  #techPopupCard .tp-icon svg{width:20px;height:20px;object-fit:contain;display:block}
+  #techPopupCard .tp-icon:has(> img[alt="Netlify"])::before{font-size:22px}
+  #techPopupCard .tp-name{
+    flex:1;min-width:0;font:700 1rem var(--font-body);color:#fff !important;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #techPopupCard .tp-tag{
+    flex-shrink:0;font:700 .52rem var(--font-body);letter-spacing:.04em;color:#fff !important;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.6);
+    padding:.25rem .45rem;white-space:nowrap;
+  }
+  #techPopupCard .tp-desc{display:block !important;margin:.65rem 0 0;font:400 .85rem/1.5 var(--font-body);color:#fff !important}
+  `;
+  document.head.appendChild(st);
+
+  var card = document.getElementById('techPopupCard');
+  if (!card) return;
+
+  function rebuild() {
+    if (card.querySelector('.tp-head')) return;
+    var name = card.querySelector('.tech-tip-name');
+    if (!name) return;
+    var icon = card.querySelector('.tech-tip-icon');
+    var tag  = card.querySelector('.tech-tip-tag');
+    var desc = card.querySelector('.tech-tip-desc');
+
+    card.innerHTML =
+      '<div class="tp-head">' +
+        (icon ? '<span class="tp-icon fb-icon">' + icon.innerHTML + '</span>' : '') +
+        '<span class="tp-name">' + name.textContent.trim() + '</span>' +
+        (tag ? '<span class="tp-tag">' + tag.textContent.trim() + '</span>' : '') +
+      '</div>' +
+      '<p class="tp-desc">' + (desc ? desc.textContent.trim() : '') + '</p>';
+  }
+
+  new MutationObserver(rebuild).observe(card, { childList: true });
+})();
