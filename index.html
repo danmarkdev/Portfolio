@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#000000"/>
   <meta name="description" content="Portfolio of Danmark Rosalejos, a Computer Programming student with 2 years of experience in full-stack web development, deployment and AI-powered systems."/>
   <meta name="keywords" content="Krysler Danmark S. Rosalejos, Danmark Rosalejos, Dan.Dev, Web App Developer, Web Developer, Portfolio, Developer Cavite, Philippines, Full-Stack Developer"/>
   <meta name="author" content="Danmark Rosalejos"/>
@@ -15,9 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=77"/>
+  <link rel="stylesheet" href="style.css?v=78"/>
   <link rel="stylesheet" href="project-modal.css?v=1"/>
   <link rel="stylesheet" href="feedback.css?v=2"/>
+  <link rel="stylesheet" href="nav.css?v=1"/>
+  <link rel="stylesheet" href="hero.css?v=1"/>
+  <link rel="stylesheet" href="about.css?v=1"/>
 </head>
 <body>
 <script src="welcome.js?v=1"></script>
@@ -34,18 +38,19 @@
 </svg>
 
 <header id="header">
-  <a href="#about" class="logo">Dan.Dev</a>
+  <a href="#home" class="logo">Dan.Dev</a>
   <nav id="nav">
+    <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#testimonials">Testimonials</a>
     <a href="#projects">Projects</a>
     <a href="#expertise">Expertise</a>
     <a href="#education">Education</a>
     <a href="#certificates">Certificates</a>
+    <a href="#testimonials">Testimonials</a>
     <a href="#feedback">Feedback</a>
     <span class="nav-sep" aria-hidden="true"></span>
-    <a href="https://www.linkedin.com/in/danmark-rosalejos-2b89503b1/" target="_blank" rel="noopener" class="nav-ext"><svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
-    <a href="https://github.com/DanmarkDev" target="_blank" rel="noopener" class="nav-ext"><svg viewBox="0 0 496 512" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/danmark-rosalejos-2b89503b1/" target="_blank" rel="noopener" class="nav-ext" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+    <a href="https://github.com/DanmarkDev" target="_blank" rel="noopener" class="nav-ext" aria-label="GitHub"><svg viewBox="0 0 496 512" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
   </nav>
   <button class="hamburger" id="hbg" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -53,19 +58,28 @@
 </header>
 
 <div class="mobile-nav" id="mnav">
+  <a href="#home" onclick="closeMenu()">Home</a>
   <a href="#about" onclick="closeMenu()">About</a>
-  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
   <a href="#projects" onclick="closeMenu()">Projects</a>
   <a href="#expertise" onclick="closeMenu()">Expertise</a>
   <a href="#education" onclick="closeMenu()">Education</a>
   <a href="#certificates" onclick="closeMenu()">Certificates</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
   <a href="#feedback" onclick="closeMenu()">Feedback</a>
   <span class="nav-sep" aria-hidden="true"></span>
   <a href="https://www.linkedin.com/in/danmark-rosalejos-2b89503b1/" target="_blank" rel="noopener" class="nav-ext" onclick="closeMenu()"><svg viewBox="0 0 448 512" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
   <a href="https://github.com/DanmarkDev" target="_blank" rel="noopener" class="nav-ext" onclick="closeMenu()"><svg viewBox="0 0 496 512" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
 </div>
 
-<section id="about" class="hero hx">
+<nav class="dock" id="dock" aria-label="Quick navigation">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Works</span></a>
+  <a href="#expertise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Stack</span></a>
+  <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg><span>Journey</span></a>
+  <a href="#feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></a>
+</nav>
+
+<section id="home" class="hero hx">
   <div class="hx-bg" id="photoStage">
     <div class="photo-wrap">
       <img class="portrait-img" src="danmarkk.png" alt="Danmark Rosalejos" decoding="async" fetchpriority="high" draggable="false"/>
@@ -98,80 +112,71 @@
       <div><small>Local time</small><strong><time id="hxTime">--:--</time></strong></div>
     </div>
   </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span>Scroll</a>
 </section>
 
-<section id="testimonials" class="section section-alt">
+<section id="about" class="section bento-section">
   <div class="container">
     <div class="sec-header reveal">
-      <p class="sec-eyebrow">What people or clients say</p>
-      <h2 class="sec-title sec-title-lg">Testimonials</h2>
+      <p class="sec-eyebrow">Overview</p>
+      <h2 class="sec-title sec-title-lg">About Me</h2>
     </div>
 
-    <div class="testimonial-deck-wrap reveal">
-      <div class="testimonial-deck" id="testiDeck">
+    <div class="bento reveal">
 
-        <div class="testi-card">
-          <div class="testi-card-top">
-            <div class="testi-quote-icon">&ldquo;</div>
-            <div class="testi-rating" aria-label="Rated 10 out of 10">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
-              <span>10/10</span>
-            </div>
-          </div>
-          <p class="testi-text">Danmark did a great job on developing the HealthSync Clinic Management System. I really appreciate the effort and dedication you put into creating a web app that is simple, organized, and easy to use. I found the features helpful and practical for managing clinic information and daily tasks. Overall, I'm very satisfied with your work, and I can see the time and effort you put into making the system functional and useful.</p>
-          <div class="testi-footer">
-            <div class="testi-avatar">J</div>
-            <div class="testi-name">Josh Aguilera</div>
-          </div>
+      <article class="bt bt-intro" style="--i:0">
+        <span class="bt-label">Who I am</span>
+        <h3>I build web apps and AI systems that feel simple to use.</h3>
+        <p>Computer Programming student at Technological University of the Philippines Manila with 2 years of experience in website development, web app development and AI systems.</p>
+        <div class="bt-tags"><span>Full-Stack</span><span>AI Systems</span><span>Deployment</span></div>
+      </article>
+
+      <article class="bt bt-stats" style="--i:1">
+        <div class="bt-stat"><span class="bt-label">Experience</span><b data-count="2">2</b><span>Years of experience</span></div>
+        <div class="bt-stat"><span class="bt-label">Works</span><b data-count="4">4</b><span>Featured projects</span></div>
+        <div class="bt-stat"><span class="bt-label">Proof</span><b data-count="14">14</b><span>Certifications</span></div>
+      </article>
+
+      <article class="bt bt-loc" style="--i:2">
+        <span class="bt-label">Based in</span>
+        <div>
+          <h3>Cavite, Philippines</h3>
+          <p class="bt-live"><i class="hx-dot" aria-hidden="true"></i>Available for freelance</p>
         </div>
+      </article>
 
-        <div class="testi-card">
-          <div class="testi-card-top">
-            <div class="testi-quote-icon">&ldquo;</div>
-            <div class="testi-rating" aria-label="Rated 10 out of 10">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
-              <span>10/10</span>
-            </div>
-          </div>
-          <p class="testi-text">The AI that Danmark created for me shows the effort, skills, and creativity he put into developing it. I was able to access and use it easily without any problems and I also really liked the theme that is creative design of the website. So far, it helped me with simple tasks that I needed to work on, and with its assistance, I was able to improve the quality of my work. Overall, I appreciate the effort behind this project, and I’m glad I had the chance to use something that was thoughtfully designed and make my tasks easier and more convenient.</p>
-          <div class="testi-footer">
-            <div class="testi-avatar">J</div>
-            <div class="testi-name">Julia Sardalla</div>
-          </div>
+      <article class="bt bt-edu" style="--i:3">
+        <span class="bt-label">Studying</span>
+        <div>
+          <h3>TUP Manila</h3>
+          <p>Bachelor of Technical-Vocational Teacher Education, Major in Computer Programming</p>
         </div>
+      </article>
 
-        <div class="testi-card">
-          <div class="testi-card-top">
-            <div class="testi-quote-icon">&ldquo;</div>
-            <div class="testi-rating" aria-label="Rated 10 out of 10">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
-              <span>10/10</span>
-            </div>
-          </div>
-          <p class="testi-text">Danmark is a highly skilled developer and a reliable, great friend who genuinely helped me solve my programming problems when I needed it most.</p>
-          <div class="testi-footer">
-            <div class="testi-avatar">C</div>
-            <div class="testi-name">Clark Zablan</div>
-          </div>
+      <article class="bt bt-stack" style="--i:4">
+        <span class="bt-label">Core stack</span>
+        <div class="bt-chips">
+          <a class="bt-chip" href="#expertise">HTML</a><a class="bt-chip" href="#expertise">CSS</a><a class="bt-chip" href="#expertise">JavaScript</a><a class="bt-chip" href="#expertise">PHP</a><a class="bt-chip" href="#expertise">Node.js</a><a class="bt-chip" href="#expertise">MySQL</a><a class="bt-chip" href="#expertise">Supabase</a><a class="bt-chip" href="#expertise">Tailwind CSS</a><a class="bt-chip" href="#expertise">Git</a>
         </div>
+        <a class="bt-link" href="#expertise">See the full stack <span aria-hidden="true">&rarr;</span></a>
+      </article>
 
-        <div class="testi-card">
-          <div class="testi-card-top">
-            <div class="testi-quote-icon">&ldquo;</div>
-            <div class="testi-rating" aria-label="Rated 10 out of 10">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
-              <span>10/10</span>
-            </div>
-          </div>
-          <p class="testi-text">Danmark hand me a hugeee help in creating the minigame i desire for my activity simulation for practice teaching it went to success as he managed to resolve issues with my minigame program and make it worked</p>
-          <div class="testi-footer">
-            <div class="testi-avatar">S</div>
-            <div class="testi-name">Shanell Jamandre</div>
-          </div>
+      <article class="bt bt-feature" style="--i:5">
+        <span class="bt-label">Featured project</span>
+        <div>
+          <h3>AI Companion and Quiz Platform</h3>
+          <p>Julia AI, a Hello Kitty-themed AI companion.</p>
         </div>
+        <a class="bt-link" href="#projects">View works <span aria-hidden="true">&rarr;</span></a>
+      </article>
 
-      </div>
-      <div class="testi-dots" id="testiDots"></div>
+      <article class="bt bt-cta" style="--i:6">
+        <span class="bt-label">Let's talk</span>
+        <h3>Have a project in mind?</h3>
+        <a class="bt-btn" href="contact.html">Email me <span aria-hidden="true">&rarr;</span></a>
+      </article>
+
     </div>
   </div>
 </section>
@@ -250,7 +255,6 @@
 
     <div class="tech-panel reveal">
       <div class="tech-icon-grid">
-
         <div class="tech-icon-box">
           <span class="fb-icon" style="background:#E34F26"><img src="https://cdn.simpleicons.org/html5" alt="HTML5" loading="lazy"/></span>
           <div class="tech-tip"><div class="tech-tip-head"><span class="tech-tip-icon fb-icon" style="background:#E34F26"><img src="https://cdn.simpleicons.org/html5" alt="HTML5" loading="lazy"/></span><div class="tech-tip-titles"><span class="tech-tip-name">HTML5</span><span class="tech-tip-tag">MARKUP LANGUAGE</span></div></div><p class="tech-tip-desc">Structures web page content.</p></div>
@@ -479,6 +483,82 @@
   </div>
 </section>
 
+<section id="testimonials" class="section section-alt">
+  <div class="container">
+    <div class="sec-header reveal">
+      <p class="sec-eyebrow">What people or clients say</p>
+      <h2 class="sec-title sec-title-lg">Testimonials</h2>
+    </div>
+
+    <div class="testimonial-deck-wrap reveal">
+      <div class="testimonial-deck" id="testiDeck">
+
+        <div class="testi-card">
+          <div class="testi-card-top">
+            <div class="testi-quote-icon">&ldquo;</div>
+            <div class="testi-rating" aria-label="Rated 10 out of 10">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <span>10/10</span>
+            </div>
+          </div>
+          <p class="testi-text">Danmark did a great job on developing the HealthSync Clinic Management System. I really appreciate the effort and dedication you put into creating a web app that is simple, organized, and easy to use. I found the features helpful and practical for managing clinic information and daily tasks. Overall, I'm very satisfied with your work, and I can see the time and effort you put into making the system functional and useful.</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">J</div>
+            <div class="testi-name">Josh Aguilera</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-card-top">
+            <div class="testi-quote-icon">&ldquo;</div>
+            <div class="testi-rating" aria-label="Rated 10 out of 10">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <span>10/10</span>
+            </div>
+          </div>
+          <p class="testi-text">The AI that Danmark created for me shows the effort, skills, and creativity he put into developing it. I was able to access and use it easily without any problems and I also really liked the theme that is creative design of the website. So far, it helped me with simple tasks that I needed to work on, and with its assistance, I was able to improve the quality of my work. Overall, I appreciate the effort behind this project, and I’m glad I had the chance to use something that was thoughtfully designed and make my tasks easier and more convenient.</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">J</div>
+            <div class="testi-name">Julia Sardalla</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-card-top">
+            <div class="testi-quote-icon">&ldquo;</div>
+            <div class="testi-rating" aria-label="Rated 10 out of 10">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <span>10/10</span>
+            </div>
+          </div>
+          <p class="testi-text">Danmark is a highly skilled developer and a reliable, great friend who genuinely helped me solve my programming problems when I needed it most.</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">C</div>
+            <div class="testi-name">Clark Zablan</div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-card-top">
+            <div class="testi-quote-icon">&ldquo;</div>
+            <div class="testi-rating" aria-label="Rated 10 out of 10">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <span>10/10</span>
+            </div>
+          </div>
+          <p class="testi-text">Danmark hand me a hugeee help in creating the minigame i desire for my activity simulation for practice teaching it went to success as he managed to resolve issues with my minigame program and make it worked</p>
+          <div class="testi-footer">
+            <div class="testi-avatar">S</div>
+            <div class="testi-name">Shanell Jamandre</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
 <section id="feedback" class="section feedback-section">
   <div class="container">
     <div class="sec-header fb-head reveal">
@@ -552,7 +632,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=51"></script>
+<script src="script.js?v=53"></script>
 <script src="tech-popup.js?v=1"></script>
 <script src="project-modal.js?v=1"></script>
 <script src="feedback.js?v=3"></script>
