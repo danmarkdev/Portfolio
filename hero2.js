@@ -43,6 +43,9 @@
     return null;
   }
 
+  var old = document.getElementById('heroGL');
+  if (old) old.remove();
+
   var back = el('div', 'hr-layer hr-back');
   var front = el('div', 'hr-layer hr-front');
   var cb = el('canvas');
@@ -131,10 +134,10 @@
     cfx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cbx.clearRect(0, 0, W, H);
     cfx.clearRect(0, 0, W, H);
-    cbx.lineWidth = 1.2;
-    cbx.strokeStyle = 'rgba(255,255,255,.26)';
+    cbx.lineWidth = 1.5;
+    cbx.strokeStyle = 'rgba(255,255,255,.6)';
     cfx.lineWidth = 1.6;
-    cfx.strokeStyle = 'rgba(255,255,255,.8)';
+    cfx.strokeStyle = 'rgba(255,255,255,.85)';
     cfx.shadowColor = 'rgba(255,255,255,.55)';
     cfx.shadowBlur = 8;
 
@@ -148,13 +151,13 @@
       var ring = RINGS[c.ri];
       var p = place(ring, c.phase + t * ring.speed, ring.cur.tilt, ring.cur.roll);
       var depth = (p.z + 1) / 2;
-      var sc = p.k * (0.78 + 0.3 * depth);
+      var sc = p.k * (0.92 + 0.12 * depth);
       var host = p.z >= 0 ? front : back;
       if (c.host !== host) {
         host.appendChild(c.el);
         c.host = host;
       }
-      c.el.style.opacity = (0.5 + 0.5 * depth).toFixed(3);
+      c.el.style.opacity = '1';
       c.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
     });
   }
