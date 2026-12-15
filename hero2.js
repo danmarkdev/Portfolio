@@ -261,3 +261,90 @@
     });
   }
 })();
+
+;(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var sec=null,all=document.querySelectorAll('section');
+  for(var i=0;i<all.length;i++){
+    if(/Technical Stacks/i.test(all[i].textContent)){sec=all[i];break;}
+  }
+  if(!sec)return;
+
+  var chips=[],icons=sec.querySelectorAll('img,svg');
+  for(var j=0;j<icons.length;j++){
+    var n=icons[j].parentElement;
+    while(n&&n!==sec){
+      var t=(n.textContent||'').trim();
+      if(t){
+        if(t.length<=24&&n.querySelectorAll('img,svg').length<=2&&chips.indexOf(n)<0)chips.push(n);
+        break;
+      }
+      n=n.parentElement;
+    }
+  }
+  if(!chips.length)return;
+
+  if(!reduce)document.documentElement.classList.add('tx-js');
+
+  function bind(c,idx){
+    if(getComputedStyle(c).display==='inline')c.style.display='inline-flex';
+    c.classList.add('tx3d');
+    c.style.setProperty('--d',(Math.min(idx,24)*0.04).toFixed(2)+'s');
+    c.style.setProperty('--f','-'+(Math.random()*5).toFixed(2)+'s');
+    if(reduce)return;
+
+    var raf=0,timer=0;
+    function move(e){
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5;
+      var y=(e.clientY-r.top)/r.height-.5;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function(){
+        c.style.setProperty('--ry',(x*28).toFixed(1)+'deg');
+        c.style.setProperty('--rx',(-y*24).toFixed(1)+'deg');
+      });
+    }
+    function reset(){
+      cancelAnimationFrame(raf);
+      c.classList.remove('tx-hot');
+      c.style.setProperty('--rx','0deg');
+      c.style.setProperty('--ry','0deg');
+    }
+    c.addEventListener('pointerenter',function(e){
+      clearTimeout(timer);
+      c.classList.add('tx-hot');
+      move(e);
+    });
+    c.addEventListener('pointermove',move);
+    c.addEventListener('pointerleave',reset);
+    c.addEventListener('pointercancel',reset);
+    c.addEventListener('pointerup',function(e){
+      if(e.pointerType!=='mouse'){
+        clearTimeout(timer);
+        timer=setTimeout(reset,380);
+      }
+    });
+    c.addEventListener('click',function(){
+      c.classList.remove('tx-pop');
+      void c.offsetWidth;
+      c.classList.add('tx-pop');
+      setTimeout(function(){c.classList.remove('tx-pop');},480);
+    });
+  }
+
+  for(var k=0;k<chips.length;k++)bind(chips[k],k);
+
+  if(!('IntersectionObserver' in window)){
+    for(var m=0;m<chips.length;m++)chips[m].classList.add('tx-in');
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    for(var q=0;q<es.length;q++){
+      if(es[q].isIntersecting){
+        es[q].target.classList.add('tx-in');
+        io.unobserve(es[q].target);
+      }
+    }
+  },{threshold:.15});
+  for(var p=0;p<chips.length;p++)io.observe(chips[p]);
+})();
