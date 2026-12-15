@@ -1,1 +1,181 @@
+;(function () {
+  var hero = document.querySelector('.hero.hx');
+  var stage = document.getElementById('photoStage');
+  var portrait = hero && hero.querySelector('.portrait-img');
+  if (!hero || !stage || !portrait) return;
 
+  var CY = 0.52;
+  var RX = 0.58;
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var RINGS = [
+    { r: 1, tilt: 0.2, roll: -0.05, speed: 0.22, names: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'Node.js', 'React'] },
+    { r: 0.78, tilt: 0.27, roll: 0.07, speed: -0.3, names: ['Java', 'MySQL', 'Git', 'Tailwind CSS'] }
+  ];
+
+  function el(tag, cls) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    return n;
+  }
+
+  function iconOf(name) {
+    var boxes = document.querySelectorAll('#expertise .tech-icon-box');
+    for (var i = 0; i < boxes.length; i++) {
+      var n = boxes[i].querySelector('.tech-tip-name');
+      if (!n || n.textContent.trim() !== name) continue;
+      var holder = boxes[i].querySelector(':scope > .fb-icon');
+      var node = holder && holder.querySelector('img, svg');
+      if (!node) return null;
+      var c = node.cloneNode(true);
+      c.removeAttribute('width');
+      c.removeAttribute('height');
+      c.removeAttribute('style');
+      if (c.tagName === 'IMG') {
+        c.loading = 'eager';
+        c.draggable = false;
+        c.alt = '';
+      }
+      return c;
+    }
+    return null;
+  }
+
+  var back = el('div', 'hr-layer hr-back');
+  var front = el('div', 'hr-layer hr-front');
+  var cb = el('canvas');
+  var cf = el('canvas');
+  back.appendChild(cb);
+  front.appendChild(cf);
+  back.setAttribute('aria-hidden', 'true');
+  front.setAttribute('aria-hidden', 'true');
+
+  var z = parseInt(getComputedStyle(stage).zIndex, 10);
+  if (isNaN(z)) z = 0;
+  back.style.zIndex = z;
+  front.style.zIndex = z;
+  hero.insertBefore(back, stage);
+  hero.insertBefore(front, stage.nextSibling);
+
+  var cbx = cb.getContext('2d');
+  var cfx = cf.getContext('2d');
+
+  var chips = [];
+  RINGS.forEach(function (ring, ri) {
+    var nodes = ring.names.map(iconOf).filter(Boolean);
+    nodes.forEach(function (node, i) {
+      var chip = el('div', 'hr-chip');
+      chip.appendChild(node);
+      front.appendChild(chip);
+      chips.push({ el: chip, ri: ri, phase: (i / nodes.length) * Math.PI * 2 + ri * 0.6, host: front });
+    });
+  });
+
+  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0;
+  var t = 0, last = 0, visible = true, px = 0, py = 0;
+
+  function size(w, h) {
+    W = w;
+    H = h;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [cb, cf].forEach(function (c) {
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
+    });
+  }
+
+  function place(ring, th, tilt, roll) {
+    var r = R * ring.r;
+    var s = Math.sin(th);
+    var x1 = r * Math.cos(th);
+    var y1 = r * s * Math.sin(tilt);
+    var z1 = r * s * Math.cos(tilt);
+    var c = Math.cos(roll), sn = Math.sin(roll);
+    var x2 = x1 * c - y1 * sn;
+    var y2 = x1 * sn + y1 * c;
+    var k = 1100 / (1100 - z1);
+    return { x: cx + x2 * k, y: cy + y2 * k, z: z1 / r, k: k };
+  }
+
+  function stroke(ctx, isFront, ring) {
+    var N = 180;
+    var pen = false;
+    ctx.beginPath();
+    for (var i = 0; i <= N; i++) {
+      var p = place(ring, (i / N) * Math.PI * 2, ring.cur.tilt, ring.cur.roll);
+      var ok = isFront ? p.z >= -0.05 : p.z <= 0.05;
+      if (ok) {
+        if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+        pen = true;
+      } else {
+        pen = false;
+      }
+    }
+    ctx.stroke();
+  }
+
+  function draw() {
+    var hr = hero.getBoundingClientRect();
+    var pr = portrait.getBoundingClientRect();
+    if (!pr.width || !hr.width) return;
+    if (Math.round(hr.width) !== W || Math.round(hr.height) !== H) size(Math.round(hr.width), Math.round(hr.height));
+
+    cx = pr.left - hr.left + pr.width / 2;
+    cy = pr.top - hr.top + pr.height * CY;
+    R = Math.min(pr.height * RX, cx - 10, W - cx - 10);
+    if (R < 40) R = 40;
+
+    cbx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cfx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cbx.clearRect(0, 0, W, H);
+    cfx.clearRect(0, 0, W, H);
+    cbx.lineWidth = 1.2;
+    cbx.strokeStyle = 'rgba(255,255,255,.26)';
+    cfx.lineWidth = 1.6;
+    cfx.strokeStyle = 'rgba(255,255,255,.8)';
+    cfx.shadowColor = 'rgba(255,255,255,.55)';
+    cfx.shadowBlur = 8;
+
+    RINGS.forEach(function (ring) {
+      ring.cur = { tilt: ring.tilt - py * 0.05, roll: ring.roll + px * 0.04 };
+      stroke(cbx, false, ring);
+      stroke(cfx, true, ring);
+    });
+
+    chips.forEach(function (c) {
+      var ring = RINGS[c.ri];
+      var p = place(ring, c.phase + t * ring.speed, ring.cur.tilt, ring.cur.roll);
+      var depth = (p.z + 1) / 2;
+      var sc = p.k * (0.78 + 0.3 * depth);
+      var host = p.z >= 0 ? front : back;
+      if (c.host !== host) {
+        host.appendChild(c.el);
+        c.host = host;
+      }
+      c.el.style.opacity = (0.5 + 0.5 * depth).toFixed(3);
+      c.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
+    });
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(48, last ? now - last : 16);
+    last = now;
+    if (!visible || document.hidden) return;
+    if (!reduce) t += dt / 1000;
+    var p = window.HERO_POINTER || { x: 0, y: 0 };
+    px += (p.x - px) * 0.06;
+    py += (p.y - py) * 0.06;
+    draw();
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+    }, { threshold: 0 }).observe(hero);
+  }
+
+  requestAnimationFrame(frame);
+})();
