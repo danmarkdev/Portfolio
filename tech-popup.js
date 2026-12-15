@@ -122,11 +122,7 @@
   function isMobile() { return mq.matches; }
 
   function leftBound() {
-    var margin = 12;
-    if (isMobile()) return margin;
-    var h = document.getElementById('header');
-    var w = h ? h.getBoundingClientRect().right : 250;
-    return w + margin;
+    return 12;
   }
 
   var DESCRIPTIONS = {
