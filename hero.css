@@ -109,3 +109,7 @@ html body .hero.hx .hr-chip svg{
     border-radius:12px;
   }
 }
+
+html body #dock{
+  display:none !important;
+}
