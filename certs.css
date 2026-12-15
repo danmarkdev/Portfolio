@@ -42,3 +42,7 @@
   .cx-t{font-size:.9rem}
   .cx-p{font-size:.78rem}
 }
+
+@media (min-width:761px){
+  .cx-card,.cx-card:hover,.cx-card:focus-visible{border:0;box-shadow:0 22px 38px -20px rgba(0,0,0,.95)}
+}
