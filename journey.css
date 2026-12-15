@@ -55,3 +55,8 @@
 @media (prefers-reduced-motion:reduce){
   .pj-row,.pj-peek,.stk .tech-icon-box{transition:none}
 }
+
+#expertise .stk .tech-icon-box{min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:.55rem!important;padding:.4rem .85rem .4rem .4rem!important;line-height:1!important;border-radius:0!important;overflow:visible!important}
+#expertise .stk .tech-icon-box .fb-icon{position:static!important;margin:0!important;width:28px!important;height:28px!important;min-width:28px!important;flex:none!important}
+#expertise .stk .stk-name{position:static!important;display:block!important;margin:0!important;padding:0!important}
+#expertise .stk .stk-list{align-items:flex-start}
