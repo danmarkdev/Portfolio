@@ -126,32 +126,30 @@
   var list = origs.filter(function (o) { return o !== talk; });
 
   if (csec && list.length) {
-    var map = {}, order = [];
-    list.forEach(function (o) {
+    var cards = list.map(function (o) {
       var p = o.querySelector('p');
       var h = o.querySelector('h4');
       var im = o.querySelector('img');
-      var prov = p ? p.textContent.trim() : 'Other';
-      if (!map[prov]) { map[prov] = []; order.push(prov); }
-      map[prov].push({
+      return {
         o: o,
+        prov: p ? p.textContent.trim() : '',
         title: h ? h.textContent.replace(/\s*Certificate$/i, '').trim() : '',
         src: im ? im.getAttribute('src') : ''
-      });
+      };
     });
 
     var croot = el('div', 'jx');
-    croot.appendChild(head('Programming Certifications', list.length + ' certificates. Drag to move, tap to view.'));
+    croot.appendChild(head('Programming Certifications', cards.length + ' certificates. Drag to move, tap to view.'));
 
+    var half = Math.ceil(cards.length / 2);
+    var rows = [cards.slice(0, half), cards.slice(half)];
     var all = [];
-    order.forEach(function (prov, gi) {
-      var grp = el('div', 'jc-grp');
-      var lab = el('p', 'jc-lab', prov);
-      lab.appendChild(el('small', '', String(map[prov].length)));
+
+    rows.forEach(function (rowCards, ri) {
       var wrap = el('div', 'jc-wrap cert-marquee-row');
       var track = el('div', 'jc-track');
-      track.id = 'jcTrack' + gi;
-      map[prov].forEach(function (c) {
+      track.id = 'jcTrack' + ri;
+      rowCards.forEach(function (c) {
         var idx = all.push(c.o) - 1;
         var b = el('button', 'jc');
         b.type = 'button';
@@ -164,12 +162,11 @@
         img.draggable = false;
         b.appendChild(img);
         b.appendChild(el('span', 'jc-t', c.title));
+        b.appendChild(el('span', 'jc-p', c.prov));
         track.appendChild(b);
       });
       wrap.appendChild(track);
-      grp.appendChild(lab);
-      grp.appendChild(wrap);
-      croot.appendChild(grp);
+      croot.appendChild(wrap);
     });
 
     csec.appendChild(croot);
@@ -185,8 +182,8 @@
     if (reduce || typeof initSwipeMarquee !== 'function') {
       Array.prototype.forEach.call(croot.querySelectorAll('.jc-wrap'), function (w) { w.classList.add('jc-static'); });
     } else {
-      order.forEach(function (prov, gi) {
-        initSwipeMarquee('jcTrack' + gi, Math.max(24, map[prov].length * 7), gi % 2 ? -1 : 1);
+      rows.forEach(function (r, ri) {
+        initSwipeMarquee('jcTrack' + ri, Math.max(30, r.length * 7), ri % 2 ? -1 : 1);
       });
     }
   }
