@@ -2094,3 +2094,500 @@ function adjustAllTechTips() {
   window.addEventListener('load', build);
   build();
 })();
+
+window.HERO_POINTER = { x: 0, y: 0 };
+
+;(function () {
+  var hero = document.querySelector('.hero.hx');
+  if (!hero) return;
+
+  var fine = false, reduce = false;
+  try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function wide() {
+    return window.matchMedia('(min-width: 961px)').matches;
+  }
+
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+  function loop() {
+    raf = 0;
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    hero.style.setProperty('--hx', cx.toFixed(3));
+    hero.style.setProperty('--hy', cy.toFixed(3));
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(loop);
+  }
+
+  function aim(x, y) {
+    tx = x;
+    ty = y;
+    window.HERO_POINTER.x = x;
+    window.HERO_POINTER.y = y;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+
+  if (!fine || reduce) return;
+
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || !wide()) return;
+    var r = hero.getBoundingClientRect();
+    aim(((e.clientX - r.left) / r.width - 0.5) * 2, ((e.clientY - r.top) / r.height - 0.5) * 2);
+  }, { passive: true });
+
+  hero.addEventListener('pointerleave', function () { aim(0, 0); });
+
+  var started = false;
+
+  function loadThree(cb) {
+    if (window.THREE) { cb(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.async = true;
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function readAccent() {
+    var v = '';
+    try { v = getComputedStyle(document.documentElement).getPropertyValue('--fx').trim(); } catch (e) {}
+    return v || '#cfd8ff';
+  }
+
+  function start() {
+    var THREE = window.THREE;
+    if (!THREE) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'heroGL';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(canvas, hero.firstChild);
+
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      canvas.remove();
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 7;
+
+    var accent = new THREE.Color(readAccent());
+    var group = new THREE.Group();
+    scene.add(group);
+
+    var ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.9, 1),
+      new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.26 })
+    );
+    var inner = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.05, 0),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.55 })
+    );
+    var ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.7, 0.012, 8, 180),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 })
+    );
+    ring.rotation.x = Math.PI / 2.3;
+    var ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(3.15, 0.008, 8, 180),
+      new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.3 })
+    );
+    ring2.rotation.y = Math.PI / 2.6;
+    ring2.rotation.x = 0.4;
+
+    var N = 700;
+    var pos = new Float32Array(N * 3);
+    for (var i = 0; i < N; i++) {
+      var u = Math.random() * 2 - 1;
+      var a = Math.random() * Math.PI * 2;
+      var rr = 2.9 + Math.random() * 1.1;
+      var s = Math.sqrt(1 - u * u);
+      pos[i * 3] = rr * s * Math.cos(a);
+      pos[i * 3 + 1] = rr * u;
+      pos[i * 3 + 2] = rr * s * Math.sin(a);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.028, transparent: true, opacity: 0.75, sizeAttenuation: true }));
+
+    group.add(ico, inner, ring, ring2, pts);
+
+    function resize() {
+      var w = hero.clientWidth;
+      var h = hero.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      var vh = 2 * Math.tan((camera.fov * Math.PI / 180) / 2) * camera.position.z;
+      var vw = vh * camera.aspect;
+      group.position.x = vw * 0.22;
+      group.scale.setScalar(0.82);
+    }
+
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(hero);
+    }
+
+    var rx = 0, ry = 0, t0 = performance.now(), first = true;
+
+    function render() {
+      requestAnimationFrame(render);
+      if (!visible || document.hidden || canvas.offsetParent === null) return;
+      var t = (performance.now() - t0) / 1000;
+      var p = window.HERO_POINTER;
+      rx += (p.y * 0.35 - rx) * 0.05;
+      ry += (p.x * 0.6 - ry) * 0.05;
+      var sy = window.scrollY || 0;
+
+      group.rotation.x = rx;
+      group.rotation.y = ry;
+      group.position.y = Math.sin(t * 0.8) * 0.1;
+
+      ico.rotation.y = t * 0.12;
+      ico.rotation.x = t * 0.07;
+      inner.rotation.y = -t * 0.25;
+      inner.rotation.z = t * 0.1;
+      ring.rotation.z = t * 0.1;
+      ring2.rotation.z = -t * 0.08;
+      pts.rotation.y = t * 0.03 + sy * 0.0006;
+      pts.rotation.x = sy * 0.0004;
+
+      renderer.render(scene, camera);
+      if (first) {
+        first = false;
+        canvas.classList.add('ready');
+      }
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    render();
+  }
+
+  function tryInit() {
+    if (started || !wide()) return;
+    started = true;
+    loadThree(start);
+  }
+
+  window.addEventListener('load', tryInit);
+  window.addEventListener('resize', tryInit);
+  if (document.readyState === 'complete') tryInit();
+})();
+
+;(function () {
+  var panel = document.querySelector('#expertise .tech-panel');
+  var grid = panel && panel.querySelector('.tech-icon-grid');
+  if (!grid) return;
+
+  var boxes = Array.prototype.slice.call(grid.querySelectorAll('.tech-icon-box'));
+  var n = boxes.length;
+  if (n < 4) return;
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var info = boxes.map(function (b) {
+    var nm = b.querySelector('.tech-tip-name');
+    var tg = b.querySelector('.tech-tip-tag');
+    return {
+      name: nm ? nm.textContent.trim() : '',
+      tag: tg ? tg.textContent.trim() : ''
+    };
+  });
+
+  panel.classList.add('sphere-on');
+
+  var label = document.createElement('div');
+  label.className = 'sphere-label';
+  var lb = document.createElement('b');
+  var ls = document.createElement('span');
+  label.appendChild(lb);
+  label.appendChild(ls);
+  panel.appendChild(label);
+
+  function setLabel(i) {
+    if (i < 0) {
+      lb.textContent = 'My Tech Stack';
+      ls.textContent = 'Drag to rotate';
+    } else {
+      lb.textContent = info[i].name;
+      ls.textContent = info[i].tag;
+    }
+  }
+  setLabel(-1);
+
+  var base = [];
+  var ga = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < n; i++) {
+    var y = 1 - (i / (n - 1)) * 2;
+    var r = Math.sqrt(Math.max(0, 1 - y * y));
+    var th = ga * i;
+    base.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+  }
+
+  var M = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+
+  function mul(a, b) {
+    var o = new Array(9);
+    for (var rr = 0; rr < 3; rr++) {
+      for (var cc = 0; cc < 3; cc++) {
+        o[rr * 3 + cc] = a[rr * 3] * b[cc] + a[rr * 3 + 1] * b[3 + cc] + a[rr * 3 + 2] * b[6 + cc];
+      }
+    }
+    return o;
+  }
+  function rotY(a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+
+  function normalize() {
+    var r0 = [M[0], M[1], M[2]];
+    var r1 = [M[3], M[4], M[5]];
+    var l0 = Math.sqrt(r0[0] * r0[0] + r0[1] * r0[1] + r0[2] * r0[2]) || 1;
+    r0 = [r0[0] / l0, r0[1] / l0, r0[2] / l0];
+    var d = r0[0] * r1[0] + r0[1] * r1[1] + r0[2] * r1[2];
+    r1 = [r1[0] - d * r0[0], r1[1] - d * r0[1], r1[2] - d * r0[2]];
+    var l1 = Math.sqrt(r1[0] * r1[0] + r1[1] * r1[1] + r1[2] * r1[2]) || 1;
+    r1 = [r1[0] / l1, r1[1] / l1, r1[2] / l1];
+    var r2 = [r0[1] * r1[2] - r0[2] * r1[1], r0[2] * r1[0] - r0[0] * r1[2], r0[0] * r1[1] - r0[1] * r1[0]];
+    M = [r0[0], r0[1], r0[2], r1[0], r1[1], r1[2], r2[0], r2[1], r2[2]];
+  }
+
+  var R = 200;
+  var vx = 0, vy = 0;
+  var spin = reduce ? 0 : 0.35;
+  var curSpin = spin;
+  var dragging = false;
+  var moved = false;
+  var hover = -1;
+  var visible = true;
+  var last = 0;
+  var frames = 0;
+  var downX = 0, downY = 0, lastX = 0, lastY = 0, lastT = 0, soundAcc = 0;
+  var holdT = 0;
+
+  function layout() {
+    var w = grid.clientWidth;
+    var ib = boxes[0].offsetWidth || 60;
+    if (w) R = Math.max(60, w / 2 - ib / 2 - 4);
+  }
+
+  function draw() {
+    for (var i = 0; i < n; i++) {
+      var p = base[i];
+      var x = M[0] * p[0] + M[1] * p[1] + M[2] * p[2];
+      var yy = M[3] * p[0] + M[4] * p[1] + M[5] * p[2];
+      var z = M[6] * p[0] + M[7] * p[1] + M[8] * p[2];
+      var sc = 3 / (4 - z);
+      var el = boxes[i];
+      el.style.transform = 'translate3d(' + (x * R * sc).toFixed(1) + 'px,' + (yy * R * sc).toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
+      el.style.opacity = (0.18 + 0.82 * (z + 1) / 2).toFixed(3);
+      el.style.zIndex = String(Math.round((z + 1) * 50));
+      el.style.pointerEvents = z > -0.15 ? 'auto' : 'none';
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!visible || document.hidden) return;
+
+    if (!dragging) {
+      var target = hover >= 0 ? 0 : spin;
+      curSpin += (target - curSpin) * Math.min(1, dt * 3);
+      M = mul(mul(rotX(-vy * dt), rotY((vx + curSpin) * dt)), M);
+      var damp = Math.pow(0.04, dt);
+      vx *= damp;
+      vy *= damp;
+    }
+
+    frames++;
+    if (frames % 300 === 0) normalize();
+    draw();
+  }
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    grid.classList.remove('is-drag');
+    if (performance.now() - lastT > 80) { vx = 0; vy = 0; }
+    vx = Math.max(-6, Math.min(6, vx));
+    vy = Math.max(-6, Math.min(6, vy));
+  }
+
+  grid.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    moved = false;
+    downX = lastX = e.clientX;
+    downY = lastY = e.clientY;
+    lastT = performance.now();
+    vx = 0;
+    vy = 0;
+    soundAcc = 0;
+  });
+
+  grid.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (!moved) {
+      if (Math.abs(e.clientX - downX) < 6 && Math.abs(e.clientY - downY) < 6) return;
+      moved = true;
+      grid.classList.add('is-drag');
+      try { grid.setPointerCapture(e.pointerId); } catch (err) {}
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastT = performance.now();
+      return;
+    }
+    var dx = e.clientX - lastX;
+    var dy = e.clientY - lastY;
+    var now = performance.now();
+    var dtm = Math.max(1, now - lastT);
+    lastX = e.clientX;
+    lastY = e.clientY;
+    lastT = now;
+    M = mul(mul(rotX(-dy * 0.008), rotY(dx * 0.008)), M);
+    vx = vx * 0.6 + (dx * 0.008 / (dtm / 1000)) * 0.4;
+    vy = vy * 0.6 + (dy * 0.008 / (dtm / 1000)) * 0.4;
+    soundAcc += Math.abs(dx) + Math.abs(dy);
+    if (soundAcc > 120) { soundAcc = 0; SFX.tick(); }
+    draw();
+  });
+
+  grid.addEventListener('pointerup', endDrag);
+  grid.addEventListener('pointercancel', endDrag);
+  grid.addEventListener('lostpointercapture', endDrag);
+
+  boxes.forEach(function (b, i) {
+    b.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hover = i;
+      setLabel(i);
+    });
+    b.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      if (hover === i) hover = -1;
+      setLabel(-1);
+    });
+    b.addEventListener('click', function () {
+      if (moved) { moved = false; return; }
+      hover = i;
+      setLabel(i);
+      clearTimeout(holdT);
+      holdT = setTimeout(function () {
+        if (hover === i) { hover = -1; setLabel(-1); }
+      }, 2200);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }, { rootMargin: '80px' }).observe(panel);
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    layout();
+  });
+  window.addEventListener('load', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  layout();
+  draw();
+  requestAnimationFrame(frame);
+})();
+
+;(function () {
+  var fine = false, reduce = false;
+  try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!fine || reduce) return;
+
+  var SEL = '.pc-card, .ts-card';
+  var cur = null;
+  var raf = 0;
+  var ev = null;
+
+  function glare(card) {
+    var g = card.querySelector(':scope > .fx-glare');
+    if (!g) {
+      g = document.createElement('span');
+      g.className = 'fx-glare';
+      g.setAttribute('aria-hidden', 'true');
+      card.appendChild(g);
+    }
+    return g;
+  }
+
+  function reset(card) {
+    if (!card) return;
+    card.style.removeProperty('transform');
+    card.style.removeProperty('transition');
+    card.classList.remove('is-tilting');
+  }
+
+  function paint() {
+    raf = 0;
+    if (!ev) return;
+    var card = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
+
+    if (card !== cur) {
+      reset(cur);
+      cur = card;
+      if (cur) {
+        glare(cur);
+        cur.style.transition = 'transform .12s ease-out, border-color .25s ease';
+      }
+    }
+    if (!cur) return;
+
+    if (window.CERT_DRAGGING || cur.closest('.pc-rail.drag, .ts-rail.drag')) {
+      reset(cur);
+      cur = null;
+      return;
+    }
+
+    var r = cur.getBoundingClientRect();
+    var x = (ev.clientX - r.left) / r.width;
+    var y = (ev.clientY - r.top) / r.height;
+    var isPc = cur.classList.contains('pc-card');
+    var max = isPc ? 9 : 5;
+    var lift = isPc ? -8 : -4;
+
+    cur.style.transform =
+      'perspective(1000px) rotateX(' + ((0.5 - y) * 2 * max).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 2 * max).toFixed(2) + 'deg) translateY(' + lift + 'px)';
+    cur.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+    cur.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    cur.classList.add('is-tilting');
+  }
+
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    ev = e;
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', function () {
+    reset(cur);
+    cur = null;
+  });
+  window.addEventListener('blur', function () {
+    reset(cur);
+    cur = null;
+  });
+})();
