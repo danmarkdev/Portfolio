@@ -65,3 +65,11 @@
 @media (prefers-reduced-motion:reduce){
   [data-tilt],.tq-c,.jt-it::before{transition:none}
 }
+
+.jx,.pj,.stk{width:100%;min-width:0;box-sizing:border-box}
+.jc-grp,.jc-row,.tq,.jt{min-width:0;max-width:100%;box-sizing:border-box}
+#certificates,#education,#testimonials,#projects,#expertise{overflow-x:clip}
+@media (max-width:760px){
+  .jc-row{margin:0;padding:0 0 .6rem;width:100%}
+  .jc{flex:0 0 min(64%,240px)}
+}
