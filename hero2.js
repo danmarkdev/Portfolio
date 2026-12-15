@@ -182,3 +182,59 @@
 
   requestAnimationFrame(frame);
 })();
+
+;(function(){
+  var h=document.getElementById('header');
+  if(!h||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var raf=0;
+  function tilt(e){
+    var r=h.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width;
+    var y=(e.clientY-r.top)/r.height;
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){
+      h.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');
+      h.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');
+      h.style.setProperty('--mx',(x*100).toFixed(1)+'%');
+      h.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    });
+  }
+  function reset(){
+    cancelAnimationFrame(raf);
+    h.classList.remove('touching');
+    h.style.setProperty('--rx','0deg');
+    h.style.setProperty('--ry','0deg');
+    h.style.setProperty('--mx','50%');
+    h.style.setProperty('--my','50%');
+    var links=h.querySelectorAll('#nav a');
+    for(var i=0;i<links.length;i++){
+      links[i].style.setProperty('--tx','0px');
+      links[i].style.setProperty('--ty','0px');
+    }
+  }
+  h.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse')h.classList.add('touching');
+    tilt(e);
+  });
+  h.addEventListener('pointermove',tilt);
+  h.addEventListener('pointerleave',reset);
+  h.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')reset();});
+  h.addEventListener('pointercancel',reset);
+
+  var nav=h.querySelector('#nav');
+  if(nav){
+    nav.addEventListener('pointermove',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      var r=a.getBoundingClientRect();
+      a.style.setProperty('--tx',((e.clientX-(r.left+r.width/2))*.18).toFixed(1)+'px');
+      a.style.setProperty('--ty',((e.clientY-(r.top+r.height/2))*.28).toFixed(1)+'px');
+    });
+    nav.addEventListener('pointerout',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(!a)return;
+      a.style.setProperty('--tx','0px');
+      a.style.setProperty('--ty','0px');
+    });
+  }
+})();
