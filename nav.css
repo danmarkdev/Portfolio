@@ -199,3 +199,100 @@ html body #header#header button:focus-visible{
     bottom:calc(90px + env(safe-area-inset-bottom,0px));
   }
 }
+
+@keyframes navDrop{
+  from{opacity:0;transform:translateX(-50%) translateY(-28px) scale(.94)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+}
+@keyframes navShine{
+  0%,55%{transform:translateX(-140%) skewX(-20deg)}
+  100%{transform:translateX(320%) skewX(-20deg)}
+}
+@keyframes navItemIn{
+  from{opacity:0;transform:translateY(18px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+
+html body #header#header{
+  --rx:0deg;--ry:0deg;--mx:50%;--my:50%;
+  transform:translateX(-50%) perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:background .3s ease,border-color .3s ease,top .3s ease,transform .18s ease-out;
+  animation:navDrop .7s cubic-bezier(.2,.9,.25,1.1) backwards;
+  will-change:transform;
+}
+html body #header#header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:-1;
+  background:radial-gradient(180px circle at var(--mx) var(--my),rgba(255,255,255,.18),transparent 65%);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+html body #header#header:hover::before,
+html body #header#header.touching::before{opacity:1}
+
+html body #header#header .logo{transition:transform .25s ease,text-shadow .25s ease}
+html body #header#header .logo:hover{
+  transform:scale(1.06);
+  text-shadow:0 0 18px rgba(255,255,255,.55);
+}
+
+html body #header#header #nav a{
+  position:relative;
+  overflow:hidden;
+  transform:translate(var(--tx,0px),var(--ty,0px));
+  transition:background .2s ease,color .2s ease,transform .15s ease-out,box-shadow .2s ease;
+}
+html body #header#header #nav a:hover{
+  transform:translate(var(--tx,0px),var(--ty,0px)) perspective(240px) translateZ(14px);
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2);
+}
+html body #header#header #nav a:active{
+  transform:translate(var(--tx,0px),var(--ty,0px)) perspective(240px) translateZ(4px) scale(.95);
+}
+html body #header#header #nav a.active{
+  box-shadow:0 8px 22px -6px rgba(255,255,255,.5);
+}
+html body #header#header #nav a.active::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:0;
+  width:40%;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.14),transparent);
+  pointer-events:none;
+  animation:navShine 3.4s ease-in-out infinite;
+}
+
+html body #header#header .hamburger{
+  transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .2s ease,box-shadow .3s ease;
+}
+html body #header#header .hamburger:active{transform:scale(.86)}
+html body.menu-open #header#header .hamburger{
+  transform:rotate(90deg);
+  background:rgba(255,255,255,.16);
+  box-shadow:0 0 22px rgba(255,255,255,.28);
+}
+
+html body.menu-open .mobile-nav a{
+  animation:navItemIn .5s cubic-bezier(.2,.9,.3,1) backwards;
+  transition:transform .2s ease,background .2s ease;
+}
+html body.menu-open .mobile-nav a:active{transform:scale(.96)}
+html body.menu-open .mobile-nav a:nth-child(1){animation-delay:.05s}
+html body.menu-open .mobile-nav a:nth-child(2){animation-delay:.10s}
+html body.menu-open .mobile-nav a:nth-child(3){animation-delay:.15s}
+html body.menu-open .mobile-nav a:nth-child(4){animation-delay:.20s}
+html body.menu-open .mobile-nav a:nth-child(5){animation-delay:.25s}
+html body.menu-open .mobile-nav a:nth-child(6){animation-delay:.30s}
+html body.menu-open .mobile-nav a:nth-child(7){animation-delay:.35s}
+html body.menu-open .mobile-nav a:nth-child(8){animation-delay:.40s}
+
+@media(prefers-reduced-motion:reduce){
+  html body #header#header,
+  html body #header#header #nav a.active::after,
+  html body.menu-open .mobile-nav a{animation:none}
+  html body #header#header{transform:translateX(-50%)}
+}
