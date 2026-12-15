@@ -282,3 +282,36 @@
     size();
   }
 })();
+
+;(function () {
+  var fine = false, reduce = false;
+  try { fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var grid = document.getElementById('fbGrid');
+  if (!grid || !fine || reduce) return;
+
+  var cur = null;
+
+  function reset(c) {
+    if (!c) return;
+    c.style.removeProperty('transform');
+    c.style.removeProperty('transition');
+  }
+
+  grid.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var c = e.target.closest ? e.target.closest('#fbGrid > *') : null;
+    if (c !== cur) { reset(cur); cur = c; }
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    c.style.transition = 'transform .15s ease-out';
+    c.style.transform = 'perspective(900px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg)';
+  }, { passive: true });
+
+  grid.addEventListener('pointerleave', function () {
+    reset(cur);
+    cur = null;
+  });
+})();
