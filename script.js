@@ -2697,3 +2697,100 @@ window.HERO_POINTER = { x: 0, y: 0 };
     mark();
   }
 })();
+
+;(function () {
+  var rail = document.querySelector('.pc-rail');
+  if (!rail) return;
+  var cards = Array.prototype.slice.call(rail.querySelectorAll('.pc-card'));
+  if (cards.length < 2) return;
+
+  var stage = rail.parentNode;
+  var mq = window.matchMedia('(min-width: 701px)');
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var dots = document.createElement('div');
+  dots.className = 'pc-dots';
+
+  var prev = document.createElement('button');
+  prev.type = 'button';
+  prev.className = 'cf-arrow cf-prev';
+  prev.setAttribute('aria-label', 'Previous project');
+  prev.innerHTML = '&#8592;';
+
+  var next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'cf-arrow cf-next';
+  next.setAttribute('aria-label', 'Next project');
+  next.innerHTML = '&#8594;';
+
+  stage.appendChild(prev);
+  stage.appendChild(next);
+  if (stage.parentNode) stage.parentNode.insertBefore(dots, stage.nextSibling);
+
+  var active = 0;
+  var raf = 0;
+
+  function stepW() {
+    return cards[1].offsetLeft - cards[0].offsetLeft || 1;
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    rail.scrollTo({ left: i * stepW(), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  cards.forEach(function (c, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Go to project ' + (i + 1));
+    d.addEventListener('click', function () { goTo(i); });
+    dots.appendChild(d);
+  });
+
+  prev.addEventListener('click', function () { goTo(active - 1); });
+  next.addEventListener('click', function () { goTo(active + 1); });
+
+  function update() {
+    raf = 0;
+    if (!mq.matches) {
+      cards.forEach(function (c) {
+        c.style.removeProperty('--sc');
+        c.style.removeProperty('--op');
+        c.classList.remove('is-active');
+      });
+      return;
+    }
+    var pos = rail.scrollLeft / stepW();
+    var best = 0;
+    var bestD = Infinity;
+    cards.forEach(function (c, i) {
+      var o = i - pos;
+      var a = Math.min(Math.abs(o), 2);
+      c.style.setProperty('--sc', (1 - a * 0.1).toFixed(3));
+      c.style.setProperty('--op', (1 - a * 0.32).toFixed(3));
+      if (Math.abs(o) < bestD) {
+        bestD = Math.abs(o);
+        best = i;
+      }
+    });
+    active = best;
+    cards.forEach(function (c, i) { c.classList.toggle('is-active', i === active); });
+    Array.prototype.forEach.call(dots.children, function (d, i) {
+      d.setAttribute('aria-current', i === active ? 'true' : 'false');
+    });
+    prev.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+  }
+
+  function queue() {
+    if (!raf) raf = requestAnimationFrame(update);
+  }
+
+  rail.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  if (mq.addEventListener) mq.addEventListener('change', queue);
+  else if (mq.addListener) mq.addListener(queue);
+  update();
+})();
