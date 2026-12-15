@@ -328,3 +328,54 @@ html body #header#header #nav a:focus:not(:focus-visible){
     transform:translate(0,0);
   }
 }
+
+@keyframes txIn{
+  from{opacity:0;transform:perspective(700px) translateY(28px) rotateX(-55deg) scale(.9)}
+  to{opacity:1;transform:perspective(700px) translateY(0) rotateX(0) scale(1)}
+}
+@keyframes txFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -4px}
+}
+@keyframes txPop{
+  0%{scale:1}
+  35%{scale:.9}
+  70%{scale:1.07}
+  100%{scale:1}
+}
+
+html body .tx3d{
+  --rx:0deg;--ry:0deg;--tz:0px;--sc:1;--iz:0px;
+  transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz)) scale(var(--sc)) !important;
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out,box-shadow .25s ease,border-color .25s ease;
+  animation:txFloat 5s ease-in-out var(--f,0s) infinite;
+  will-change:transform;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .tx3d.tx-in{
+  animation:txIn .7s cubic-bezier(.2,.9,.3,1.1) var(--d,0s) backwards,
+            txFloat 5s ease-in-out var(--f,0s) infinite;
+}
+html.tx-js body .tx3d:not(.tx-in){
+  opacity:0;
+  animation:none;
+}
+html body .tx3d > *:first-child{
+  transform:translateZ(var(--iz));
+  transition:transform .25s ease;
+}
+html body .tx3d.tx-hot{
+  --tz:16px;--sc:1.06;--iz:24px;
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.34),0 0 22px rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.5);
+  z-index:5;
+}
+html body .tx3d.tx-pop{
+  animation:txPop .45s cubic-bezier(.3,1.4,.5,1);
+}
+
+@media(prefers-reduced-motion:reduce){
+  html body .tx3d,
+  html body .tx3d.tx-in{animation:none !important;opacity:1 !important}
+}
