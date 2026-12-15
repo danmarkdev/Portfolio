@@ -238,3 +238,26 @@
     });
   }
 })();
+
+;(function(){
+  var links=document.querySelectorAll('#nav a:not(.nav-ext),.mobile-nav a:not(.nav-ext)');
+  function hashOf(a){
+    var h=a.getAttribute('href')||'';
+    var i=h.indexOf('#');
+    return i<0?'':h.slice(i+1);
+  }
+  function setActive(hash){
+    for(var i=0;i<links.length;i++){
+      links[i].classList.toggle('active',hashOf(links[i])===hash);
+      links[i].style.setProperty('--tx','0px');
+      links[i].style.setProperty('--ty','0px');
+    }
+  }
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(){
+      var hash=hashOf(this);
+      if(hash)setActive(hash);
+      this.blur();
+    });
+  }
+})();
