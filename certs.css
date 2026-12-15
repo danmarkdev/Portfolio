@@ -1,0 +1,44 @@
+#certificates>.container,
+#certificates>.cert-marquee-row{display:none!important}
+
+.cx{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,4rem) 0 2rem;box-sizing:border-box}
+.cx::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(360px 200px at 12% 30%,rgba(255,255,255,.13),transparent 70%),
+    radial-gradient(420px 220px at 58% 72%,rgba(255,255,255,.10),transparent 70%),
+    radial-gradient(320px 200px at 92% 28%,rgba(255,255,255,.12),transparent 70%)}
+
+.cx-head{position:relative;max-width:1180px;margin:0 auto 1.6rem;padding:0 clamp(1rem,4vw,2rem);text-align:center}
+.cx-head h2{margin:0;color:#fff;font:700 clamp(2rem,5vw,3.4rem)/1.1 'Space Grotesk','Inter',sans-serif;letter-spacing:-.03em}
+.cx-head p{margin:.6rem 0 0;color:#8d90a0;font:400 .9rem 'Inter',sans-serif}
+
+.cx-row{position:relative;overflow:hidden;padding:1.1rem 0;cursor:grab;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cx-row.drag{cursor:grabbing}
+.cx-row.drag .cx-card{pointer-events:none}
+.cx-track{display:flex;gap:1rem;width:max-content;will-change:transform}
+
+.cx-card{flex:none;width:230px;box-sizing:border-box;display:block;text-align:left;font:inherit;color:#fff;
+  padding:.6rem .6rem .85rem;border-radius:16px;cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 34px -18px rgba(0,0,0,.95);
+  transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .16s ease-out,border-color .2s ease,background .2s ease}
+.cx-card:hover,.cx-card:focus-visible{border-color:rgba(255,255,255,.75);outline:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14))}
+.cx-frame{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#fff;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.85)}
+.cx-frame img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cx-t{display:block;margin-top:.75rem;font:600 1rem/1.3 'Space Grotesk','Inter',sans-serif}
+.cx-p{display:block;margin-top:.2rem;font:400 .85rem 'Inter',sans-serif;color:#8d90a0}
+
+@media (max-width:760px){
+  .cx-card{width:172px;border-radius:14px;padding:.5rem .5rem .7rem;
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+  .cx-t{font-size:.9rem}
+  .cx-p{font-size:.78rem}
+}
