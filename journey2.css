@@ -84,3 +84,7 @@
   .jc-track .jc{width:172px}
   .jc-track{gap:.8rem}
 }
+
+.jc-wrap+.jc-wrap{margin-top:.3rem!important}
+.jc-t{padding-bottom:.1rem}
+.jc-p{display:block;padding:0 .2rem .25rem;color:#8d90a0;font:400 .74rem 'Inter',sans-serif}
