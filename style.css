@@ -9048,3 +9048,43 @@ html body a.cmsg-back-bottom:hover::before{
 @media(prefers-reduced-motion:reduce){
   .fb-dialog,.fb-dialog-head,.fb-dialog-icon,.fb-field input,.fb-field textarea,.fb-rate button,.fb-close,.fb-submit{transition:none!important;}
 }
+
+.contact-page .cmsg-page-wrap{width:min(640px,100%);}
+.contact-page .cmsg-panel{
+  padding:clamp(1.35rem,3.5vw,2rem);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:3px;
+  background:radial-gradient(ellipse at 92% 0%,rgba(255,255,255,.09),transparent 44%),linear-gradient(145deg,#151517,#09090b 62%);
+  box-shadow:0 30px 80px -48px rgba(0,0,0,.95),inset 0 1px rgba(255,255,255,.08);
+}
+.contact-page .cmsg-panel-head{padding-bottom:1rem;margin-bottom:1.2rem;border-color:rgba(255,255,255,.16);}
+.contact-page .cmsg-panel-head h2{font-size:clamp(1.25rem,2.4vw,1.55rem);}
+.contact-page .cmsg-panel .cmsg-field{gap:.45rem;margin-bottom:.95rem;}
+.contact-page .cmsg-panel .cmsg-field label{color:#f1f1f3;font-size:.8rem;font-weight:600;}
+.contact-page .cmsg-panel .cmsg-field input,
+.contact-page .cmsg-panel .cmsg-field textarea{
+  min-height:44px;
+  padding:.72rem .9rem;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:2px;
+  background:#0d0e13;
+  color:#fff;
+  font-size:.9rem;
+  box-shadow:none;
+}
+.contact-page .cmsg-panel .cmsg-field input::placeholder,
+.contact-page .cmsg-panel .cmsg-field textarea::placeholder{color:#777a86;font-size:.86rem;}
+.contact-page .cmsg-panel .cmsg-field input:focus,
+.contact-page .cmsg-panel .cmsg-field textarea:focus{
+  border-color:rgba(255,255,255,.55);
+  background:#101116;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  transform:none;
+}
+.contact-page .cmsg-panel .cmsg-field textarea{min-height:126px;}
+@media(max-width:520px){
+  .contact-page .cmsg-page-wrap{width:100%;}
+  .contact-page .cmsg-panel{padding:1.2rem;border-radius:3px;}
+  .contact-page .cmsg-panel .cmsg-field input,
+  .contact-page .cmsg-panel .cmsg-field textarea{font-size:16px;}
+}
