@@ -904,6 +904,49 @@ function adjustAllTechTips() {
   });
 })();
 
+;(function () {
+  var modal = document.getElementById('fbModal');
+  var dialog = modal && modal.querySelector('.fb-dialog');
+  if (!modal || !dialog) return;
+
+  var finePointer = false;
+  try { finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches; } catch (e) {}
+  if (!finePointer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var raf = 0;
+
+  function reset() {
+    cancelAnimationFrame(raf);
+    dialog.style.setProperty('--fb-rx', '0deg');
+    dialog.style.setProperty('--fb-ry', '0deg');
+    dialog.style.setProperty('--fb-glow-x', '50%');
+    dialog.style.setProperty('--fb-glow-y', '15%');
+  }
+
+  dialog.addEventListener('pointermove', function (event) {
+    if (event.pointerType === 'touch' || !modal.classList.contains('open')) return;
+    var rect = dialog.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      dialog.style.setProperty('--fb-rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+      dialog.style.setProperty('--fb-ry', ((x - .5) * 7).toFixed(2) + 'deg');
+      dialog.style.setProperty('--fb-glow-x', (x * 100).toFixed(1) + '%');
+      dialog.style.setProperty('--fb-glow-y', (y * 100).toFixed(1) + '%');
+    });
+  });
+
+  dialog.addEventListener('pointerleave', reset);
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal || event.target.closest('#fbClose')) reset();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') reset();
+  });
+})();
+
 (function () {
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
