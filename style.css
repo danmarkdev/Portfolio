@@ -7909,6 +7909,18 @@ html body .hero-actions .btn-outline.is-pressed.is-pressed{transform:translateY(
 html body .hero-actions .btn-outline:active,
 html body .hero-actions .btn-outline.is-pressed.is-pressed{box-shadow:0 2px 0 #000,0 5px 12px rgba(255,255,255,.08)!important}
 
+html body .hero-actions .btn-outline[download],
+html body .hero-actions .btn-outline[download]:hover,
+html body .hero-actions .btn-outline[download]:active,
+html body .hero-actions .btn-outline[download]:focus,
+html body .hero-actions .btn-outline[download]:focus-visible,
+html body .hero-actions .btn-outline[download].is-pressed{
+  background:linear-gradient(145deg,#262626,#090909)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.5)!important;
+  filter:none!important;
+}
+
 #cf-btn.cmsg-btn{
   position:relative;isolation:isolate;overflow:hidden;height:56px;border:1px solid rgba(255,255,255,.58);border-radius:4px;
   background:linear-gradient(145deg,#fff,#c9c9c9);color:#080808;
