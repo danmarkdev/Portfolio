@@ -3045,7 +3045,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
   var SUPABASE_URL = 'https://clwfpsfitruokqrxfoyt.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_ve9e-w9WgQKLfrvC-1DVRQ_VpCcKP0E';
   var TABLE = 'feedback';
-  var LIMIT = 12;
+  var LIMIT = 24;
   var LIKED_KEY = 'fb_liked';
   var POST_KEY = 'fb_last_post';
   var COOLDOWN = 60000;
@@ -5803,7 +5803,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
               { rotate: 'x 12deg', opacity: 1, offset: 0.7 },
               { rotate: 'x 0deg', opacity: 1 }
             ],
-            { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.1)' }
+            { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.1)' } 
           );
         }
       });
@@ -5814,12 +5814,3 @@ window.HERO_POINTER = { x: 0, y: 0 };
   }
 })();
 
-(function () {
-  var nativeFetch = window.fetch;
-  window.fetch = function (url, opts) {
-    if (typeof url === 'string' && url.indexOf('/rest/v1/feedback?') > -1) {
-      url = url.replace('limit=12', 'limit=24');
-    }
-    return nativeFetch.call(window, url, opts);
-  };
-})();
