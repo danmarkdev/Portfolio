@@ -5813,3 +5813,13 @@ window.HERO_POINTER = { x: 0, y: 0 };
     });
   }
 })();
+
+(function () {
+  var nativeFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    if (typeof url === 'string' && url.indexOf('/rest/v1/feedback?') > -1) {
+      url = url.replace('limit=12', 'limit=24');
+    }
+    return nativeFetch.call(window, url, opts);
+  };
+})();
