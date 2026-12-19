@@ -1,8 +1,26 @@
 (function () {
   var root = document.documentElement;
+  var navigation = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var isRefresh = navigation
+    ? navigation.type === 'reload'
+    : !!(performance.navigation && performance.navigation.type === 1);
+  var forceWelcome = false;
   try {
-    if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1') {
+    var currentUrl = new URL(window.location.href);
+    forceWelcome = currentUrl.searchParams.get('welcome') === '1';
+    if (forceWelcome) {
+      currentUrl.searchParams.delete('welcome');
+      window.history.replaceState(window.history.state, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
+    }
+  } catch (e) {}
+  try {
+    if (forceWelcome) {
+      sessionStorage.removeItem('danmarkPortfolioEnteredSession');
+      root.classList.remove('portfolio-entered');
+    } else if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1' && isRefresh) {
       root.classList.add('portfolio-entered');
+    } else if (!isRefresh) {
+      sessionStorage.removeItem('danmarkPortfolioEnteredSession');
     }
   } catch (e) {}
   root.classList.remove('portfolio-boot-pending');
@@ -127,6 +145,11 @@ function closeMenu() {
   if (mnav) mnav.classList.remove('open');
   document.body.classList.remove('menu-open');
   if (hbg) hbg.setAttribute('aria-expanded', 'false');
+}
+if (mnav) {
+  mnav.querySelectorAll('a[href^="#"]:not(.nav-ext)').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
 }
 
 var MOBILE_BREAKPOINT = window.matchMedia('(max-width: 960px)');
@@ -927,6 +950,7 @@ function adjustAllTechTips() {
       if (value >= (lineThresholds[index] || 100)) line.classList.add('welcome-line-visible');
     });
     if (value >= 100) {
+      try { sessionStorage.setItem('danmarkPortfolioEnteredSession', '1'); } catch (e) {}
       if (!bootFinishScheduled) {
         bootFinishScheduled = true;
         window.setTimeout(dismissWelcome, reducedMotion ? 0 : 900);
