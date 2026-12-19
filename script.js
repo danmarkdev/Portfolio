@@ -823,6 +823,8 @@ function adjustAllTechTips() {
   if (!screen) return;
   window.addEventListener('pageshow', function (event) {
     if (!event.persisted) return;
+    var navigation = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (navigation && navigation.type !== 'back_forward') return;
     try { sessionStorage.removeItem('danmarkPortfolioEnteredSession'); } catch (e) {}
     document.documentElement.classList.remove('portfolio-entered');
     window.location.reload();
