@@ -11,14 +11,37 @@
   <meta property="og:description" content="Computer Programming student with 3 years of experience in full-stack web development, deployment and AI-powered systems."/>
   <meta property="og:type" content="website"/>
   <title>Danmark Rosalejos</title>
+  <script>try{if(sessionStorage.getItem('danmarkPortfolioEnteredSession')==='1')document.documentElement.classList.add('portfolio-entered')}catch(e){}</script>
   <link rel="icon" type="image/png" href="logo.PNG"/>
   <link rel="shortcut icon" href="logo.PNG"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=154"/>
+  <link rel="stylesheet" href="style.css?v=155"/>
 </head>
-<body>
+<body class="welcome-open">
+
+<section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <h1 class="welcome-sr-only" id="welcomeTitle">Welcome to Danmark Rosalejos' portfolio</h1>
+    <div class="welcome-terminal-head">
+      <span class="welcome-system-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="welcome-terminal-name">DANMARK.DEV <i> // </i> PORTFOLIO</span>
+    </div>
+    <div class="welcome-terminal-body" aria-live="polite">
+      <p class="welcome-command"><span>&gt;</span> ./danmark.dev --boot</p>
+      <p class="welcome-line" style="--line-order:0"><b>[ ok ]</b> mounting portfolio interface</p>
+      <p class="welcome-line" style="--line-order:1"><b>[ ok ]</b> loading selected projects</p>
+      <p class="welcome-line" style="--line-order:2"><b>[ ok ]</b> preparing skills and milestones</p>
+      <p class="welcome-line welcome-line-final" style="--line-order:3"><b>[ ready ]</b> welcome — explore my work<span class="welcome-cursor" aria-hidden="true"></span></p>
+    </div>
+    <div class="welcome-progress" id="welcomeProgress" role="progressbar" aria-label="Preparing portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span id="welcomeProgressFill"></span></div>
+    <div class="welcome-terminal-foot">
+      <span><span id="welcomePercent">1</span>%</span>
+      <span class="welcome-foot-brand">DANMARK.DEV</span>
+    </div>
+  </div>
+</section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -559,6 +582,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=114"></script>
+<script src="script.js?v=116"></script>
 </body>
 </html>
