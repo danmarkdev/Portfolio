@@ -9010,7 +9010,7 @@ html body .dock a:active{
   }
   html body #testimonials .jx-head .jx-note{
     margin:0 0 .35rem!important;
-    white-space:nowrap;
+    white-space:nowrap
     text-align:right;
   }
 }
