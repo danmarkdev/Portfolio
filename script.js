@@ -20,7 +20,7 @@ if (LITE) document.documentElement.classList.add('lite-mode');
 
 var SCROLL_FNS = [];
 var SCROLLING = false;
-window.CERT_DRAGGING = false;
+window.CERT_DRAGGING = false; 
 
 var SFX = {
   unlock: function () {},
@@ -2922,6 +2922,8 @@ window.HERO_POINTER = { x: 0, y: 0 };
   function fill(card) {
     var titleEl = card.querySelector('.project-card-title');
     var cardTitle = titleEl ? titleEl.textContent.trim() : '';
+    overlay.classList.toggle('pm-ai-resume', norm(cardTitle) === norm('AI Resume Review & ATS Scoring System'));
+    overlay.classList.toggle('pm-automated-db', norm(cardTitle) === norm('Automated Cloud Database Keep-Alive System'));
     var descEl = card.querySelector('.project-card-desc');
     var imgEl = card.querySelector('.project-img-wrap img');
     var linkEl = card.querySelector('.project-link-icon');
@@ -5803,7 +5805,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
               { rotate: 'x 12deg', opacity: 1, offset: 0.7 },
               { rotate: 'x 0deg', opacity: 1 }
             ],
-            { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.1)' } 
+            { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.1)' }
           );
         }
       });
@@ -5813,4 +5815,3 @@ window.HERO_POINTER = { x: 0, y: 0 };
     });
   }
 })();
-
