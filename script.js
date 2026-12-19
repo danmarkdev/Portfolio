@@ -1,4 +1,14 @@
 (function () {
+  var root = document.documentElement;
+  try {
+    if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1') {
+      root.classList.add('portfolio-entered');
+    }
+  } catch (e) {}
+  root.classList.remove('portfolio-boot-pending');
+})();
+
+(function () {
   var nativeRAF = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = function (cb) {
     return nativeRAF(function (t) {
