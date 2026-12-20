@@ -9299,7 +9299,8 @@ html body a.cmsg-back-bottom:hover::before{
 .welcome-progress span{width:0;transform:none;animation:none;transition:width .03s linear}
 @media(prefers-reduced-motion:reduce){.welcome-progress span{transform:none;animation:none;transition:none}}
 
-html.portfolio-boot-pending .welcome-screen{visibility:hidden}
+html.portfolio-boot-pending body > :not(#welcomeScreen){visibility:hidden!important}
+html.portfolio-boot-pending #welcomeScreen{visibility:visible!important;opacity:1!important;pointer-events:auto}
 html.portfolio-entered body.welcome-open{overflow:auto}
 html.portfolio-entered .welcome-screen{opacity:0;visibility:hidden;pointer-events:none}
 
