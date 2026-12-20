@@ -5,11 +5,14 @@
     ? navigation.type === 'reload'
     : !!(performance.navigation && performance.navigation.type === 1);
   var forceWelcome = false;
+  var returnFromContact = false;
   try {
     var currentUrl = new URL(window.location.href);
     forceWelcome = currentUrl.searchParams.get('welcome') === '1';
-    if (forceWelcome) {
+    returnFromContact = currentUrl.searchParams.get('return') === 'contact';
+    if (forceWelcome || returnFromContact) {
       currentUrl.searchParams.delete('welcome');
+      currentUrl.searchParams.delete('return');
       window.history.replaceState(window.history.state, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
     }
   } catch (e) {}
@@ -17,6 +20,9 @@
     if (forceWelcome) {
       sessionStorage.removeItem('danmarkPortfolioEnteredSession');
       root.classList.remove('portfolio-entered');
+    } else if (returnFromContact) {
+      sessionStorage.setItem('danmarkPortfolioEnteredSession', '1');
+      root.classList.add('portfolio-entered');
     } else if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1' && isRefresh) {
       root.classList.add('portfolio-entered');
     } else if (!isRefresh) {
