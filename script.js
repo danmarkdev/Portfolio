@@ -6004,3 +6004,16 @@ window.HERO_POINTER = { x: 0, y: 0 };
     });
   }
 })();
+
+window.addEventListener('click', function (e) {
+  if (!/\/contact(\.html)?$/.test(window.location.pathname)) return;
+  var link = e.target.closest && e.target.closest('a[href]');
+  if (!link) return;
+  var url = new URL(link.getAttribute('href'), window.location.href);
+  if (url.origin !== window.location.origin) return;
+  if (!/(\/|\/index(\.html)?)$/.test(url.pathname)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  url.searchParams.set('return', 'contact');
+  window.location.href = url.href;
+}, true);
