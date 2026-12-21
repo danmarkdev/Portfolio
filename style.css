@@ -8357,7 +8357,7 @@ html body .hero-actions .btn-outline:hover::after,
 html body .hero-actions .btn-primary:active,
 html body .hero-actions .btn-outline:active,
 html body .hero-actions .btn-primary.is-pressed.is-pressed,
-html body .hero-actions .btn-outline.is-pressed.is-pressed{transform:translateY(5px)!important;box-shadow:0 2px 0 #555,0 5px 12px rgba(255,255,255,.1)!important}
+html body .hero-actions .btn-outline.is-pressed.is-pressed{transform:translateY(9px)!important;box-shadow:0 2px 0 #555,0 5px 12px rgba(255,255,255,.1)!important}
 html body .hero-actions .btn-outline:active,
 html body .hero-actions .btn-outline.is-pressed.is-pressed{box-shadow:0 2px 0 #000,0 5px 12px rgba(255,255,255,.08)!important}
 
@@ -10080,3 +10080,9 @@ html.portfolio-entered .welcome-screen{opacity:0;visibility:hidden;pointer-event
 @media(max-width:760px){#feedback .fb-card{grid-template-rows:auto minmax(0,1fr) auto!important}#feedback .fb-text{min-height:2.8rem}}
 
 #feedback .fb-text{transform:translateZ(8px) translateX(-22px)!important}
+
+#feedback .fb-stars{transform:translateY(9px)!important}
+
+@media(max-width:760px){#feedback .fb-card-top{flex-direction:row-reverse!important}#feedback .fb-who{align-items:flex-end!important;text-align:right!important}}
+
+@media(max-width:760px){#feedback .fb-stars{transform:translateY(2px)!important}}
