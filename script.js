@@ -32,7 +32,7 @@
       root.classList.add('portfolio-entered');
     } else if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1' && isRefresh) {
       root.classList.add('portfolio-entered');
-    } else if (!isRefresh) {
+    } else if (!isRefresh && !/\/contact(\.html)?$/.test(window.location.pathname)) {
       sessionStorage.removeItem('danmarkPortfolioEnteredSession');
     }
   } catch (e) {}
@@ -6022,4 +6022,3 @@ window.addEventListener('click', function (e) {
   target.hash = url.hash;
   window.location.href = target.href;
 }, true);
-
