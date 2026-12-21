@@ -32,7 +32,7 @@
       root.classList.add('portfolio-entered');
     } else if (sessionStorage.getItem('danmarkPortfolioEnteredSession') === '1' && isRefresh) {
       root.classList.add('portfolio-entered');
-    } else if (!isRefresh && !/\/contact(\.html)?$/.test(window.location.pathname)) {
+    } else if (!isRefresh) {
       sessionStorage.removeItem('danmarkPortfolioEnteredSession');
     }
   } catch (e) {}
@@ -61,7 +61,7 @@ if (LITE) document.documentElement.classList.add('lite-mode');
 
 var SCROLL_FNS = [];
 var SCROLLING = false;
-window.CERT_DRAGGING = false; 
+window.CERT_DRAGGING = false;
 
 var SFX = {
   unlock: function () {},
@@ -852,7 +852,6 @@ function adjustAllTechTips() {
   }
 })();
 
-/* Welcome screen boot sequence */
 (function () {
   var screen = document.getElementById('welcomeScreen');
   var card = screen && screen.querySelector('.welcome-card');
@@ -3306,11 +3305,14 @@ window.HERO_POINTER = { x: 0, y: 0 };
     var card = mk('article', 'fb-card');
     card.setAttribute('data-pinned', item.pinned ? '1' : '0');
     var name = String(item.name || 'Anonymous');
+    if (name.trim().toLowerCase() === 'benedict') card.classList.add('fb-card-benedict');
     var role = item.affiliation ? String(item.affiliation) : 'Visitor';
     var stars = Math.max(1, Math.min(5, parseInt(item.rating, 10) || 5));
 
+    var avatar = mk('div', 'fb-avatar', name.charAt(0).toUpperCase());
+    if (name.trim().toLowerCase() === 'danmark') avatar.classList.add('fb-avatar-owner');
+    var bubble = mk('div', 'fb-bubble');
     var top = mk('div', 'fb-card-top');
-    top.appendChild(mk('div', 'fb-avatar', name.charAt(0).toUpperCase()));
 
     var who = mk('div', 'fb-who');
     who.appendChild(mk('div', 'fb-name', name));
@@ -3327,13 +3329,13 @@ window.HERO_POINTER = { x: 0, y: 0 };
       starWrap.appendChild(svg);
     }
     top.appendChild(starWrap);
-    card.appendChild(top);
+    bubble.appendChild(top);
 
     var text = mk('p', 'fb-text', '\u201C' + String(item.message || '') + '\u201D');
     text.addEventListener('click', function () {
       if (text.classList.contains('more')) text.classList.toggle('open');
     });
-    card.appendChild(text);
+    bubble.appendChild(text);
 
     var foot = mk('div', 'fb-foot');
     foot.appendChild(mk('span', 'fb-date', fmtDate(item.created_at)));
@@ -3369,6 +3371,8 @@ window.HERO_POINTER = { x: 0, y: 0 };
     });
 
     foot.appendChild(likeBtn);
+    card.appendChild(avatar);
+    card.appendChild(bubble);
     card.appendChild(foot);
     return card;
   }
@@ -3953,7 +3957,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
     var x = (e.clientX - r.left) / r.width - 0.5;
     var y = (e.clientY - r.top) / r.height - 0.5;
     c.style.transition = 'transform .15s ease-out';
-    c.style.transform = 'perspective(900px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg)';
+    c.style.transform = 'perspective(900px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) translateZ(16px) scale(1.02)';
   }, { passive: true });
 
   grid.addEventListener('pointerleave', function () {
