@@ -10086,3 +10086,10 @@ html.portfolio-entered .welcome-screen{opacity:0;visibility:hidden;pointer-event
 @media(max-width:760px){#feedback .fb-card-top{flex-direction:row-reverse!important}#feedback .fb-who{align-items:flex-end!important;text-align:right!important}}
 
 @media(max-width:760px){#feedback .fb-stars{transform:translateY(2px)!important}}
+
+@media (min-width: 961px) {
+  html body section#home.hero.hx .hx-bg .photo-wrap {
+    top: 0 !important;
+    height: 88% !important; 
+  }
+}
