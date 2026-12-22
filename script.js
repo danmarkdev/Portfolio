@@ -4347,6 +4347,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
   }
 
   function frame(now) {
+    if (!back.isConnected) return;
     requestAnimationFrame(frame);
     var dt = Math.min(48, last ? now - last : 16);
     last = now;
@@ -4813,6 +4814,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
   var last = 0;
 
   function frame(now) {
+    if (!orbit.isConnected) return;
     requestAnimationFrame(frame);
     if (!reduce && last) angle += Math.min(now - last, 48) * 0.00022;
     last = now;
@@ -4896,6 +4898,7 @@ window.HERO_POINTER = { x: 0, y: 0 };
   var last = 0;
 
   function frame(now) {
+    if (!orbit.isConnected) return;
     requestAnimationFrame(frame);
     if (!reduce && last) angle += Math.min(now - last, 48) * 0.00022;
     last = now;
