@@ -10116,7 +10116,7 @@ html.portfolio-entered .welcome-screen{opacity:0;visibility:hidden;pointer-event
 }
 
 html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
-  filter: url(#chibiLift) drop-shadow(0 0 18px rgba(0,0,0,.6)) !important;
+  filter: none !important;
 }
 
 @media (min-width: 961px) {
