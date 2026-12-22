@@ -6056,3 +6056,9 @@ window.addEventListener('click', function (e) {
     });
   };
 })();
+
+;(function () {
+  if (!window.matchMedia('(max-width: 960px)').matches) return;
+  var source = document.querySelector('.hero.hx picture source');
+  if (source) source.srcset = 'danmarkkkk_mobile_lite.webp';
+})();
