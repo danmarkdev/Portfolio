@@ -9,7 +9,7 @@
   try {
     var currentUrl = new URL(window.location.href);
     forceWelcome = currentUrl.searchParams.get('welcome') === '1';
-    returnFromContact = currentUrl.searchParams.get('return') === 'contact';
+    returnFromContact = currentUrl.searchParams.get('return') === 'contact'; 
     if (document.referrer) {
       var from = new URL(document.referrer);
       if (from.origin === currentUrl.origin && /\/contact(\.html)?$/.test(from.pathname)) {
@@ -6057,63 +6057,3 @@ window.addEventListener('click', function (e) {
   };
 })();
 
-;(function () {
-  if (!window.matchMedia('(max-width: 960px)').matches) return;
-  var source = document.querySelector('.hero.hx picture source');
-  if (source) source.srcset = 'danmarkkkk.webp';
-})();
-
-;(function () {
-  if (!window.matchMedia('(max-width: 960px)').matches || !('ImageDecoder' in window)) return;
-  var wrap = document.querySelector('.hero.hx .photo-wrap');
-  var img = wrap && wrap.querySelector('.portrait-img');
-  if (!img) return;
-
-  var W = 490, H = 700, frames = [];
-  var canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  var ctx = canvas.getContext('2d');
-
-  function place() {
-    canvas.style.cssText = 'position:absolute;z-index:1;pointer-events:none;object-fit:contain;object-position:center bottom;' +
-      'left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;width:' + img.offsetWidth + 'px;height:' + img.offsetHeight + 'px';
-  }
-
-  async function start() {
-    var data = await (await fetch('danmarkkkk.webp')).arrayBuffer();
-    var decoder = new ImageDecoder({ data: data, type: 'image/webp' });
-    await decoder.tracks.ready;
-    await decoder.completed;
-    var total = decoder.tracks.selectedTrack.frameCount;
-
-    // isang beses lang i-decode lahat ng frame
-    for (var i = 0; i < total; i++) {
-      var result = await decoder.decode({ frameIndex: i });
-      frames.push(await createImageBitmap(result.image, { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' }));
-      result.image.close();
-    }
-    decoder.close();
-
-    wrap.appendChild(canvas);
-    place();
-    var source = wrap.querySelector('picture source');
-    if (source) source.remove();
-    img.onload = place;
-    img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000"/>';
-    img.alt = '';
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(img);
-
-    var shown = -1;
-    (function play(now) {
-      requestAnimationFrame(play);
-      var n = Math.floor((now || 0) / 42) % frames.length;
-      if (n === shown) return;
-      shown = n;
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(frames[n], 0, 0);
-    })();
-  }
-
-  start().catch(function () {});
-})();
