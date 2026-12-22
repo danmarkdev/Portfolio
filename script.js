@@ -6029,3 +6029,30 @@ window.addEventListener('click', function (e) {
   target.hash = url.hash;
   window.location.href = target.href;
 }, true);
+
+;(function () {
+  var wrap = document.querySelector('.hero.hx .photo-wrap');
+  if (!wrap) return;
+
+  var phone = window.matchMedia('(max-width: 960px)');
+  var raf = window.requestAnimationFrame.bind(window);
+  var visible = true;
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      visible = e[e.length - 1].isIntersecting;
+    }).observe(wrap);
+  }
+
+  window.requestAnimationFrame = function (fn) {
+    var src = String(fn);
+   
+    if (src.indexOf('rings[0]') === -1 || src.indexOf('chips.forEach') === -1) return raf(fn);
+
+    var start = performance.now();
+    return raf(function wait(now) {
+      if (phone.matches && (!visible || now - start < 32)) return raf(wait);
+      fn(now);
+    });
+  };
+})();
