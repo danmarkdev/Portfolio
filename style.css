@@ -10132,3 +10132,10 @@ html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
   }
   html body .hero.hx .sx-front{filter:none!important}
 }
+
+@media (max-width:960px){
+  html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait{
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+}
