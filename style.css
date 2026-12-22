@@ -10102,3 +10102,9 @@ html.portfolio-entered .welcome-screen{opacity:0;visibility:hidden;pointer-event
     background: none !important;
   }
 }
+
+@media (min-width: 961px) {
+  html body section#home.hero.hx .hx-bg .photo-wrap {
+    top: 7% !important;
+  }
+}
