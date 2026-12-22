@@ -6057,49 +6057,101 @@ window.addEventListener('click', function (e) {
   };
 })();
 
-
 ;(function () {
   var wrap = document.querySelector('.hero.hx .photo-wrap');
   var img = wrap && wrap.querySelector('.portrait-img');
-  if (!img || !window.matchMedia('(max-width: 960px)').matches) return;
+  if (!img) return;
 
-  var ua = navigator.userAgent;
-  var apple = /iP(hone|ad|od)/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua));
+  var canvas = document.createElement('canvas');
+  canvas.width = 528;
+  canvas.height = 752;
+  var gl = canvas.getContext('webgl', { premultipliedAlpha: true });
+  if (!gl) return;
+
+  function shader(type, code) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, code);
+    gl.compileShader(s);
+    return s;
+  }
+
+  var program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=clamp((texture2D(t,vec2(v.x,v.y*.5+.5)).r-.02)/.96,0.,1.);gl_FragColor=vec4(c*a,a);}'));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var p = gl.getAttribLocation(program, 'p');
+  gl.enableVertexAttribArray(p);
+  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
   var video = document.createElement('video');
-  if (apple || !video.canPlayType('video/webm; codecs="vp9"')) return;
-
   video.muted = true;
   video.defaultMuted = true;
   video.loop = true;
   video.autoplay = true;
   video.playsInline = true;
   video.preload = 'auto';
+  video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
-  video.setAttribute('aria-label', img.alt);
-  video.style.cssText = 'position:absolute;z-index:1;object-fit:contain;object-position:center bottom;pointer-events:none;visibility:hidden';
-  video.src = 'danmarrkk-mobile.webm';
+  video.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  video.src = 'chibi.mp4';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', img.alt);
+  canvas.style.cssText = 'position:absolute;z-index:1;object-fit:contain;object-position:center bottom;pointer-events:none;visibility:hidden';
   wrap.appendChild(video);
+  wrap.appendChild(canvas);
 
   function fit() {
-    video.style.left = img.offsetLeft + 'px';
-    video.style.top = img.offsetTop + 'px';
-    video.style.width = img.offsetWidth + 'px';
-    video.style.height = img.offsetHeight + 'px';
+    canvas.style.left = img.offsetLeft + 'px';
+    canvas.style.top = img.offsetTop + 'px';
+    canvas.style.width = img.offsetWidth + 'px';
+    canvas.style.height = img.offsetHeight + 'px';
   }
 
-  video.addEventListener('playing', function () {
-    var source = img.parentNode.querySelector('source');
-    if (source) source.remove();
-    img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='525' height='750'/%3E";
-    img.style.visibility = 'hidden';
-    video.style.visibility = 'visible';
-    fit();
-  }, { once: true });
+  var shown = false;
+  var lastTime = -1;
+
+  function draw() {
+    requestAnimationFrame(draw);
+    if (video.readyState < 2 || video.currentTime === lastTime) return;
+    lastTime = video.currentTime;
+    try {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    } catch (e) {
+      return;
+    }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!shown && lastTime > 0) {
+      shown = true;
+      var source = img.parentNode.querySelector('source');
+      if (source) source.remove();
+      img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='528' height='752'/%3E";
+      img.style.visibility = 'hidden';
+      canvas.style.visibility = 'visible';
+      fit();
+    }
+  }
+
+  function play() {
+    var played = video.play();
+    if (played) played.catch(function () {});
+  }
 
   img.addEventListener('load', fit);
   window.addEventListener('resize', fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+  document.addEventListener('touchstart', play, { once: true, passive: true });
 
-  var played = video.play();
-  if (played) played.catch(function () {});
+  play();
+  requestAnimationFrame(draw);
 })();
