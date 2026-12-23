@@ -10093,3 +10093,26 @@ html body .tech-icon-box.is-depth-visible,
 html body .pj-row.is-depth-visible{
   animation:none!important;
 }
+
+@media(min-width:961px){
+  html body #header#header #nav a.nav-ext:not(.active)::after{
+    content:attr(aria-label)!important;
+  }
+}
+
+html body #header#header #nav a.active:not(.nav-ext),
+html body #header#header #nav a.active:not(.nav-ext):hover{
+  border-color:rgba(255,255,255,.7)!important;
+  box-shadow:0 6px 0 #2b2c33,0 18px 26px -12px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+
+html body #header#header #nav a:not(.active):not(.nav-ext):hover,
+html body #header#header #nav a:not(.active):not(.nav-ext):active,
+html body .mobile-nav a:not(.active):not(.nav-ext):hover,
+html body .mobile-nav a:not(.active):not(.nav-ext):active{
+  transform:translateY(-3px)!important;
+  color:#fff!important;
+  background:rgba(255,255,255,.05)!important;
+  border-color:rgba(255,255,255,.3)!important;
+  box-shadow:0 5px 0 #222329,0 12px 18px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
