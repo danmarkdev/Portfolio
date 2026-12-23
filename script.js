@@ -6602,7 +6602,7 @@ window.addEventListener('click', function (e) {
   const render = async panel => {
     const card = document.createElement("div");
     card.className = "lc-card";
-    card.innerHTML = `<span class="lc-icon">${branch}</span><div class="lc-body"><span class="lc-label">LAST COMMIT</span><strong class="lc-title">Loading...</strong><span class="lc-meta"></span></div><a class="lc-icon" href="https://github.com/danmarkdev" target="_blank" rel="noopener" aria-label="Open on GitHub">${external}</a>`;
+    card.innerHTML = `<span class="lc-icon">${branch}</span><div class="lc-body"><span class="lc-label">NEWEST COMMIT</span><strong class="lc-title">Loading...</strong><span class="lc-meta"></span></div><a class="lc-icon" href="https://github.com/danmarkdev" target="_blank" rel="noopener" aria-label="Open on GitHub">${external}</a>`;
     panel.style.setProperty("display", "none", "important");
     panel.after(card);
     const title = card.querySelector(".lc-title");
