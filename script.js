@@ -6700,3 +6700,144 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const box = document.getElementById("ghx");
+  if (!box) return;
+  const graph = box.querySelector(".graph");
+  const panel = box.querySelector(".panel");
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx .info{display:none}
+    #ghx .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 14px;text-align:left}
+    #ghx .total{color:#999;font-size:14px}
+    #ghx .total b{color:#fff;font-size:19px;margin-right:8px}
+    #ghx .hint{color:#999;font:11px monospace;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+    #ghx .graph i[data-n]{cursor:pointer;transition:transform .15s}
+    #ghx .graph i.sel{transform:scale(1.55);outline:2px solid #fff;outline-offset:2px;position:relative;z-index:2}
+    #ghpop{position:fixed;z-index:1500;width:270px;display:grid;grid-template-columns:86px 1fr;background:#fff;color:#000;border-radius:14px;overflow:hidden;box-shadow:0 8px 0 #555,0 24px 40px #000;text-align:left;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s}
+    #ghpop.open{opacity:1;visibility:visible;transform:none}
+    #ghpop .num{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;background:#000;color:#fff;border:1px solid #fff;border-radius:14px 0 0 14px}
+    #ghpop .num b{font-size:34px;line-height:1}
+    #ghpop .num small{margin-top:6px;font:9px monospace;letter-spacing:.14em;text-transform:uppercase}
+    #ghpop .body{padding:14px 34px 14px 14px;border-left:2px dashed #000}
+    #ghpop .week{font:10px monospace;letter-spacing:.14em;text-transform:uppercase;color:#555}
+    #ghpop .date{display:block;margin:3px 0 12px;font-size:15px}
+    #ghpop .meter{display:flex;gap:3px}
+    #ghpop .meter i{flex:1;height:8px;background:#ddd}
+    #ghpop .meter i.on{background:#000}
+    #ghpop button{position:absolute;top:6px;right:8px;border:0;background:none;color:#000;font-size:20px;line-height:1;cursor:pointer}
+    @media (max-width:700px){
+      #ghx .meta{flex-direction:column;align-items:flex-start;gap:6px}
+      #ghx .hint{text-align:left;font-size:10px}
+      #ghx .graph{min-width:1040px;gap:5px}
+      #ghpop{left:12px!important;right:12px;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;grid-template-columns:100px 1fr}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.innerHTML = `<p class="total"></p><p class="hint">Hover or tap a day</p>`;
+  panel.before(meta);
+
+  const pop = document.createElement("div");
+  pop.id = "ghpop";
+  pop.innerHTML = `
+    <div class="num"><b></b><small></small></div>
+    <div class="body">
+      <span class="week"></span><strong class="date"></strong>
+      <div class="meter"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button type="button" aria-label="Close">×</button>`;
+  document.body.appendChild(pop);
+
+  const mobile = window.matchMedia("(max-width:700px)");
+  let selected = null;
+  let pinned = false;
+
+  const close = () => {
+    selected?.classList.remove("sel");
+    selected = null;
+    pinned = false;
+    pop.classList.remove("open");
+  };
+
+  const open = cell => {
+    selected?.classList.remove("sel");
+    selected = cell;
+    cell.classList.add("sel");
+
+    const count = Number(cell.dataset.n);
+    const date = new Date(cell.dataset.d + "T00:00:00Z");
+    const format = options => date.toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+    const level = Number(cell.className.match(/l(\d)/)[1]);
+
+    pop.querySelector(".num b").textContent = count;
+    pop.querySelector(".num small").textContent = count === 1 ? "commit" : "commits";
+    pop.querySelector(".num small").textContent = count === 1 ? "activity" : "activities";
+    pop.querySelector(".week").textContent = format({ weekday: "long" });
+    pop.querySelector(".date").textContent = format({ month: "long", day: "numeric", year: "numeric" });
+    pop.querySelectorAll(".meter i").forEach((bar, i) => bar.classList.toggle("on", i <= level && count > 0));
+    pop.classList.add("open");
+
+    if (mobile.matches) return;
+    const r = cell.getBoundingClientRect();
+    const left = Math.max(12, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, window.innerWidth - pop.offsetWidth - 12));
+    let top = r.bottom + 14;
+    if (top + pop.offsetHeight > window.innerHeight - 12) top = r.top - pop.offsetHeight - 18;
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+  };
+
+  graph.addEventListener("pointerover", e => {
+    const cell = e.target.closest("i[data-n]");
+    if (cell && e.pointerType === "mouse" && !pinned) open(cell);
+  });
+  graph.addEventListener("pointerleave", e => {
+    if (e.pointerType === "mouse" && !pinned) close();
+  });
+  graph.addEventListener("click", e => {
+    const cell = e.target.closest("i[data-n]");
+    if (!cell) return;
+    open(cell);
+    pinned = true;
+  });
+
+  pop.querySelector("button").addEventListener("click", close);
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#ghpop, #ghx .graph i")) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") close();
+  });
+  window.addEventListener("scroll", () => {
+    if (!mobile.matches) close();
+  }, { passive: true });
+
+  const prepare = () => {
+    const cells = [...graph.querySelectorAll("i[title]")];
+    if (!cells.length) return false;
+    let sum = 0;
+    cells.forEach(cell => {
+      const [text, date] = cell.title.split(" on ");
+      cell.dataset.n = parseInt(text, 10);
+      cell.dataset.d = date;
+      cell.setAttribute("aria-label", cell.title);
+      cell.removeAttribute("title");
+      sum += Number(cell.dataset.n);
+    });
+    const total = meta.querySelector(".total");
+    const strong = document.createElement("b");
+    strong.textContent = sum.toLocaleString();
+    total.replaceChildren(strong, "contributions in the last year");
+    return true;
+  };
+
+  if (prepare()) return;
+  const observer = new MutationObserver(() => {
+    if (prepare()) observer.disconnect();
+  });
+  observer.observe(graph, { childList: true });
+})();
