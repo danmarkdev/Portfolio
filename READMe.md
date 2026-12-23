@@ -6,13 +6,13 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 
 ## Features
 
-- $\color{#58a6ff}{\textsf{\textbf{Animated intro:}}}$ a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
-- $\color{#58a6ff}{\textsf{\textbf{Selected works:}}}$ projects I've built, with short descriptions and links.
-- $\color{#58a6ff}{\textsf{\textbf{Tech stacks:}}}$ the languages, frameworks, databases, and tools I use.
-- $\color{#58a6ff}{\textsf{\textbf{Journey:}}}$ education, awards, and community milestones.
-- $\color{#58a6ff}{\textsf{\textbf{Certificates:}}}$ a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
-- $\color{#58a6ff}{\textsf{\textbf{Testimonials and feedback:}}}$ words from people I've worked with, plus a live board where visitors can leave their own.
-- $\color{#58a6ff}{\textsf{\textbf{Contact page:}}}$ send me a message straight from the site.
+- [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
+- [**Selected works:**](https://drosalejos.vercel.app) projects I've built, with short descriptions and links.
+- [**Tech stacks:**](https://drosalejos.vercel.app) the languages, frameworks, databases, and tools I use.
+- [**Journey:**](https://drosalejos.vercel.app) education, awards, and community milestones.
+- [**Certificates:**](https://drosalejos.vercel.app) a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
+- [**Testimonials and feedback:**](https://drosalejos.vercel.app) words from people I've worked with, plus a live board where visitors can leave their own.
+- [**Contact page:**](https://drosalejos.vercel.app) send me a message straight from the site.
 
 ## Built With
 
