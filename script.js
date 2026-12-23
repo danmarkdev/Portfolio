@@ -6926,3 +6926,16 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghpop button{display:none}
+    #ghpop .num{right:15px}
+    #ghpop{background:linear-gradient(145deg,#222,#080808);border:1px solid #fff;border-radius:10px;box-shadow:0 1px 0 #ddd,0 3px 0 #aaa,0 5px 0 #777,0 7px 0 #555,0 9px 0 #333,0 22px 30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.25);transform:perspective(700px) rotateX(18deg) translateY(10px)}
+    #ghpop.open{transform:perspective(700px) rotateX(6deg)}
+    #ghpop .date,#ghpop .num{text-shadow:0 2px 0 #000}
+    #ghx .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
+  `;
+  document.head.appendChild(style);
+})();
