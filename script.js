@@ -6963,7 +6963,7 @@ window.addEventListener('click', function (e) {
     if (!sections.length) return;
     let current = sections[0].id;
     sections.forEach(s => {
-      if (s.getBoundingClientRect().top <= 140) current = s.id;
+      if (s.getBoundingClientRect().top <= Math.min(window.innerHeight * 0.5, 480)) current = s.id;
     });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
       current = sections[sections.length - 1].id;
@@ -6979,4 +6979,12 @@ window.addEventListener('click', function (e) {
   window.addEventListener("scroll", () => requestAnimationFrame(paint), { passive: true });
   window.addEventListener("load", paint);
   paint();
+})();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghpop,#ghpop.open{transform:none}
+  `;
+  document.head.appendChild(style);
 })();
