@@ -2,8 +2,31 @@
 <html lang="en" class="portfolio-boot-pending"> 
 <head>
   <meta charset="UTF-8"/>
+  <script>
+
+  (function () {
+    var KEY = 'danmarkScrollY';
+    addEventListener('pagehide', function () {
+      try { sessionStorage.setItem(KEY, String(scrollY)); } catch (e) {}
+    });
+    var nav = performance.getEntriesByType('navigation')[0];
+    var saved = null;
+    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    if (!nav || nav.type !== 'reload' || saved === null) return;
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    var stop = false;
+    ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(function (t) {
+      addEventListener(t, function () { stop = true; }, { once: true, passive: true });
+    });
+    function restore() { if (!stop) scrollTo({ top: +saved, behavior: 'instant' }); }
+    addEventListener('DOMContentLoaded', restore);
+    addEventListener('load', function () { [0, 300, 900].forEach(function (ms) { setTimeout(restore, ms); }); });
+  })();
+  </script>
   <script>try{var n=performance.getEntriesByType('navigation')[0],c=new URLSearchParams(location.search).get('return')==='contact'||/\/contact(\.html)?([?#]|$)/.test(document.referrer),k='danmarkPortfolioEnteredSession';if(c)sessionStorage.setItem(k,'1');if(c||(n&&n.type!=='navigate'&&sessionStorage.getItem(k)==='1'))document.documentElement.classList.add('portfolio-entered')}catch(e){}</script>
   <style>html.portfolio-entered #welcomeScreen{display:none!important}</style>
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <meta name="theme-color" content="#000000"/>
   <meta name="description" content="Portfolio of Danmark Rosalejos, a Computer Programming student with 3 years of experience in full-stack web development, deployment and AI-powered systems."/>
