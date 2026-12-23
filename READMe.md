@@ -1,6 +1,6 @@
 <h1 align="center">Danmark Rosalejos - Portfolio</h1>
 
-Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web application developer and AI systems developer from Bacoor, Cavite, Philippines.
+Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web application developer & AI systems developer from Bacoor, Cavite, Philippines.
 
 **Live:** https://drosalejos.vercel.app
 
