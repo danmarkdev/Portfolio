@@ -1,6 +1,6 @@
 (function () {
   var root = document.documentElement;
-  var navigation = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var navigation = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; 
   var isRefresh = navigation
     ? navigation.type === 'reload' || navigation.type === 'back_forward'
     : !!(performance.navigation && performance.navigation.type === 1);
@@ -6255,7 +6255,6 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 
-  document.querySelectorAll('a[href="#home"]').forEach(link => {
     if (link.textContent.trim() !== "Home") return;
     const li = link.closest("li");
     const item = (li || link).cloneNode(true);
