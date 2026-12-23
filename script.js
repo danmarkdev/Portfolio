@@ -76,9 +76,6 @@ var SFX = {
 };
 
 (function () {
-  
-  
-  
 
   var PRESS_SEL = '.btn-primary, .contact-form button, .back-home';
   var timers = new WeakMap();
@@ -1132,10 +1129,6 @@ function adjustAllTechTips() {
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   if (reduce || !('IntersectionObserver' in window)) return;
 
-  
-  
-  
-
   try {
     if (window.obs && typeof window.obs.disconnect === 'function') window.obs.disconnect();
   } catch (e) {}
@@ -1214,10 +1207,6 @@ function adjustAllTechTips() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  
-  
-  
-
   if (!fine) return;
 
   var current = null;
@@ -1243,9 +1232,6 @@ function adjustAllTechTips() {
 })();
 
 ;(function () {
-  
-  
-  
 
   var bar = document.createElement('div');
   bar.id = 'progress3d';
@@ -2491,120 +2477,6 @@ window.HERO_POINTER = { x: 0, y: 0 };
 (function () {
   'use strict';
 
-  var css = `
-  .tp-body{
-    background:#0a0a0d;
-    border:1px solid rgba(255,255,255,.55);
-    border-radius:0;
-    padding:.9rem 1rem 1rem;
-    text-align:left;
-    box-shadow:0 14px 34px -8px rgba(0,0,0,.95);
-  }
-  .tp-body .tech-tip-head{
-    display:flex;
-    align-items:center;
-    justify-content:flex-start;
-    gap:.7rem;
-  }
-  .tp-body .tech-tip-icon{
-    width:32px;
-    height:32px;
-    border-radius:0;
-    flex-shrink:0;
-    border:1px solid rgba(255,255,255,.3) !important;
-    background:#0a0b10 !important;
-  }
-  .tp-body .tech-tip-icon img,
-  .tp-body .tech-tip-icon svg{width:20px;height:20px}
-  .tp-body .tech-tip-titles{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-wrap:nowrap;
-    align-items:center;
-    justify-content:space-between;
-    gap:.5rem;
-  }
-  .tp-body .tech-tip-name{
-    font-family:var(--font-body);
-    font-size:1rem;
-    font-weight:700;
-    color:#ffffff;
-    white-space:nowrap;
-    flex-shrink:0;
-  }
-  .tp-body .tech-tip-tag{
-    display:inline-block;
-    flex-shrink:0;
-    margin-left:auto;
-    font-family:var(--font-body);
-    font-size:.52rem;
-    font-weight:700;
-    letter-spacing:.04em;
-    color:#ffffff;
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.6);
-    border-radius:0;
-    padding:.25rem .45rem;
-    white-space:nowrap;
-  }
-  .tp-body .tech-tip-desc{
-    display:block;
-    margin-top:.65rem;
-    font-family:var(--font-body);
-    font-size:.85rem;
-    font-weight:400;
-    line-height:1.5;
-    color:#ffffff;
-    text-align:left;
-  }
-
-  .tech-icon-box .tech-tip{display:none !important}
-  .orbit-item .orbit-tip{display:none !important}
-
-  .tech-icon-box.tip-open{z-index:60}
-  .tech-icon-box.tip-open > .fb-icon{border-color:rgba(255,255,255,.85)}
-
-  #techPopupCard{
-    position:fixed;
-    top:5.6rem;
-    left:50%;
-    width:calc(100vw - 32px);
-    max-width:480px;
-    z-index:1100;
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    border-radius:0;
-    transform:translateX(-50%) translateY(-8px);
-    transition:opacity .15s ease, visibility .15s;
-  }
-  #techPopupCard.show{
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-    transform:translateX(-50%) translateY(0);
-  }
-  #techPopupCard.desk,
-  #techPopupCard.desk.show{
-    width:340px;
-    max-width:calc(100vw - 24px);
-    transform:none;
-    pointer-events:none;
-  }
-  #techPopupCard .tech-tip-name{font-size:1.05rem}
-  #techPopupCard .tech-tip-desc{font-size:.9rem}
-
-  @media (max-width:420px){
-    .tp-body .tech-tip-tag{font-size:.48rem;padding:.22rem .35rem}
-    #techPopupCard .tech-tip-name{font-size:.95rem}
-  }
-  `;
-  
-  
-  
-  
-
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.tech-icon-box'));
   if (!boxes.length) return;
 
@@ -2840,10 +2712,6 @@ window.HERO_POINTER = { x: 0, y: 0 };
 (function () {
   'use strict';
 
-  
-  
-  
-
   var card = document.getElementById('techPopupCard');
   if (!card) return;
 
@@ -3012,10 +2880,6 @@ window.HERO_POINTER = { x: 0, y: 0 };
 
   var X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   var ARROW_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-
-  
-  
-  
 
   var overlay = document.createElement('div');
   overlay.className = 'pm-overlay';
@@ -4896,10 +4760,6 @@ window.HERO_POINTER = { x: 0, y: 0 };
   var img = wrap && wrap.querySelector('.portrait-img');
   if (!img) return;
 
-  
-  
-  
-
   Array.prototype.forEach.call(document.querySelectorAll('.hero.hx .hr-layer,.hero.hx .dx-orbit,.sx-orbit'), function (n) {
     n.remove();
   });
@@ -6102,10 +5962,6 @@ window.addEventListener('click', function (e) {
 (() => {
   const USER = "danmarkdev";
 
-  
-  
-  
-
   const box = document.createElement("section");
   box.id = "gh3d";
   box.innerHTML = `<h2>GitHub contributions</h2>
@@ -6171,10 +6027,6 @@ window.addEventListener('click', function (e) {
   const projects = document.getElementById("projects");
   if (projects) projects.before(box);
 
-  
-  
-  
-
   const wrap = box.querySelector(".wrap");
   new MutationObserver((_, observer) => {
     wrap.scrollLeft = wrap.scrollWidth;
@@ -6207,10 +6059,6 @@ window.addEventListener('click', function (e) {
   const box = document.getElementById("gh3d");
   if (!box) return;
   const wrap = box.querySelector(".wrap");
-
-  
-  
-  
 
   const title = box.querySelector("h2");
   title.innerHTML = "My coding<br>activity.";
@@ -6261,19 +6109,12 @@ window.addEventListener('click', function (e) {
   box.querySelector(".chibi")?.remove();
   box.querySelector("h2").textContent = "My coding activity.";
 
-  
-  
-  
 })();
 
 (() => {
   const box = document.getElementById("gh3d");
   if (!box) return;
   const wrap = box.querySelector(".wrap");
-
-  
-  
-  
 
   const addMonths = () => {
     const grid = wrap.querySelector(".grid");
@@ -6326,10 +6167,6 @@ window.addEventListener('click', function (e) {
   const wrap = box.querySelector(".wrap");
 
   box.querySelector(".repos")?.remove();
-
-  
-  
-  
 
   const build = () => {
     const cells = [...wrap.querySelectorAll(".grid .day")];
@@ -6410,10 +6247,6 @@ window.addEventListener('click', function (e) {
     a.addEventListener("click", () => closeMenu());
   });
 
-  
-  
-  
-
   const info = box.querySelector(".info");
   const graph = box.querySelector(".graph");
   const scroll = box.querySelector(".scroll");
@@ -6471,32 +6304,10 @@ window.addEventListener('click', function (e) {
 })();
 
 (() => {
-  
-  
-  
-})();
-
-(() => {
-  
-  
-  
-})();
-
-(() => {
-  
-  
-  
-})();
-
-(() => {
   const box = document.getElementById("github");
   if (!box) return;
   const graph = box.querySelector(".graph");
   const panel = box.querySelector(".panel");
-
-  
-  
-  
 
   const meta = document.createElement("div");
   meta.className = "meta";
@@ -6617,10 +6428,6 @@ window.addEventListener('click', function (e) {
   pop.querySelector(".body").appendChild(msg);
   pop.querySelector(".meter").remove();
 
-  
-  
-  
-
   const place = () => {
     const cell = box.querySelector(".graph i.sel");
     if (!cell) return;
@@ -6649,37 +6456,10 @@ window.addEventListener('click', function (e) {
 })();
 
 (() => {
-  
-  
-  
-})();
-
-(() => {
-  
-  
-  
-})();
-
-(() => {
-  
-  
-  
-})();
-
-(() => {
-  
-  
-  
-})();
-
-(() => {
   const title = document.querySelector("#github h2");
   if (!title) return;
   title.innerHTML = 'My coding <br class="brk">activity';
 
-  
-  
-  
 })();
 
 (() => {
@@ -6721,19 +6501,10 @@ window.addEventListener('click', function (e) {
 })();
 
 (() => {
-  
-  
-  
-})();
-
-(() => {
   const box = document.getElementById("github");
   if (!box || !("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  
-  
-  
   box.classList.add("pop-wait");
 
   const observer = new IntersectionObserver(entries => {
@@ -6748,11 +6519,66 @@ window.addEventListener('click', function (e) {
   const box = document.getElementById("github");
   if (!box) return;
 
-  
-  
-  
-
   if ("ResizeObserver" in window) {
     new ResizeObserver(() => window.dispatchEvent(new Event("scroll"))).observe(box);
   }
+})();
+
+(() => {
+  const box = document.getElementById("github");
+  if (!box) return;
+  const panel = box.querySelector(".panel");
+  if (!panel) return;
+
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  fetch("/api/contributions")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(({ overview }) => {
+      if (!overview) return;
+      const { commits, pulls, issues, reviews, repos, orgs } = overview;
+      const total = commits + pulls + issues + reviews;
+      if (!total) return;
+
+      const section = make("div", { className: "overview" });
+      const badges = make("div", { className: "orgs" });
+      orgs.forEach(org => {
+        const link = make("a", { href: `https://github.com/${org.name}`, target: "_blank", rel: "noopener" });
+        link.append(make("img", { src: org.avatar, alt: "" }), `@${org.name}`);
+        badges.append(link);
+      });
+
+      const about = make("div", {});
+      about.append(make("h3", { textContent: "Activity overview" }));
+      if (repos.length) {
+        const text = make("p", { textContent: "Contributed to " });
+        repos.slice(0, 3).forEach((repo, i) => {
+          if (i) text.append(", ");
+          text.append(make("a", { href: repo.url, textContent: repo.name, target: "_blank", rel: "noopener" }));
+        });
+        const others = repos.length - 3;
+        if (others > 0) text.append(` and ${others} other ${others === 1 ? "repository" : "repositories"}`);
+        about.append(text);
+      }
+
+      const max = Math.max(commits, pulls, issues, reviews);
+      const share = value => value ? `${Math.round(value / total * 100)}%` : "";
+      const reach = value => value / max * 75;
+      const points = `${160 - reach(commits)},110 160,${110 - reach(reviews)} ${160 + reach(issues)},110 160,${110 + reach(pulls)}`;
+      const chart = make("div", { className: "radar" });
+      chart.innerHTML = `<svg viewBox="0 0 320 220" width="100%" role="img" aria-label="Activity breakdown">
+        <path d="M75 110H245M160 25V195" stroke="#999" stroke-width="2"/>
+        <polygon points="${points}" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+        <text x="160" y="14">${share(reviews)} Code review</text>
+        <text x="282" y="107">${share(issues)}</text><text x="282" y="121">Issues</text>
+        <text x="160" y="212">${share(pulls)} Pull requests</text>
+        <text x="38" y="107">${share(commits)}</text><text x="38" y="121">Commits</text>
+      </svg>`;
+
+      const cols = make("div", { className: "cols" });
+      cols.append(about, chart);
+      section.append(badges, cols);
+      panel.after(section);
+    })
+    .catch(() => {});
 })();
