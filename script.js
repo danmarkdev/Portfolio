@@ -6974,3 +6974,30 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const links = [...document.querySelectorAll('#nav a[href^="#"], #mnav a[href^="#"]')];
+  if (!links.some(a => a.getAttribute("href") === "#ghx")) return;
+
+  const paint = () => {
+    const sections = [...document.querySelectorAll("section[id]")].filter(s => s.offsetParent !== null);
+    if (!sections.length) return;
+    let current = sections[0].id;
+    sections.forEach(s => {
+      if (s.getBoundingClientRect().top <= 140) current = s.id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections[sections.length - 1].id;
+    }
+    links.forEach(a => {
+      const active = a.getAttribute("href") === "#" + current;
+      if (a.classList.contains("active") !== active) a.classList.toggle("active", active);
+    });
+  };
+
+  const observer = new MutationObserver(paint);
+  links.forEach(a => observer.observe(a, { attributes: true, attributeFilter: ["class"] }));
+  window.addEventListener("scroll", () => requestAnimationFrame(paint), { passive: true });
+  window.addEventListener("load", paint);
+  paint();
+})();
