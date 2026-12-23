@@ -4058,23 +4058,6 @@ html body .cert-img-wrap{
 @keyframes projInR{from{opacity:0;translate:48px 0}to{opacity:1;translate:0 0}}
 @keyframes projInUp{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
 
-@supports (animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
-    .projects-marquee .project-track > .project-card{
-      animation:projInUp linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 40%;
-    }
-  }
-  @media(prefers-reduced-motion:no-preference) and (min-width:961px){
-    .projects-marquee .project-track > .project-card{
-      animation-name:projInL;
-    }
-    .projects-marquee .project-track > .project-card:nth-child(even){
-      animation-name:projInR;
-    }
-  }
-}
 
 @media(min-width:961px){
   .hero{
@@ -9194,73 +9177,6 @@ html body .cmsg-layout.cm-in .cmsg-panel .cmsg-btn{
   to{opacity:1;translate:0 0 0;rotate:y 0deg}
 }
 
-@media(min-width:1101px){
-  html body #header#header{perspective:900px}
-  html body #header#header #nav{transform-style:preserve-3d}
-
-  html body #header#header .logo,
-  html body #header#header #nav a{
-    --lx:0deg;--ly:0deg;--gx:50%;--gy:50%;--tz:0px;
-    position:relative;
-    transform-style:preserve-3d;
-    transform-origin:left center;
-    transform:perspective(700px) rotateX(var(--lx)) rotateY(var(--ly)) translateZ(var(--tz)) !important;
-    transition:transform .18s ease-out,background .25s ease,box-shadow .25s ease,border-color .25s ease !important;
-    animation:snavIn .75s cubic-bezier(.2,.9,.25,1.1) backwards;
-    animation-delay:calc(var(--i,0) * .06s + .15s);
-    will-change:transform;
-  }
-  html body #header#header #nav a::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:-1;
-    pointer-events:none;
-    opacity:0;
-    background:radial-gradient(130px circle at var(--gx) var(--gy),rgba(255,255,255,.22),transparent 70%);
-    transition:opacity .25s ease;
-  }
-  html body #header#header #nav a:hover::before{opacity:1}
-
-  html body #header#header #nav a:hover{
-    --tz:22px;
-    background:rgba(255,255,255,.08) !important;
-    border-color:rgba(255,255,255,.35) !important;
-    text-shadow:0 0 10px rgba(255,255,255,.5);
-    box-shadow:0 16px 26px -12px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.22) !important;
-  }
-
-  html body #header#header #nav a.active{
-    --tz:10px;
-    border-color:rgba(255,255,255,.7) !important;
-    box-shadow:0 6px 0 #2b2c33,0 18px 26px -12px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.3) !important;
-  }
-
-  html body #header#header #nav a.snav-press{
-    --tz:-6px;
-    box-shadow:0 1px 0 #2b2c33,inset 0 2px 8px rgba(0,0,0,.6) !important;
-  }
-
-  html body #header#header .logo{
-    transform-origin:left center;
-  }
-  html body #header#header .logo:hover{
-    --tz:26px;
-    text-shadow:0 0 22px rgba(255,255,255,.7),0 6px 0 rgba(255,255,255,.08);
-  }
-
-  html body #header#header #nav a.nav-ext:hover svg{
-    transform:translateZ(18px) scale(1.2) rotate(-8deg);
-  }
-  html body #header#header #nav a.nav-ext svg{
-    transition:transform .3s cubic-bezier(.3,1.6,.5,1);
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  html body #header#header .logo,
-  html body #header#header #nav a{animation:none;transition:none !important}
-}
 
 .wx-card{padding-bottom:22px}
 
@@ -10138,4 +10054,42 @@ html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
     -webkit-mask-image:none!important;
     mask-image:none!important;
   }
+}
+
+html body #header#header #nav a,
+html body #header#header #nav a:hover,
+html body #header#header #nav a.active,
+html body .mobile-nav a,
+html body .mobile-nav a:hover,
+html body .mobile-nav a:active,
+html body .mobile-nav a.active{
+  transform:none!important;
+  animation:none!important;
+}
+html body #header#header #nav a:not(.active)::before,
+html body #header#header #nav a:not(.active)::after,
+html body .mobile-nav a:not(.active)::before,
+html body .mobile-nav a:not(.active)::after{
+  content:none!important;
+}
+html body #header#header #nav a:not(.active):not(.nav-ext),
+html body #header#header #nav a:not(.active):not(.nav-ext):hover,
+html body #header#header #nav a:not(.active):not(.nav-ext):focus,
+html body .mobile-nav a:not(.active):not(.nav-ext),
+html body .mobile-nav a:not(.active):not(.nav-ext):hover{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  outline:0!important;
+}
+html body .pc-card.is-depth-visible,
+html body .jt-card.is-depth-visible,
+html body .jc.is-depth-visible,
+html body .tq-in.is-depth-visible,
+html body #feedback .fb-card.is-depth-visible,
+html body .cx-card.is-depth-visible,
+html body .tech-icon-box.is-depth-visible,
+html body .pj-row.is-depth-visible{
+  animation:none!important;
 }
