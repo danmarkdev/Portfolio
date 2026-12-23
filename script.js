@@ -230,8 +230,6 @@ measureSections();
     }
     if (cur !== lastCur) {
       lastCur = cur;
-      navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
-      mobileNavLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
     }
 
     for (var j = 0; j < SCROLL_FNS.length; j++) SCROLL_FNS[j]();
@@ -1229,9 +1227,6 @@ function adjustAllTechTips() {
     }, { passive: true });
   });
 
-  SCROLL_FNS.push(function () {
-    paint(lock || current());
-  });
 })();
 
 (function () {
@@ -6958,6 +6953,17 @@ window.addEventListener('click', function (e) {
   const links = [...document.querySelectorAll('#nav a[href^="#"], #mnav a[href^="#"]')];
   if (!links.some(a => a.getAttribute("href") === "#ghx")) return;
 
+  let lock = null;
+  links.forEach(a => a.addEventListener("click", () => {
+    lock = a.getAttribute("href").slice(1);
+    paint();
+  }));
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(type => {
+    window.addEventListener(type, e => {
+      if (!e.target.closest?.("#nav, #mnav")) lock = null;
+    }, { passive: true });
+  });
+
   const paint = () => {
     const sections = [...document.querySelectorAll("section[id]")].filter(s => s.offsetParent !== null);
     if (!sections.length) return;
@@ -6969,7 +6975,7 @@ window.addEventListener('click', function (e) {
       current = sections[sections.length - 1].id;
     }
     links.forEach(a => {
-      const active = a.getAttribute("href") === "#" + current;
+      const active = a.getAttribute("href") === "#" + (lock || current);
       if (a.classList.contains("active") !== active) a.classList.toggle("active", active);
     });
   };
