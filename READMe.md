@@ -6,15 +6,17 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 
 ## Features
 
-- **Animated intro:** a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
-- **Selected works:** projects I've built, with short descriptions and links.
-- **Tech stack:** the languages, frameworks, databases, and tools I use.
-- **Journey:** education, awards, and community milestones.
-- **Certificates:** a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
-- **Testimonials and feedback:** words from people I've worked with, plus a live board where visitors can leave their own.
-- **Contact page:** send me a message straight from the site.
+- $\color{#58a6ff}{\textsf{\textbf{Animated intro:}}}$ a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
+- $\color{#58a6ff}{\textsf{\textbf{Selected works:}}}$ projects I've built, with short descriptions and links.
+- $\color{#58a6ff}{\textsf{\textbf{Tech stacks:}}}$ the languages, frameworks, databases, and tools I use.
+- $\color{#58a6ff}{\textsf{\textbf{Journey:}}}$ education, awards, and community milestones.
+- $\color{#58a6ff}{\textsf{\textbf{Certificates:}}}$ a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
+- $\color{#58a6ff}{\textsf{\textbf{Testimonials and feedback:}}}$ words from people I've worked with, plus a live board where visitors can leave their own.
+- $\color{#58a6ff}{\textsf{\textbf{Contact page:}}}$ send me a message straight from the site.
 
 ## Built With
+
+<div align="center">
 
 <table>
   <tr>
@@ -22,30 +24,32 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
     <th width="416">Tool</th>
   </tr>
   <tr>
-    <td>Structure, style, and logic</td>
-    <td>HTML, CSS, vanilla JavaScript</td>
+    <td align="center">Structure, style, and logic</td>
+    <td align="center">HTML, CSS, vanilla JavaScript</td>
   </tr>
   <tr>
-    <td>3D visuals</td>
-    <td>Three.js</td>
+    <td align="center">3D visuals</td>
+    <td align="center">Three.js</td>
   </tr>
   <tr>
-    <td>Feedback board</td>
-    <td>Supabase</td>
+    <td align="center">Feedback board</td>
+    <td align="center">Supabase</td>
   </tr>
   <tr>
-    <td>Contact form</td>
-    <td>Google Apps Script</td>
+    <td align="center">Contact form</td>
+    <td align="center">Google Apps Script</td>
   </tr>
   <tr>
-    <td>Hosting</td>
-    <td>Vercel</td>
+    <td align="center">Hosting</td>
+    <td align="center">Vercel</td>
   </tr>
   <tr>
-    <td>Repository</td>
-    <td>GitHub</td>
+    <td align="center">Repository</td>
+    <td align="center">GitHub</td>
   </tr>
 </table>
+
+</div>
 
 ## Project Layout
 
