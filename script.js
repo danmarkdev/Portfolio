@@ -6156,3 +6156,75 @@ window.addEventListener('click', function (e) {
   requestAnimationFrame(draw);
 })();
 
+(() => {
+  const USER = "danmarkdev";
+  const box = document.getElementById("gh3d");
+  if (!box) return;
+
+  const projects = document.getElementById("projects");
+  if (projects) projects.before(box);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d{scroll-margin-top:80px}
+    #gh3d .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+    #gh3d .repos a{display:block;padding:14px;border:1px solid #333;text-decoration:none;overflow-wrap:anywhere;box-shadow:4px 4px 0 #333;transition:transform .2s,box-shadow .2s}
+    #gh3d .repos a:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 #fff}
+    #gh3d .repos small{display:block;margin-top:6px;color:#999}
+    @media (max-width:700px){
+      #gh3d{margin:32px auto;padding:18px;width:calc(100% - 24px)}
+      #gh3d .wrap{-webkit-overflow-scrolling:touch}
+      #gh3d svg{min-width:720px}
+      #gh3d .repos{grid-template-columns:1fr}
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.querySelectorAll('a[href="#home"]').forEach(link => {
+    if (link.textContent.trim() !== "Home") return;
+    const li = link.closest("li");
+    const item = (li || link).cloneNode(true);
+    const a = li ? item.querySelector("a") : item;
+    a.setAttribute("href", "#gh3d");
+    a.removeAttribute("aria-current");
+    a.classList.remove("active");
+    const icon = a.querySelector("svg, i");
+    const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      if (walker.currentNode.textContent.trim() === "Home") walker.currentNode.textContent = "GitHub";
+    }
+    if (icon) {
+      const mark = document.createElement("span");
+      mark.textContent = "</>";
+      icon.replaceWith(mark);
+    }
+    (li || link).after(item);
+  });
+
+  const wrap = box.querySelector(".wrap");
+  new MutationObserver((_, observer) => {
+    wrap.scrollLeft = wrap.scrollWidth;
+    observer.disconnect();
+  }).observe(wrap, { childList: true });
+
+  const list = document.createElement("div");
+  list.className = "repos";
+  wrap.after(list);
+
+  fetch(`https://api.github.com/users/${USER}/repos?sort=created&per_page=6`)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(repos => {
+      repos.forEach(repo => {
+        const a = document.createElement("a");
+        a.href = repo.html_url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = repo.name;
+        const small = document.createElement("small");
+        small.textContent = repo.language || "Repository";
+        a.appendChild(small);
+        list.appendChild(a);
+      });
+    })
+    .catch(() => list.remove());
+})();
