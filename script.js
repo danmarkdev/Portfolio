@@ -7032,3 +7032,11 @@ window.addEventListener('click', function (e) {
     new ResizeObserver(() => window.dispatchEvent(new Event("scroll"))).observe(box);
   }
 })();
+
+/* On refresh, return to the section named in the URL */
+window.addEventListener('load', () => {
+  const hash = location.hash;
+  if (!hash || hash === '#home') return;
+  const link = document.querySelector('#nav a[href="' + hash + '"]');
+  if (link) setTimeout(() => link.click(), 100);
+});
