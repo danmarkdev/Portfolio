@@ -63,6 +63,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 ├── script.js           All interactions
 ├── chibi.mp4           Animated chibi
 ├── danmarrkk.webp      Chibi fallback
+├── api/                Serverless function for the GitHub contributions (contributions.js)
 ├── Projects/           Project screenshots
 ├── Certificates/       Certificate images
 └── Testimonials/       Testimonial photos
