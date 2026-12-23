@@ -6582,3 +6582,49 @@ window.addEventListener('click', function (e) {
     })
     .catch(() => {});
 })();
+
+(() => {
+  const branch = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1c0 3-2 4-6 4s-6 1-6 4"/></svg>';
+  const external = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M15 3h6v6M21 3L11 13"/></svg>';
+  const ago = date => {
+    const hours = Math.floor((Date.now() - date) / 36e5);
+    if (hours < 1) return "just now";
+    if (hours < 24) return hours + "h ago";
+    const days = Math.floor(hours / 24);
+    return days === 1 ? "yesterday" : days + " days ago";
+  };
+  const findPanel = () => {
+    let el = [...document.querySelectorAll("h2,h3,h4,h5,p,strong,div,span")]
+      .find(n => n.textContent.trim() === "Activity overview");
+    while (el && !el.textContent.includes("Code review")) el = el.parentElement;
+    return el;
+  };
+  const render = async panel => {
+    const card = document.createElement("div");
+    card.className = "lc-card";
+    card.innerHTML = `<span class="lc-icon">${branch}</span><div class="lc-body"><span class="lc-label">LAST COMMIT</span><strong class="lc-title">Loading...</strong><span class="lc-meta"></span></div><a class="lc-icon" href="https://github.com/danmarkdev" target="_blank" rel="noopener" aria-label="Open on GitHub">${external}</a>`;
+    panel.style.setProperty("display", "none", "important");
+    panel.after(card);
+    const title = card.querySelector(".lc-title");
+    try {
+      const res = await fetch("https://api.github.com/search/commits?q=author:danmarkdev&sort=author-date&order=desc&per_page=1");
+      if (!res.ok) throw new Error();
+      const [item] = (await res.json()).items;
+      const date = new Date(item.commit.author.date);
+      title.textContent = item.commit.message.split("\n")[0];
+      card.querySelector(".lc-meta").textContent = `${item.repository.full_name} · ${item.sha.slice(0, 7)} · ${ago(date)} · ${date.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}`;
+      card.querySelector("a").href = item.html_url;
+    } catch {
+      title.textContent = "Couldn't load the last commit";
+    }
+  };
+  const tryRender = () => {
+    const panel = findPanel();
+    if (panel) render(panel);
+    return Boolean(panel);
+  };
+  if (!tryRender()) {
+    const watch = new MutationObserver(() => tryRender() && watch.disconnect());
+    watch.observe(document.body, { childList: true, subtree: true });
+  }
+})();
