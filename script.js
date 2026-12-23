@@ -6372,3 +6372,26 @@ window.addEventListener('click', function (e) {
   });
   observer.observe(wrap, { childList: true });
 })();
+
+(() => {
+  const box = document.getElementById("gh3d");
+  if (!box) return;
+
+  box.querySelector(".chibi")?.remove();
+  box.querySelector("h2").textContent = "My coding activity.";
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d .tag,#gh3d h2,#gh3d .info{text-align:center}
+    #gh3d .tag{font-size:12px;margin:0 0 10px}
+    #gh3d h2{max-width:none;margin:0 auto;font-size:36px}
+    #gh3d .info{margin-top:12px;font-size:15px}
+    @media (max-width:700px){
+      #gh3d{margin-top:32px}
+      #gh3d .tag{font-size:11px}
+      #gh3d h2{max-width:none;font-size:26px}
+      #gh3d .info{font-size:13px}
+    }
+  `;
+  document.head.appendChild(style);
+})();
