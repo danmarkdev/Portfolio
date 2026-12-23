@@ -6673,3 +6673,13 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx .m{display:block;overflow:visible;margin-bottom:4px;color:#aaa;font-size:12px;line-height:16px}
+    #ghx .graph{margin-top:0}
+    @media (max-width:700px){#ghx .m{font-size:11px}}
+  `;
+  document.head.appendChild(style);
+})();
