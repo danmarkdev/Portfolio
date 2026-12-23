@@ -6683,3 +6683,20 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    @media (min-width:701px){
+      #ghx{width:calc(100% - 32px);max-width:1315px;padding:36px 22px 32px}
+      #ghx .tag{font-size:13px}
+      #ghx h2{font-size:42px}
+      #ghx .info{font-size:17px;margin:14px 0 28px}
+      #ghx .graph{gap:7px;margin-left:-7px}
+      #ghx .m{font-size:13px}
+      #ghx .legend{font-size:13px;margin-top:22px}
+      #ghx .legend i{width:15px}
+    }
+  `;
+  document.head.appendChild(style);
+})();
