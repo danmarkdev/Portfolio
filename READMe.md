@@ -1,8 +1,8 @@
-# Danmark Rosalejos - Portfolio 
+<h1 align="center">Danmark Rosalejos - Portfolio</h1>
 
-Personal Portfolio of Danmark Rosalejos (Dan.Dev) a full stack web & web application developer & AI System Developer from Bacoor, Cavite Philippines
+Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web application developer and AI systems developer from Bacoor, Cavite, Philippines.
 
-Live: https://drosalejos.vercel.app
+**Live:** https://drosalejos.vercel.app
 
 ## Features
 
@@ -16,20 +16,43 @@ Live: https://drosalejos.vercel.app
 
 ## Built With
 
-| Purpose | Tool |
-|---|---|
-| Structure, style, and logic | HTML, CSS, vanilla js |
-| 3D visuals | Three.js |
-| Feedback board | Supabase |
-| Contact form | Google Apps Script |
-| Hosting | Vercel | Github
+<table>
+  <tr>
+    <th width="330">Purpose</th>
+    <th width="416">Tool</th>
+  </tr>
+  <tr>
+    <td>Structure, style, and logic</td>
+    <td>HTML, CSS, vanilla JavaScript</td>
+  </tr>
+  <tr>
+    <td>3D visuals</td>
+    <td>Three.js</td>
+  </tr>
+  <tr>
+    <td>Feedback board</td>
+    <td>Supabase</td>
+  </tr>
+  <tr>
+    <td>Contact form</td>
+    <td>Google Apps Script</td>
+  </tr>
+  <tr>
+    <td>Hosting</td>
+    <td>Vercel</td>
+  </tr>
+  <tr>
+    <td>Repository</td>
+    <td>GitHub</td>
+  </tr>
+</table>
 
 ## Project Layout
 
 ```text
 .
-├── index.html          Main Portfolio page
-├── contact.html        Contact Portfolio page
+├── index.html          Main portfolio page
+├── contact.html        Contact page
 ├── style.css           All styling
 ├── script.js           All interactions
 ├── chibi.mp4           Animated chibi
