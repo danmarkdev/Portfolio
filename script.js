@@ -6841,3 +6841,74 @@ window.addEventListener('click', function (e) {
   });
   observer.observe(graph, { childList: true });
 })();
+
+(() => {
+  const box = document.getElementById("ghx");
+  const pop = document.getElementById("ghpop");
+  if (!box || !pop) return;
+
+  box.querySelector(".hint").textContent = "Hover or tap a day to inspect project activity.";
+  box.querySelector("h2").innerHTML = 'My coding <br class="brk">activity.';
+
+  const msg = document.createElement("p");
+  msg.className = "msg";
+  msg.textContent = "GitHub reported activity for this day.";
+  pop.querySelector(".body").appendChild(msg);
+  pop.querySelector(".meter").remove();
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx .brk{display:none}
+    #ghpop{display:block;width:306px;max-width:calc(100vw - 24px);padding:15px;background:#0b0b0b;color:#fff;border:1px solid #fff;border-radius:0;box-shadow:0 20px 40px #000;overflow:visible}
+    #ghpop .body{padding:0;border:0}
+    #ghpop .week{display:block;font-size:0}
+    #ghpop .week::before{content:"Selected contribution day";font:10px monospace;letter-spacing:.04em;text-transform:uppercase;color:#999}
+    #ghpop .date{margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid #333;font-size:14px;color:#fff}
+    #ghpop .msg{margin:14px 0 2px;color:#bbb;font-size:12px;line-height:1.6}
+    #ghpop .num{position:absolute;top:19px;right:54px;display:flex;flex-direction:row;align-items:baseline;gap:4px;padding:0;background:none;border:0;border-radius:0;font:700 10px monospace;text-transform:uppercase}
+    #ghpop .num b{font-size:10px}
+    #ghpop .num small{margin:0;font-size:0}
+    #ghpop .num small::after{content:"total";font-size:10px;letter-spacing:.04em}
+    #ghpop button{top:15px;right:15px;width:26px;height:26px;border:1px solid #444;color:#fff;font-size:14px}
+    @media (max-width:700px){
+      #ghx{width:calc(100% - 24px);padding:22px 16px;text-align:left}
+      #ghx .tag,#ghx h2,#ghx .info{text-align:left}
+      #ghx h2{font-size:23px;line-height:1.15}
+      #ghx .brk{display:inline}
+      #ghx .meta{gap:14px;margin:30px 0 18px}
+      #ghx .hint{font-size:9px;line-height:1.6}
+      #ghx .graph{min-width:740px;gap:3px;margin-left:-3px}
+      #ghx .scroll{padding-bottom:12px}
+      #ghx .scroll::-webkit-scrollbar{display:block;height:6px}
+      #ghx .scroll::-webkit-scrollbar-track{background:#161616}
+      #ghx .scroll::-webkit-scrollbar-thumb{background:#555;border-radius:6px}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const place = () => {
+    const cell = box.querySelector(".graph i.sel");
+    if (!cell) return;
+    const count = Number(pop.querySelector(".num b").textContent);
+    msg.textContent = `GitHub reported ${count} ${count === 1 ? "contribution" : "contributions"} for this day.`;
+
+    const r = cell.getBoundingClientRect();
+    const left = Math.max(12, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, window.innerWidth - pop.offsetWidth - 12));
+    let top = r.bottom + 12;
+    if (top + pop.offsetHeight > window.innerHeight - 90) top = Math.max(12, r.top - pop.offsetHeight - 12);
+    pop.style.setProperty("left", left + "px", "important");
+    pop.style.setProperty("top", top + "px", "important");
+    pop.style.setProperty("right", "auto", "important");
+    pop.style.setProperty("bottom", "auto", "important");
+  };
+
+  new MutationObserver(place).observe(pop.querySelector(".date"), { childList: true });
+
+  const close = () => {
+    if (window.matchMedia("(max-width:700px)").matches && pop.classList.contains("open")) {
+      pop.querySelector("button").click();
+    }
+  };
+  window.addEventListener("scroll", close, { passive: true });
+  box.querySelector(".scroll").addEventListener("scroll", close, { passive: true });
+})();
