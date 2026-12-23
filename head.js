@@ -18,3 +18,8 @@
     addEventListener('load', function () { [0, 300, 900].forEach(function (ms) { setTimeout(restore, ms); }); });
   })();
 try{var n=performance.getEntriesByType('navigation')[0],c=new URLSearchParams(location.search).get('return')==='contact'||/\/contact(\.html)?([?#]|$)/.test(document.referrer),k='danmarkPortfolioEnteredSession';if(c)sessionStorage.setItem(k,'1');if(c||(n&&n.type!=='navigate'&&sessionStorage.getItem(k)==='1'))document.documentElement.classList.add('portfolio-entered')}catch(e){}
+
+document.documentElement.classList.add('nav-still');
+addEventListener('load', function () {
+  setTimeout(function () { document.documentElement.classList.remove('nav-still'); }, 1200);
+});
