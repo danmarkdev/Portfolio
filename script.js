@@ -6641,3 +6641,26 @@ window.addEventListener('click', function (e) {
     watch.observe(document.body, { childList: true, subtree: true, attributes: true });
   }
 })();
+
+(() => {
+  const place = () => {
+    const title = [...document.querySelectorAll("h1,h2,h3")]
+      .find(n => n.textContent.trim() === "My coding activity");
+    let card = title;
+    while (card && !card.textContent.includes("contributions in the last year")) card = card.parentElement;
+    if (!card) return false;
+    card.classList.add("gh-side");
+    title.classList.add("gh-head");
+    title.previousElementSibling?.classList.add("gh-head");
+    const img = document.createElement("img");
+    img.src = "typing-chibi.webp";
+    img.alt = "Danmark typing";
+    img.className = "gh-chibi";
+    card.append(img);
+    return true;
+  };
+  if (!place()) {
+    const watch = new MutationObserver(() => place() && watch.disconnect());
+    watch.observe(document.body, { childList: true, subtree: true });
+  }
+})();
