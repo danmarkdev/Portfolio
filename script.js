@@ -7015,3 +7015,20 @@ window.addEventListener('click', function (e) {
   }, { threshold: 0.15 });
   observer.observe(box);
 })();
+
+(() => {
+  const box = document.getElementById("github");
+  if (!box) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #github .total{min-height:24px}
+    #github .graph:empty{min-height:161px}
+    @media (max-width:700px){#github .graph:empty{min-height:122px}}
+  `;
+  document.head.appendChild(style);
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => window.dispatchEvent(new Event("scroll"))).observe(box);
+  }
+})();
