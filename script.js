@@ -6939,3 +6939,15 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx{background:linear-gradient(160deg,#181818,#080808 60%);border:1px solid #777;border-radius:12px;box-shadow:0 1px 0 #999,0 3px 0 #666,0 5px 0 #555,0 7px 0 #444,0 9px 0 #333,0 11px 0 #222,0 30px 45px rgba(0,0,0,.9),0 0 30px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.2)}
+    #ghx h2{text-shadow:0 1px 0 #bbb,0 2px 0 #888,0 3px 0 #555,0 4px 0 #333,0 8px 12px #000}
+    #ghx .tag,#ghx .total b{text-shadow:0 2px 0 #444}
+    #ghx .graph i{box-shadow:1px 2px 0 #000}
+    #ghx .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
+  `;
+  document.head.appendChild(style);
+})();
