@@ -5,6 +5,11 @@ const fromApi = async token => {
   const query = `query($login: String!) {
     user(login: $login) {
       contributionsCollection {
+        totalCommitContributions
+        totalIssueContributions
+        totalPullRequestContributions
+        totalPullRequestReviewContributions
+        commitContributionsByRepository(maxRepositories: 100) { repository { nameWithOwner url isPrivate } }
         contributionCalendar {
           totalContributions
           weeks { contributionDays { date contributionCount contributionLevel } }
@@ -19,8 +24,23 @@ const fromApi = async token => {
   });
   if (!response.ok) throw new Error(response.status);
   const { data } = await response.json();
-  const calendar = data.user.contributionsCollection.contributionCalendar;
+  const collection = data.user.contributionsCollection;
+  const calendar = collection.contributionCalendar;
+  const orgs = await fetch(`https://api.github.com/users/${USER}/orgs`, { headers: { "User-Agent": USER } })
+    .then(r => r.ok ? r.json() : [])
+    .catch(() => []);
   return {
+    overview: {
+      commits: collection.totalCommitContributions,
+      issues: collection.totalIssueContributions,
+      pulls: collection.totalPullRequestContributions,
+      reviews: collection.totalPullRequestReviewContributions,
+      repos: collection.commitContributionsByRepository
+        .map(item => item.repository)
+        .filter(repo => !repo.isPrivate)
+        .map(repo => ({ name: repo.nameWithOwner, url: repo.url })),
+      orgs: orgs.map(org => ({ name: org.login, avatar: org.avatar_url }))
+    },
     source: "token",
     total: { lastYear: calendar.totalContributions },
     contributions: calendar.weeks.flatMap(week => week.contributionDays).map(day => ({
