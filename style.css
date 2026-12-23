@@ -10116,3 +10116,25 @@ html body .mobile-nav a:not(.active):not(.nav-ext):active{
   border-color:rgba(255,255,255,.3)!important;
   box-shadow:0 5px 0 #222329,0 12px 18px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.18)!important;
 }
+
+#github i{background:#161616!important;border:0!important;box-shadow:none!important;outline:0!important}
+#github i.l1{background:#4a4a4a!important}
+#github i.l2{background:#808080!important}
+#github i.l3{background:#bdbdbd!important}
+#github i.l4{background:#fff!important}
+#github .graph i.sel{box-shadow:0 0 0 2px #fff!important}
+
+@media(min-width:1101px){
+  html body #header#header #nav a.active:not(.nav-ext){
+    transform:perspective(700px) translateZ(10px)!important;
+  }
+  html body #header#header #nav a:not(.active):not(.nav-ext):hover::before{
+    content:""!important;
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:1;
+    background:radial-gradient(130px circle at 50% 50%,rgba(255,255,255,.22),transparent 70%);
+  }
+}
