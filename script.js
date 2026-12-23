@@ -6158,6 +6158,81 @@ window.addEventListener('click', function (e) {
 
 (() => {
   const USER = "danmarkdev";
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d{max-width:1180px;margin:64px auto;padding:28px;background:#000;color:#fff;border:1px solid #2a2a2a;box-sizing:border-box;width:calc(100% - 32px)}
+    #gh3d h2{margin:0 0 8px;font-size:clamp(24px,4vw,36px);color:#fff}
+    #gh3d p{margin:0;color:#aaa;font-size:14px}
+    #gh3d a{color:#fff}
+    #gh3d .wrap{overflow-x:auto;margin-top:16px}
+    #gh3d svg{display:block;width:100%;min-width:640px;height:auto}
+    #gh3d .day{cursor:pointer;transition:transform .2s}
+    #gh3d .day:hover{transform:translateY(-7px)}
+    #gh3d .day:hover polygon{fill:#fff}
+    @media (prefers-reduced-motion:reduce){#gh3d .day{transition:none}}
+  `;
+  document.head.appendChild(style);
+
+  const box = document.createElement("section");
+  box.id = "gh3d";
+  box.innerHTML = `<h2>GitHub contributions</h2>
+    <p class="info">Loading…</p><div class="wrap"></div>
+    <p><a href="https://github.com/${USER}" target="_blank" rel="noopener">View GitHub profile</a></p>`;
+
+  const after = document.getElementById("expertise");
+  if (after) after.after(box);
+  else document.body.appendChild(box);
+
+  document.addEventListener("click", e => {
+    if (e.target.closest('a[href="#gh3d"]')) closeMenu();
+  });
+
+  const info = box.querySelector(".info");
+  const SHADES = [
+    ["#1c1c1c", "#111", "#161616"],
+    ["#555", "#333", "#444"],
+    ["#888", "#555", "#6e6e6e"],
+    ["#bbb", "#777", "#999"],
+    ["#f5f5f5", "#999", "#ccc"]
+  ];
+
+  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      const days = data.contributions;
+      const offset = new Date(days[0].date + "T00:00:00Z").getUTCDay();
+      const weeks = Math.ceil((days.length + offset) / 7);
+      const W = 10, H = 5;
+      const summary = `${data.total.lastYear.toLocaleString()} contributions in the last year. Hover or tap a day.`;
+
+      const cubes = days.map((day, i) => {
+        const w = Math.floor((i + offset) / 7), d = (i + offset) % 7;
+        const x = (w - d) * W + 7 * W;
+        const y = (w + d) * H + 50;
+        const t = y - (3 + day.level * 9);
+        const [top, left, right] = SHADES[day.level];
+        const text = `${day.count} contributions on ${day.date}`;
+        return `<g class="day" data-t="${text}"><title>${text}</title>
+          <polygon fill="${left}" points="${x - W},${t} ${x},${t + H} ${x},${y + H} ${x - W},${y}"/>
+          <polygon fill="${right}" points="${x},${t + H} ${x + W},${t} ${x + W},${y} ${x},${y + H}"/>
+          <polygon fill="${top}" points="${x},${t - H} ${x + W},${t} ${x},${t + H} ${x - W},${t}"/></g>`;
+      }).join("");
+
+      box.querySelector(".wrap").innerHTML =
+        `<svg viewBox="0 0 ${(weeks + 7) * W} ${(weeks + 7) * H + 60}" role="img" aria-label="${data.total.lastYear} GitHub contributions in the last year">${cubes}</svg>`;
+      info.textContent = summary;
+
+      box.addEventListener("click", e => {
+        const g = e.target.closest(".day");
+        info.textContent = g ? g.dataset.t : summary;
+      });
+    })
+    .catch(() => { info.textContent = "Couldn't load contributions right now."; });
+})();
+
+(() => {
+  const USER = "danmarkdev";
   const box = document.getElementById("gh3d");
   if (!box) return;
 
