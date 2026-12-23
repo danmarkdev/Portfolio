@@ -6454,3 +6454,90 @@ window.addEventListener('click', function (e) {
   });
   observer.observe(wrap, { childList: true });
 })();
+
+(() => {
+  const box = document.getElementById("gh3d");
+  if (!box) return;
+  const wrap = box.querySelector(".wrap");
+
+  box.querySelector(".repos")?.remove();
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d .wrap{overflow:visible}
+    #gh3d .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 20px}
+    #gh3d .mcard{padding:16px;background:#000;border:1px solid #333;border-radius:18px;box-shadow:0 6px 0 #222;transition:transform .2s,border-color .2s,box-shadow .2s}
+    #gh3d .mcard:hover{transform:translateY(-5px);border-color:#fff;box-shadow:0 11px 0 #444}
+    #gh3d .mhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;color:#fff}
+    #gh3d .mhead b{font-size:15px}
+    #gh3d .mhead span{font-size:12px;color:#999}
+    #gh3d .dots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+    #gh3d .months .day{aspect-ratio:1;border-radius:50%;background:#1c1c1c;transition:transform .15s}
+    #gh3d .months .day:hover{transform:scale(1.35)}
+    #gh3d .months .l1{background:#4a4a4a}
+    #gh3d .months .l2{background:#7c7c7c}
+    #gh3d .months .l3{background:#b4b4b4}
+    #gh3d .months .l4{background:#fff;box-shadow:0 0 8px #fff}
+    #gh3d>p:last-child{text-align:center}
+    @media (max-width:900px){#gh3d .months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (max-width:600px){
+      #gh3d .months{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      #gh3d .mcard{padding:10px;border-radius:14px}
+      #gh3d .dots{gap:3px}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const build = () => {
+    const cells = [...wrap.querySelectorAll(".grid .day")];
+    if (!cells.length) return false;
+
+    const groups = new Map();
+    cells.forEach(cell => {
+      const date = cell.dataset.t.split(" on ")[1];
+      const key = date.slice(0, 7);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ cell, date });
+    });
+
+    const months = document.createElement("div");
+    months.className = "months";
+
+    [...groups.values()].slice(-12).forEach(days => {
+      const first = new Date(days[0].date + "T00:00:00Z");
+      const total = days.reduce((sum, d) => sum + parseInt(d.cell.dataset.t, 10), 0);
+
+      const card = document.createElement("div");
+      card.className = "mcard";
+
+      const head = document.createElement("div");
+      head.className = "mhead";
+      const name = document.createElement("b");
+      name.textContent = first.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+      const count = document.createElement("span");
+      count.textContent = total.toLocaleString();
+      head.append(name, count);
+
+      const dots = document.createElement("div");
+      dots.className = "dots";
+      days.forEach(({ cell }, i) => {
+        cell.removeAttribute("style");
+        if (i === 0) cell.style.gridColumnStart = first.getUTCDay() + 1;
+        dots.appendChild(cell);
+      });
+
+      card.append(head, dots);
+      months.appendChild(card);
+    });
+
+    wrap.replaceChildren(months);
+    box.querySelector(".repos")?.remove();
+    return true;
+  };
+
+  if (build()) return;
+  const observer = new MutationObserver(() => {
+    if (build()) observer.disconnect();
+  });
+  observer.observe(wrap, { childList: true });
+})();
