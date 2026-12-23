@@ -10595,3 +10595,11 @@ html body .hero.hx .hr-layer,html body .hero.hx .dx-orbit{display:none!important
   .gh-chibi{left:auto;right:calc(100% + 32px)}
   .gh-head{text-align:left!important;margin-left:302px!important}
 }
+
+.gh-chibi{display:none}
+
+@media (min-width:1340px){
+  .gh-side{position:relative!important;overflow:visible!important;box-sizing:border-box!important;width:1060px!important;max-width:1060px!important;margin-left:40px!important;margin-right:auto!important;zoom:.72}
+  .gh-head{text-align:right!important}
+  .gh-chibi{display:block;position:absolute;left:calc(100% + 32px);bottom:-8px;width:360px;height:auto}
+}
