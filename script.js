@@ -6523,7 +6523,7 @@ window.addEventListener('click', function (e) {
   if (!old && !projects) return;
 
   const box = document.createElement("section");
-  box.id = "ghx";
+  box.id = "github";
   box.innerHTML = `
     <p class="tag">GitHub activity</p>
     <h2>My coding activity.</h2>
@@ -6537,35 +6537,35 @@ window.addEventListener('click', function (e) {
   else projects.before(box);
 
   document.querySelectorAll('a[href="#gh3d"]').forEach(a => {
-    a.setAttribute("href", "#ghx");
+    a.setAttribute("href", "#github");
     a.addEventListener("click", () => closeMenu());
   });
 
   const style = document.createElement("style");
   style.textContent = `
-    #ghx{width:calc(100% - 32px);max-width:1000px;margin:64px auto;text-align:center;scroll-margin-top:80px}
-    #ghx .tag{color:#fff;font:700 12px monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-    #ghx h2{color:#fff;font-size:36px;line-height:1.2}
-    #ghx .info{margin:10px 0 20px;color:#aaa;font-size:15px}
-    #ghx .panel{padding:16px;border:1px solid #30363d;border-radius:6px;background:#0d0d0d}
-    #ghx .scroll{overflow-x:auto;padding-bottom:4px}
-    #ghx .graph{display:grid;grid-template-columns:30px repeat(var(--weeks,53),minmax(10px,1fr));gap:3px;min-width:720px}
-    #ghx .m,#ghx .w{color:#c9d1d9;font-size:11px;text-align:left;white-space:nowrap}
-    #ghx .m{grid-row:1;width:0;line-height:16px}
-    #ghx .w{grid-column:1;height:0;min-height:100%;line-height:0;align-self:center;display:flex;align-items:center}
-    #ghx i{display:block;aspect-ratio:1;border-radius:2px;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-    #ghx i.l1{background:#484848}
-    #ghx i.l2{background:#777}
-    #ghx i.l3{background:#b0b0b0}
-    #ghx i.l4{background:#fff}
-    #ghx .graph i:hover{outline:1px solid #fff}
-    #ghx .legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:10px;color:#999;font-size:11px}
-    #ghx .legend i{width:11px}
+    #github{width:calc(100% - 32px);max-width:1000px;margin:64px auto;text-align:center;scroll-margin-top:80px}
+    #github .tag{color:#fff;font:700 12px monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+    #github h2{color:#fff;font-size:36px;line-height:1.2}
+    #github .info{margin:10px 0 20px;color:#aaa;font-size:15px}
+    #github .panel{padding:16px;border:1px solid #30363d;border-radius:6px;background:#0d0d0d}
+    #github .scroll{overflow-x:auto;padding-bottom:4px}
+    #github .graph{display:grid;grid-template-columns:30px repeat(var(--weeks,53),minmax(10px,1fr));gap:3px;min-width:720px}
+    #github .m,#github .w{color:#c9d1d9;font-size:11px;text-align:left;white-space:nowrap}
+    #github .m{grid-row:1;width:0;line-height:16px}
+    #github .w{grid-column:1;height:0;min-height:100%;line-height:0;align-self:center;display:flex;align-items:center}
+    #github i{display:block;aspect-ratio:1;border-radius:2px;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+    #github i.l1{background:#484848}
+    #github i.l2{background:#777}
+    #github i.l3{background:#b0b0b0}
+    #github i.l4{background:#fff}
+    #github .graph i:hover{outline:1px solid #fff}
+    #github .legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:10px;color:#999;font-size:11px}
+    #github .legend i{width:11px}
     @media (max-width:700px){
-      #ghx{margin:32px auto}
-      #ghx h2{font-size:26px}
-      #ghx .info{font-size:13px}
-      #ghx .panel{padding:12px}
+      #github{margin:32px auto}
+      #github h2{font-size:26px}
+      #github .info{font-size:13px}
+      #github .panel{padding:12px}
     }
   `;
   document.head.appendChild(style);
@@ -6629,21 +6629,21 @@ window.addEventListener('click', function (e) {
 (() => {
   const style = document.createElement("style");
   style.textContent = `
-    #ghx{max-width:1100px;padding:28px 22px;background:#0b0b0b;border:1px solid #262626}
-    #ghx .panel{padding:0;border:0;background:transparent}
-    #ghx .m,#ghx .w{display:none}
-    #ghx .graph{grid-template-columns:0 repeat(var(--weeks,53),minmax(11px,1fr));gap:6px;min-width:900px;margin:-6px 0 0 -6px;padding:2px}
-    #ghx .scroll{padding:0 0 6px 6px}
-    #ghx i{border-radius:0;background:#1a1a1a;border:1px solid #2e2e2e;box-shadow:none}
-    #ghx i.l1{background:#444}
-    #ghx i.l2{background:#777}
-    #ghx i.l3{background:#aaa}
-    #ghx i.l4{background:#fff}
-    #ghx .legend{justify-content:center;gap:6px;margin-top:16px;font-size:12px}
-    #ghx .legend i{width:12px}
+    #github{max-width:1100px;padding:28px 22px;background:#0b0b0b;border:1px solid #262626}
+    #github .panel{padding:0;border:0;background:transparent}
+    #github .m,#github .w{display:none}
+    #github .graph{grid-template-columns:0 repeat(var(--weeks,53),minmax(11px,1fr));gap:6px;min-width:900px;margin:-6px 0 0 -6px;padding:2px}
+    #github .scroll{padding:0 0 6px 6px}
+    #github i{border-radius:0;background:#1a1a1a;border:1px solid #2e2e2e;box-shadow:none}
+    #github i.l1{background:#444}
+    #github i.l2{background:#777}
+    #github i.l3{background:#aaa}
+    #github i.l4{background:#fff}
+    #github .legend{justify-content:center;gap:6px;margin-top:16px;font-size:12px}
+    #github .legend i{width:12px}
     @media (max-width:700px){
-      #ghx{padding:20px 12px}
-      #ghx .panel{padding:0}
+      #github{padding:20px 12px}
+      #github .panel{padding:0}
     }
   `;
   document.head.appendChild(style);
@@ -6652,9 +6652,9 @@ window.addEventListener('click', function (e) {
 (() => {
   const style = document.createElement("style");
   style.textContent = `
-    #ghx .m{display:block;overflow:visible;margin-bottom:4px;color:#aaa;font-size:12px;line-height:16px}
-    #ghx .graph{margin-top:0}
-    @media (max-width:700px){#ghx .m{font-size:11px}}
+    #github .m{display:block;overflow:visible;margin-bottom:4px;color:#aaa;font-size:12px;line-height:16px}
+    #github .graph{margin-top:0}
+    @media (max-width:700px){#github .m{font-size:11px}}
   `;
   document.head.appendChild(style);
 })();
@@ -6663,34 +6663,34 @@ window.addEventListener('click', function (e) {
   const style = document.createElement("style");
   style.textContent = `
     @media (min-width:701px){
-      #ghx{width:calc(100% - 32px);max-width:1315px;padding:36px 22px 32px}
-      #ghx .tag{font-size:13px}
-      #ghx h2{font-size:42px}
-      #ghx .info{font-size:17px;margin:14px 0 28px}
-      #ghx .graph{gap:7px;margin-left:-7px}
-      #ghx .m{font-size:13px}
-      #ghx .legend{font-size:13px;margin-top:22px}
-      #ghx .legend i{width:15px}
+      #github{width:calc(100% - 32px);max-width:1315px;padding:36px 22px 32px}
+      #github .tag{font-size:13px}
+      #github h2{font-size:42px}
+      #github .info{font-size:17px;margin:14px 0 28px}
+      #github .graph{gap:7px;margin-left:-7px}
+      #github .m{font-size:13px}
+      #github .legend{font-size:13px;margin-top:22px}
+      #github .legend i{width:15px}
     }
   `;
   document.head.appendChild(style);
 })();
 
 (() => {
-  const box = document.getElementById("ghx");
+  const box = document.getElementById("github");
   if (!box) return;
   const graph = box.querySelector(".graph");
   const panel = box.querySelector(".panel");
 
   const style = document.createElement("style");
   style.textContent = `
-    #ghx .info{display:none}
-    #ghx .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 14px;text-align:left}
-    #ghx .total{color:#999;font-size:14px}
-    #ghx .total b{color:#fff;font-size:19px;margin-right:8px}
-    #ghx .hint{color:#999;font:11px monospace;letter-spacing:.06em;text-transform:uppercase;text-align:right}
-    #ghx .graph i[data-n]{cursor:pointer;transition:transform .15s}
-    #ghx .graph i.sel{transform:scale(1.55);outline:2px solid #fff;outline-offset:2px;position:relative;z-index:2}
+    #github .info{display:none}
+    #github .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 14px;text-align:left}
+    #github .total{color:#999;font-size:14px}
+    #github .total b{color:#fff;font-size:19px;margin-right:8px}
+    #github .hint{color:#999;font:11px monospace;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+    #github .graph i[data-n]{cursor:pointer;transition:transform .15s}
+    #github .graph i.sel{transform:scale(1.55);outline:2px solid #fff;outline-offset:2px;position:relative;z-index:2}
     #ghpop{position:fixed;z-index:1500;width:270px;display:grid;grid-template-columns:86px 1fr;background:#fff;color:#000;border-radius:14px;overflow:hidden;box-shadow:0 8px 0 #555,0 24px 40px #000;text-align:left;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s}
     #ghpop.open{opacity:1;visibility:visible;transform:none}
     #ghpop .num{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;background:#000;color:#fff;border:1px solid #fff;border-radius:14px 0 0 14px}
@@ -6704,9 +6704,9 @@ window.addEventListener('click', function (e) {
     #ghpop .meter i.on{background:#000}
     #ghpop button{position:absolute;top:6px;right:8px;border:0;background:none;color:#000;font-size:20px;line-height:1;cursor:pointer}
     @media (max-width:700px){
-      #ghx .meta{flex-direction:column;align-items:flex-start;gap:6px}
-      #ghx .hint{text-align:left;font-size:10px}
-      #ghx .graph{min-width:1040px;gap:5px}
+      #github .meta{flex-direction:column;align-items:flex-start;gap:6px}
+      #github .hint{text-align:left;font-size:10px}
+      #github .graph{min-width:1040px;gap:5px}
       #ghpop{left:12px!important;right:12px;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;grid-template-columns:100px 1fr}
     }
   `;
@@ -6782,7 +6782,7 @@ window.addEventListener('click', function (e) {
 
   pop.querySelector("button").addEventListener("click", close);
   document.addEventListener("click", e => {
-    if (!e.target.closest("#ghpop, #ghx .graph i")) close();
+    if (!e.target.closest("#ghpop, #github .graph i")) close();
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") close();
@@ -6818,7 +6818,7 @@ window.addEventListener('click', function (e) {
 })();
 
 (() => {
-  const box = document.getElementById("ghx");
+  const box = document.getElementById("github");
   const pop = document.getElementById("ghpop");
   if (!box || !pop) return;
 
@@ -6833,7 +6833,7 @@ window.addEventListener('click', function (e) {
 
   const style = document.createElement("style");
   style.textContent = `
-    #ghx .brk{display:none}
+    #github .brk{display:none}
     #ghpop{display:block;width:306px;max-width:calc(100vw - 24px);padding:15px;background:#0b0b0b;color:#fff;border:1px solid #fff;border-radius:0;box-shadow:0 20px 40px #000;overflow:visible}
     #ghpop .body{padding:0;border:0}
     #ghpop .week{display:block;font-size:0}
@@ -6846,17 +6846,17 @@ window.addEventListener('click', function (e) {
     #ghpop .num small::after{content:"total";font-size:10px;letter-spacing:.04em}
     #ghpop button{top:15px;right:15px;width:26px;height:26px;border:1px solid #444;color:#fff;font-size:14px}
     @media (max-width:700px){
-      #ghx{width:calc(100% - 24px);padding:22px 16px;text-align:left}
-      #ghx .tag,#ghx h2,#ghx .info{text-align:left}
-      #ghx h2{font-size:23px;line-height:1.15}
-      #ghx .brk{display:inline}
-      #ghx .meta{gap:14px;margin:30px 0 18px}
-      #ghx .hint{font-size:9px;line-height:1.6}
-      #ghx .graph{min-width:740px;gap:3px;margin-left:-3px}
-      #ghx .scroll{padding-bottom:12px}
-      #ghx .scroll::-webkit-scrollbar{display:block;height:6px}
-      #ghx .scroll::-webkit-scrollbar-track{background:#161616}
-      #ghx .scroll::-webkit-scrollbar-thumb{background:#555;border-radius:6px}
+      #github{width:calc(100% - 24px);padding:22px 16px;text-align:left}
+      #github .tag,#github h2,#github .info{text-align:left}
+      #github h2{font-size:23px;line-height:1.15}
+      #github .brk{display:inline}
+      #github .meta{gap:14px;margin:30px 0 18px}
+      #github .hint{font-size:9px;line-height:1.6}
+      #github .graph{min-width:740px;gap:3px;margin-left:-3px}
+      #github .scroll{padding-bottom:12px}
+      #github .scroll::-webkit-scrollbar{display:block;height:6px}
+      #github .scroll::-webkit-scrollbar-track{background:#161616}
+      #github .scroll::-webkit-scrollbar-thumb{background:#555;border-radius:6px}
     }
   `;
   document.head.appendChild(style);
@@ -6891,12 +6891,12 @@ window.addEventListener('click', function (e) {
 (() => {
   const style = document.createElement("style");
   style.textContent = `
-    #ghx .scroll{padding:12px 12px 12px 18px}
+    #github .scroll{padding:12px 12px 12px 18px}
     @media (max-width:700px){
-      #ghx{text-align:center}
-      #ghx .tag,#ghx h2{text-align:center;margin-left:auto;margin-right:auto}
-      #ghx h2{font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
-      #ghx .brk{display:none}
+      #github{text-align:center}
+      #github .tag,#github h2{text-align:center;margin-left:auto;margin-right:auto}
+      #github h2{font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
+      #github .brk{display:none}
     }
   `;
   document.head.appendChild(style);
@@ -6910,7 +6910,7 @@ window.addEventListener('click', function (e) {
     #ghpop{background:linear-gradient(145deg,#222,#080808);border:1px solid #fff;border-radius:10px;box-shadow:0 1px 0 #ddd,0 3px 0 #aaa,0 5px 0 #777,0 7px 0 #555,0 9px 0 #333,0 22px 30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.25);transform:perspective(700px) rotateX(18deg) translateY(10px)}
     #ghpop.open{transform:perspective(700px) rotateX(6deg)}
     #ghpop .date,#ghpop .num{text-shadow:0 2px 0 #000}
-    #ghx .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
+    #github .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
   `;
   document.head.appendChild(style);
 })();
@@ -6918,11 +6918,11 @@ window.addEventListener('click', function (e) {
 (() => {
   const style = document.createElement("style");
   style.textContent = `
-    #ghx{background:linear-gradient(160deg,#181818,#080808 60%);border:1px solid #777;border-radius:12px;box-shadow:0 1px 0 #999,0 3px 0 #666,0 5px 0 #555,0 7px 0 #444,0 9px 0 #333,0 11px 0 #222,0 30px 45px rgba(0,0,0,.9),0 0 30px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.2)}
-    #ghx h2{text-shadow:0 1px 0 #bbb,0 2px 0 #888,0 3px 0 #555,0 4px 0 #333,0 8px 12px #000}
-    #ghx .tag,#ghx .total b{text-shadow:0 2px 0 #444}
-    #ghx .graph i{box-shadow:1px 2px 0 #000}
-    #ghx .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
+    #github{background:linear-gradient(160deg,#181818,#080808 60%);border:1px solid #777;border-radius:12px;box-shadow:0 1px 0 #999,0 3px 0 #666,0 5px 0 #555,0 7px 0 #444,0 9px 0 #333,0 11px 0 #222,0 30px 45px rgba(0,0,0,.9),0 0 30px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.2)}
+    #github h2{text-shadow:0 1px 0 #bbb,0 2px 0 #888,0 3px 0 #555,0 4px 0 #333,0 8px 12px #000}
+    #github .tag,#github .total b{text-shadow:0 2px 0 #444}
+    #github .graph i{box-shadow:1px 2px 0 #000}
+    #github .graph i.sel{box-shadow:1px 1px 0 #999,2px 2px 0 #555}
   `;
   document.head.appendChild(style);
 })();
@@ -6931,27 +6931,27 @@ window.addEventListener('click', function (e) {
   const style = document.createElement("style");
   style.textContent = `
     @media (min-width:701px){
-      #ghx{width:calc(100% - 80px);margin-top:80px;margin-bottom:80px}
+      #github{width:calc(100% - 80px);margin-top:80px;margin-bottom:80px}
     }
   `;
   document.head.appendChild(style);
 })();
 
 (() => {
-  const title = document.querySelector("#ghx h2");
+  const title = document.querySelector("#github h2");
   if (!title) return;
   title.innerHTML = 'My coding <br class="brk">activity';
 
   const style = document.createElement("style");
   style.textContent = `
-    #ghx .graph i:hover,#ghx .graph i.sel{outline:0}
+    #github .graph i:hover,#github .graph i.sel{outline:0}
   `;
   document.head.appendChild(style);
 })();
 
 (() => {
   const links = [...document.querySelectorAll('#nav a[href^="#"], #mnav a[href^="#"]')];
-  if (!links.some(a => a.getAttribute("href") === "#ghx")) return;
+  if (!links.some(a => a.getAttribute("href") === "#github")) return;
 
   let lock = null;
   links.forEach(a => a.addEventListener("click", () => {
@@ -6996,14 +6996,14 @@ window.addEventListener('click', function (e) {
 })();
 
 (() => {
-  const box = document.getElementById("ghx");
+  const box = document.getElementById("github");
   if (!box || !("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const style = document.createElement("style");
   style.textContent = `
-    #ghx{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-    #ghx.pop-wait{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(60px)}
+    #github{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+    #github.pop-wait{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(60px)}
   `;
   document.head.appendChild(style);
   box.classList.add("pop-wait");
