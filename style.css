@@ -10138,3 +10138,33 @@ html body .mobile-nav a:not(.active):not(.nav-ext):active{
     background:radial-gradient(130px circle at 50% 50%,rgba(255,255,255,.22),transparent 70%);
   }
 }
+
+#github i{background:#161616!important}
+#github i.l1{background:#383838!important}
+#github i.l2{background:#636363!important}
+#github i.l3{background:#a0a0a0!important}
+#github i.l4{background:#e6e6e6!important}
+
+@media(min-width:1101px){
+  html body #header#header #nav a.nav-ext{
+    color:rgba(255,255,255,.72)!important;
+    padding:.78rem .9rem!important;
+    border:1px solid transparent!important;
+    border-radius:4px!important;
+    font-size:.9rem!important;
+    text-shadow:none!important;
+    box-shadow:none!important;
+  }
+  html body #header#header #nav a.nav-ext::after{font-size:.9rem!important}
+  html body #header#header #nav a.nav-ext:hover,
+  html body #header#header #nav a.nav-ext:active{
+    color:#fff!important;
+    transform:translateY(-3px)!important;
+    background:rgba(255,255,255,.05)!important;
+    border-color:rgba(255,255,255,.3)!important;
+    box-shadow:0 5px 0 #222329,0 12px 18px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  }
+}
+
+html.nav-still #header#header #nav a,
+html.nav-still body .mobile-nav a{transition:none!important}
