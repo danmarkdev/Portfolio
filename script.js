@@ -6951,3 +6951,13 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    @media (min-width:701px){
+      #ghx{width:calc(100% - 80px);margin-top:80px;margin-bottom:80px}
+    }
+  `;
+  document.head.appendChild(style);
+})();
