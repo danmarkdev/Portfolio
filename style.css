@@ -10140,6 +10140,7 @@ html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
   }
 }
 
+/* One highlight only: hover on inactive nav items brightens the text, no box */
 html body #header#header #nav a:not(.nav-ext):not(.active):hover,
 html body #header#header #nav a:not(.nav-ext):not(.active):focus-visible{
   color:#fff !important;
@@ -10151,3 +10152,6 @@ html body #header#header #nav a:not(.nav-ext):not(.active):hover::before,
 html body #header#header #nav a:not(.nav-ext):not(.active):hover::after{
   opacity:0 !important;
 }
+
+/* Moved from index.html */
+html.portfolio-entered #welcomeScreen{display:none!important}
