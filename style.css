@@ -10139,3 +10139,15 @@ html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
     mask-image:none!important;
   }
 }
+
+html body #header#header #nav a:not(.nav-ext):not(.active):hover,
+html body #header#header #nav a:not(.nav-ext):not(.active):focus-visible{
+  color:#fff !important;
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+html body #header#header #nav a:not(.nav-ext):not(.active):hover::before,
+html body #header#header #nav a:not(.nav-ext):not(.active):hover::after{
+  opacity:0 !important;
+}
