@@ -6303,3 +6303,72 @@ window.addEventListener('click', function (e) {
     })
     .catch(() => list.remove());
 })();
+
+(() => {
+  const box = document.getElementById("gh3d");
+  if (!box) return;
+  const wrap = box.querySelector(".wrap");
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d{position:relative;background:#0a0a0a;padding:28px 26px}
+    #gh3d .tag{margin-bottom:12px;color:#fff;font:700 11px monospace;letter-spacing:.14em;text-transform:uppercase}
+    #gh3d h2{font-weight:500;line-height:1.1;max-width:70%}
+    #gh3d .info{margin-top:24px;min-height:22px}
+    #gh3d .grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(12px,1fr);gap:6px;padding:4px 3px}
+    #gh3d .grid .day{aspect-ratio:1;background:#1a1a1a;border:1px solid #2c2c2c;box-shadow:2px 2px 0 #000}
+    #gh3d .grid .day:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #555}
+    #gh3d .grid .l1{background:#444}
+    #gh3d .grid .l2{background:#777}
+    #gh3d .grid .l3{background:#aaa}
+    #gh3d .grid .l4{background:#fff}
+    #gh3d .chibi{position:absolute;right:6%;top:-24px;height:340px;pointer-events:none;filter:drop-shadow(8px 10px 8px #000)}
+    @media (max-width:700px){
+      #gh3d{padding:20px 16px;margin-top:56px}
+      #gh3d h2{max-width:65%}
+      #gh3d .chibi{right:8px;top:-44px;height:150px}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const title = box.querySelector("h2");
+  title.innerHTML = "My coding<br>activity.";
+
+  const tag = document.createElement("p");
+  tag.className = "tag";
+  tag.textContent = "GitHub activity";
+  title.before(tag);
+
+  const chibi = document.createElement("img");
+  chibi.className = "chibi";
+  chibi.src = "danmarrkk.webp";
+  chibi.alt = "";
+  box.appendChild(chibi);
+
+  const levels = { "#1c1c1c": 0, "#555": 1, "#888": 2, "#bbb": 3, "#f5f5f5": 4 };
+
+  const observer = new MutationObserver(() => {
+    const days = [...wrap.querySelectorAll("svg .day")];
+    if (!days.length) return;
+    observer.disconnect();
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    days.forEach((day, i) => {
+      const cell = document.createElement("div");
+      const top = day.querySelectorAll("polygon")[2].getAttribute("fill");
+      cell.className = "day l" + levels[top];
+      cell.dataset.t = day.dataset.t;
+      cell.title = day.dataset.t;
+      if (i === 0) {
+        const date = day.dataset.t.split(" on ")[1];
+        cell.style.gridRowStart = new Date(date + "T00:00:00Z").getUTCDay() + 1;
+      }
+      grid.appendChild(cell);
+    });
+
+    wrap.replaceChildren(grid);
+    wrap.scrollLeft = wrap.scrollWidth;
+  });
+  observer.observe(wrap, { childList: true });
+})();
