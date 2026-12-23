@@ -10563,3 +10563,20 @@ html body .hero.hx .hr-layer,html body .hero.hx .dx-orbit{display:none!important
 .lc-label{display:block;font:700 11px monospace;letter-spacing:2px}
 .lc-title{display:block;margin:8px 0 6px;font-size:18px}
 .lc-meta{display:block;font:11px monospace;color:#999}
+
+:has(> .lc-card){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+.lc-card{border:0;box-shadow:none;background:#151515;margin:20px 0 0}
+.lc-card .lc-icon{background:#1c1c1c}
+
+@media (min-width:901px){
+  .gh-frame{box-sizing:border-box!important;width:calc(100% - 96px)!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+@media (max-width:700px){
+  .lc-card{gap:10px;padding:14px;align-items:flex-start}
+  .lc-card .lc-icon{width:30px;height:30px}
+  .lc-body{padding-top:4px}
+  .lc-label{font-size:10px}
+  .lc-title{font-size:15px;line-height:1.35}
+  .lc-meta{font-size:10px;line-height:1.6}
+}
