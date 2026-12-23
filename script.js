@@ -6610,7 +6610,8 @@ window.addEventListener('click', function (e) {
     return el;
   };
 
-  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+   fetch("/api/contributions", { cache: "no-store" })
+    .then(r => r.ok ? r : fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`))
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       const days = data.contributions;
