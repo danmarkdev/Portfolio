@@ -10540,3 +10540,18 @@ html body .hero.hx .hr-layer,html body .hero.hx .dx-orbit{display:none!important
     #github .total{min-height:24px}
     #github .graph:empty{min-height:161px}
     @media (max-width:700px){#github .graph:empty{min-height:122px}}
+
+
+#github .overview{margin-top:24px;padding:18px;border:1px solid #777;border-radius:12px;background:linear-gradient(160deg,#181818,#080808 60%);box-shadow:0 1px 0 #999,0 3px 0 #666,0 5px 0 #444,0 7px 0 #333,0 20px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2);text-align:left;color:#ccc;font-size:14px;line-height:1.7}
+#github .orgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#github .orgs a{display:flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #777;border-radius:6px;box-shadow:0 2px 0 #555,0 4px 0 #222;color:#eee;text-decoration:none}
+#github .orgs img{width:20px;height:20px;border-radius:4px}
+#github .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+#github .overview h3{font-size:16px;margin:0 0 8px;color:#fff;text-shadow:0 1px 0 #888,0 2px 0 #444}
+#github .overview p a{color:#fff;text-decoration:underline}
+#github .radar{width:100%;max-width:360px;justify-self:center;border-left:1px solid #333;filter:drop-shadow(0 3px 0 #222)}
+#github .radar text{fill:#8b949e;font-size:11px;text-anchor:middle}
+@media (max-width:700px){
+  #github .cols{grid-template-columns:1fr}
+  #github .radar{border-left:0;border-top:1px solid #333;padding-top:12px}
+}
