@@ -10555,3 +10555,11 @@ html body .hero.hx .hr-layer,html body .hero.hx .dx-orbit{display:none!important
   #github .cols{grid-template-columns:1fr}
   #github .radar{border-left:0;border-top:1px solid #333;padding-top:12px}
 }
+
+.lc-card{display:flex;gap:14px;align-items:flex-start;margin:24px 0 10px;padding:18px;text-align:left;color:#fff;background:#0d0d0d;border:1px solid #888;border-radius:12px;box-shadow:0 4px 0 #666,0 8px 0 #2a2a2a;transition:transform .15s}
+.lc-card:hover{transform:translateY(-3px)}
+.lc-icon{display:flex;flex:none;align-items:center;justify-content:center;width:34px;height:34px;color:#fff;background:#151515;border:1px solid #666}
+.lc-body{flex:1;min-width:0;padding-top:6px;overflow-wrap:anywhere}
+.lc-label{display:block;font:700 11px monospace;letter-spacing:2px}
+.lc-title{display:block;margin:8px 0 6px;font-size:18px}
+.lc-meta{display:block;font:11px monospace;color:#999}
