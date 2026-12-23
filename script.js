@@ -6628,3 +6628,16 @@ window.addEventListener('click', function (e) {
     watch.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+(() => {
+  const move = () => {
+    const card = document.querySelector(".gh-side");
+    if (!card) return false;
+    card.before(...card.querySelectorAll(".gh-head"));
+    return true;
+  };
+  if (!move()) {
+    const watch = new MutationObserver(() => move() && watch.disconnect());
+    watch.observe(document.body, { childList: true, subtree: true, attributes: true });
+  }
+})();
