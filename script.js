@@ -6395,3 +6395,62 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const box = document.getElementById("gh3d");
+  if (!box) return;
+  const wrap = box.querySelector(".wrap");
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #gh3d .grid{grid-template-rows:repeat(8,auto)}
+    #gh3d .month{grid-row:1;width:0;min-width:100%;white-space:nowrap;color:#aaa;font-size:12px;line-height:18px}
+    #gh3d .month.end{direction:rtl}
+    @media (max-width:700px){#gh3d .month{font-size:10px}}
+  `;
+  document.head.appendChild(style);
+
+  const addMonths = () => {
+    const grid = wrap.querySelector(".grid");
+    if (!grid || grid.querySelector(".month")) return false;
+    const cells = [...grid.querySelectorAll(".day")];
+    if (!cells.length) return false;
+
+    const dateOf = cell => new Date(cell.dataset.t.split(" on ")[1] + "T00:00:00Z");
+    const offset = dateOf(cells[0]).getUTCDay();
+    const labels = [];
+    let previous = -1;
+
+    cells.forEach((cell, i) => {
+      const column = Math.floor((i + offset) / 7) + 1;
+      const row = (i + offset) % 7 + 2;
+      cell.style.gridColumnStart = column;
+      cell.style.gridRowStart = row;
+      if (row !== 2 && i !== 0) return;
+      const date = dateOf(cell);
+      if (date.getUTCMonth() === previous) return;
+      previous = date.getUTCMonth();
+      const name = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+      const last = labels[labels.length - 1];
+      if (last && column - last.column < 3) labels.pop();
+      labels.push({ column, name });
+    });
+
+    const total = Math.ceil((cells.length + offset) / 7);
+    labels.forEach(({ column, name }) => {
+      const label = document.createElement("span");
+      label.className = column > total - 2 ? "month end" : "month";
+      label.textContent = name;
+      label.style.gridColumnStart = column;
+      grid.appendChild(label);
+    });
+    wrap.scrollLeft = wrap.scrollWidth;
+    return true;
+  };
+
+  if (addMonths()) return;
+  const observer = new MutationObserver(() => {
+    if (addMonths()) observer.disconnect();
+  });
+  observer.observe(wrap, { childList: true });
+})();
