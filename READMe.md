@@ -18,23 +18,11 @@ Live: https://drosalejos.vercel.app
 
 | Purpose | Tool |
 |---|---|
-| Structure, style, and logic | HTML, CSS, vanilla JavaScript |
+| Structure, style, and logic | HTML, CSS, vanilla js |
 | 3D visuals | Three.js |
 | Feedback board | Supabase |
 | Contact form | Google Apps Script |
-| Hosting | Vercel |
-
-No framework and no build step.
-
-## Try It Locally
-
-```bash
-git clone https://github.com/danmarkdev/Portfolio.git
-cd Portfolio
-python -m http.server 8000
-```
-
-Then open http://localhost:8000 in your browser.
+| Hosting | Vercel | Github
 
 ## Project Layout
 
