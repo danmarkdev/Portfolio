@@ -6994,3 +6994,24 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const box = document.getElementById("ghx");
+  if (!box || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+    #ghx.pop-wait{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(60px)}
+  `;
+  document.head.appendChild(style);
+  box.classList.add("pop-wait");
+
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    box.classList.remove("pop-wait");
+    observer.disconnect();
+  }, { threshold: 0.15 });
+  observer.observe(box);
+})();
