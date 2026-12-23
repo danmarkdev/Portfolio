@@ -25,7 +25,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
   </tr>
   <tr>
     <td align="center">Structure, style, and logic</td>
-    <td align="center">HTML, CSS, vanilla js</td>
+    <td align="center">HTML, CSS, Vanilla js</td>
   </tr>
   <tr>
     <td align="center">3D visuals</td>
