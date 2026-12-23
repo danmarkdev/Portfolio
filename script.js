@@ -6541,3 +6541,112 @@ window.addEventListener('click', function (e) {
   });
   observer.observe(wrap, { childList: true });
 })();
+
+(() => {
+  const USER = "danmarkdev";
+  const old = document.getElementById("gh3d");
+  const projects = document.getElementById("projects");
+  if (!old && !projects) return;
+
+  const box = document.createElement("section");
+  box.id = "ghx";
+  box.innerHTML = `
+    <p class="tag">GitHub activity</p>
+    <h2>My coding activity.</h2>
+    <p class="info">Loading…</p>
+    <div class="panel">
+      <div class="scroll"><div class="graph"></div></div>
+      <div class="legend">Less<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</div>
+    </div>`;
+
+  if (old) old.replaceWith(box);
+  else projects.before(box);
+
+  document.querySelectorAll('a[href="#gh3d"]').forEach(a => {
+    a.setAttribute("href", "#ghx");
+    a.addEventListener("click", () => closeMenu());
+  });
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx{width:calc(100% - 32px);max-width:1000px;margin:64px auto;text-align:center;scroll-margin-top:80px}
+    #ghx .tag{color:#fff;font:700 12px monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+    #ghx h2{color:#fff;font-size:36px;line-height:1.2}
+    #ghx .info{margin:10px 0 20px;color:#aaa;font-size:15px}
+    #ghx .panel{padding:16px;border:1px solid #30363d;border-radius:6px;background:#0d0d0d}
+    #ghx .scroll{overflow-x:auto;padding-bottom:4px}
+    #ghx .graph{display:grid;grid-template-columns:30px repeat(var(--weeks,53),minmax(10px,1fr));gap:3px;min-width:720px}
+    #ghx .m,#ghx .w{color:#c9d1d9;font-size:11px;text-align:left;white-space:nowrap}
+    #ghx .m{grid-row:1;width:0;line-height:16px}
+    #ghx .w{grid-column:1;height:0;min-height:100%;line-height:0;align-self:center;display:flex;align-items:center}
+    #ghx i{display:block;aspect-ratio:1;border-radius:2px;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+    #ghx i.l1{background:#484848}
+    #ghx i.l2{background:#777}
+    #ghx i.l3{background:#b0b0b0}
+    #ghx i.l4{background:#fff}
+    #ghx .graph i:hover{outline:1px solid #fff}
+    #ghx .legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:10px;color:#999;font-size:11px}
+    #ghx .legend i{width:11px}
+    @media (max-width:700px){
+      #ghx{margin:32px auto}
+      #ghx h2{font-size:26px}
+      #ghx .info{font-size:13px}
+      #ghx .panel{padding:12px}
+    }
+  `;
+  document.head.appendChild(style);
+
+  const info = box.querySelector(".info");
+  const graph = box.querySelector(".graph");
+  const scroll = box.querySelector(".scroll");
+
+  const add = (tag, cls, column, row, text) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.style.gridColumn = column;
+    el.style.gridRow = row;
+    if (text) el.textContent = text;
+    graph.appendChild(el);
+    return el;
+  };
+
+  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      const days = data.contributions;
+      const dateOf = day => new Date(day.date + "T00:00:00Z");
+      const offset = dateOf(days[0]).getUTCDay();
+      const weeks = Math.ceil((days.length + offset) / 7);
+      const summary = `${data.total.lastYear.toLocaleString()} contributions in the last year. Hover or tap a day.`;
+      const labels = [];
+      let previous = -1;
+
+      graph.style.setProperty("--weeks", weeks);
+      ["Mon", "Wed", "Fri"].forEach((name, i) => add("span", "w", 1, i * 2 + 3, name));
+
+      days.forEach((day, i) => {
+        const week = Math.floor((i + offset) / 7);
+        const weekday = (i + offset) % 7;
+        const text = `${day.count} contributions on ${day.date}`;
+        const cell = add("i", "l" + day.level, week + 2, weekday + 2);
+        cell.title = text;
+        cell.addEventListener("click", () => { info.textContent = text; });
+
+        const month = dateOf(day).getUTCMonth();
+        if ((weekday === 0 || i === 0) && month !== previous) {
+          previous = month;
+          const last = labels[labels.length - 1];
+          if (last && week - last.week < 3) labels.pop();
+          labels.push({ week, name: dateOf(day).toLocaleString("en-US", { month: "short", timeZone: "UTC" }) });
+        }
+      });
+
+      labels
+        .filter(label => label.week < weeks - 2)
+        .forEach(label => add("span", "m", label.week + 2, 1, label.name));
+
+      info.textContent = summary;
+      scroll.scrollLeft = scroll.scrollWidth;
+    })
+    .catch(() => { info.textContent = "Couldn't load contributions right now."; });
+})();
