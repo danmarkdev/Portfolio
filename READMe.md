@@ -7,6 +7,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 ## Features
 
 - [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
+- [**GitHub activity:**](https://drosalejos.vercel.app/#github) my contribution graph, where you can click a day to see its contribution count.
 - [**Selected works:**](https://drosalejos.vercel.app) projects I've built, with short descriptions and links.
 - [**Tech stacks:**](https://drosalejos.vercel.app) the languages, frameworks, databases, and tools I use.
 - [**Journey:**](https://drosalejos.vercel.app) education, awards, and community milestones.
@@ -57,6 +58,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 .
 ├── index.html          Main portfolio page
 ├── contact.html        Contact page
+├── head.js             Runs before the page shows: welcome screen check and scroll restore
 ├── style.css           All styling
 ├── script.js           All interactions
 ├── chibi.mp4           Animated chibi
