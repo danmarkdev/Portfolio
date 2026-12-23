@@ -28,8 +28,8 @@ Live: https://drosalejos.vercel.app
 
 ```text
 .
-├── index.html          Main page
-├── contact.html        Contact page
+├── index.html          Main Portfolio page
+├── contact.html        Contact Portfolio page
 ├── style.css           All styling
 ├── script.js           All interactions
 ├── chibi.mp4           Animated chibi
