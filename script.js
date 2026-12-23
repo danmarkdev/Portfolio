@@ -6650,3 +6650,26 @@ window.addEventListener('click', function (e) {
     })
     .catch(() => { info.textContent = "Couldn't load contributions right now."; });
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx{max-width:1100px;padding:28px 22px;background:#0b0b0b;border:1px solid #262626}
+    #ghx .panel{padding:0;border:0;background:transparent}
+    #ghx .m,#ghx .w{display:none}
+    #ghx .graph{grid-template-columns:0 repeat(var(--weeks,53),minmax(11px,1fr));gap:6px;min-width:900px;margin:-6px 0 0 -6px;padding:2px}
+    #ghx .scroll{padding:0 0 6px 6px}
+    #ghx i{border-radius:0;background:#1a1a1a;border:1px solid #2e2e2e;box-shadow:none}
+    #ghx i.l1{background:#444}
+    #ghx i.l2{background:#777}
+    #ghx i.l3{background:#aaa}
+    #ghx i.l4{background:#fff}
+    #ghx .legend{justify-content:center;gap:6px;margin-top:16px;font-size:12px}
+    #ghx .legend i{width:12px}
+    @media (max-width:700px){
+      #ghx{padding:20px 12px}
+      #ghx .panel{padding:0}
+    }
+  `;
+  document.head.appendChild(style);
+})();
