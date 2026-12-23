@@ -6255,26 +6255,6 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 
-    if (link.textContent.trim() !== "Home") return;
-    const li = link.closest("li");
-    const item = (li || link).cloneNode(true);
-    const a = li ? item.querySelector("a") : item;
-    a.setAttribute("href", "#gh3d");
-    a.removeAttribute("aria-current");
-    a.classList.remove("active");
-    const icon = a.querySelector("svg, i");
-    const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      if (walker.currentNode.textContent.trim() === "Home") walker.currentNode.textContent = "GitHub";
-    }
-    if (icon) {
-      const mark = document.createElement("span");
-      mark.textContent = "</>";
-      icon.replaceWith(mark);
-    }
-    (li || link).after(item);
-  });
-
   const wrap = box.querySelector(".wrap");
   new MutationObserver((_, observer) => {
     wrap.scrollLeft = wrap.scrollWidth;
