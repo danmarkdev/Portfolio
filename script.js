@@ -6961,3 +6961,15 @@ window.addEventListener('click', function (e) {
   `;
   document.head.appendChild(style);
 })();
+
+(() => {
+  const title = document.querySelector("#ghx h2");
+  if (!title) return;
+  title.innerHTML = 'My coding <br class="brk">activity';
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx .graph i:hover,#ghx .graph i.sel{outline:0}
+  `;
+  document.head.appendChild(style);
+})();
