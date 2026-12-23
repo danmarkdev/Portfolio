@@ -6912,3 +6912,17 @@ window.addEventListener('click', function (e) {
   window.addEventListener("scroll", close, { passive: true });
   box.querySelector(".scroll").addEventListener("scroll", close, { passive: true });
 })();
+
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    #ghx .scroll{padding:12px 12px 12px 18px}
+    @media (max-width:700px){
+      #ghx{text-align:center}
+      #ghx .tag,#ghx h2{text-align:center;margin-left:auto;margin-right:auto}
+      #ghx h2{font-size:clamp(20px,6.4vw,26px);white-space:nowrap}
+      #ghx .brk{display:none}
+    }
+  `;
+  document.head.appendChild(style);
+})();
