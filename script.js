@@ -3588,6 +3588,105 @@ function adjustAllTechTips() {
 })();
 
 ;(function () {
+  var portrait = document.querySelector('.hero.hx .photo-wrap .portrait-img');
+  if (!portrait) return;
+
+  var source = portrait.dataset.src || portrait.getAttribute('src');
+  var mobile = window.matchMedia('(max-width: 760px)').matches;
+  if (!mobile || !source) {
+    if (source) portrait.src = source;
+    return;
+  }
+
+  var canvas = document.createElement('canvas');
+  canvas.className = portrait.className;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', portrait.alt || 'Danmark typing on a laptop');
+  canvas.width = 320;
+  canvas.height = 456;
+  portrait.replaceWith(canvas);
+
+  var video = document.createElement('video');
+  video.src = 'chibi.mp4';
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.setAttribute('aria-hidden', 'true');
+
+  var context = canvas.getContext('2d', { willReadFrequently: true });
+  var matte = document.createElement('canvas');
+  matte.width = canvas.width;
+  matte.height = canvas.height;
+  var matteContext = matte.getContext('2d', { willReadFrequently: true });
+  var active = false;
+  var inView = false;
+  var framePending = false;
+  var lastDraw = 0;
+
+  function drawFrame(now) {
+    framePending = false;
+    if (!active || document.hidden || video.readyState < 2) return;
+    if (now - lastDraw < 42) {
+      scheduleFrame();
+      return;
+    }
+    lastDraw = now;
+    var sourceWidth = video.videoWidth;
+    var sourceHeight = video.videoHeight;
+    var halfHeight = sourceHeight / 2;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    matteContext.clearRect(0, 0, matte.width, matte.height);
+    context.drawImage(video, 0, 0, sourceWidth, halfHeight, 0, 0, canvas.width, canvas.height);
+    matteContext.drawImage(video, 0, halfHeight, sourceWidth, halfHeight, 0, 0, matte.width, matte.height);
+
+    var pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+    var mask = matteContext.getImageData(0, 0, matte.width, matte.height).data;
+    for (var i = 0; i < pixels.data.length; i += 4) {
+      pixels.data[i + 3] = (mask[i] * 54 + mask[i + 1] * 183 + mask[i + 2] * 19) >> 8;
+    }
+    context.putImageData(pixels, 0, 0);
+    scheduleFrame();
+  }
+
+  function scheduleFrame() {
+    if (framePending || !active || document.hidden) return;
+    framePending = true;
+    if (video.requestVideoFrameCallback) {
+      video.requestVideoFrameCallback(function () { drawFrame(performance.now()); });
+    } else {
+      requestAnimationFrame(drawFrame);
+    }
+  }
+
+  function updatePlayback(shouldPlay) {
+    active = shouldPlay;
+    if (active) {
+      video.play().then(scheduleFrame).catch(function () {
+        canvas.replaceWith(portrait);
+        portrait.src = source;
+      });
+    } else {
+      video.pause();
+      framePending = false;
+    }
+  }
+
+  video.addEventListener('loadeddata', scheduleFrame, { once: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[entries.length - 1].isIntersecting;
+      updatePlayback(inView && !document.hidden);
+    }, { rootMargin: '80px' }).observe(canvas);
+  } else {
+    updatePlayback(true);
+  }
+  document.addEventListener('visibilitychange', function () {
+    updatePlayback(inView && !document.hidden);
+  });
+})();
+
+;(function () {
   var wrap = document.querySelector('.hero.hx .photo-wrap');
   var img = wrap && wrap.querySelector('.portrait-img');
   if (!img) return;
@@ -4503,7 +4602,11 @@ window.addEventListener('click', function (e) {
         .forEach(label => add("span", "m", label.week + 2, 1, label.name));
 
       info.textContent = summary;
-      scroll.scrollLeft = 0;
+      requestAnimationFrame(() => {
+        scroll.scrollLeft = window.matchMedia("(max-width: 760px)").matches
+          ? scroll.scrollWidth
+          : 0;
+      });
     })
     .catch(() => { info.textContent = "Couldn't load contributions right now."; });
 })();
