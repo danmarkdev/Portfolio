@@ -686,8 +686,9 @@ function adjustAllTechTips() {
     var text = [];
     if (title) text.push(title.textContent.trim());
     if (source) text.push(source.textContent.trim());
-    var nextSrc = thumb.currentSrc || thumb.src;
+    var nextSrc = thumb.dataset.fullSrc || thumb.currentSrc || thumb.src;
     clearTimeout(clearT);
+    overlay.classList.remove('zoomed');
     img.style.transition = 'none';
     img.style.opacity = '0';
     img.onload = function () {
@@ -702,6 +703,10 @@ function adjustAllTechTips() {
     img.alt = title ? title.textContent.trim() : 'Certificate';
     cap.textContent = text.join(' - ');
     img.src = nextSrc;
+    img.setAttribute('role', 'button');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('aria-label', 'Tap to zoom certificate');
+    img.style.cursor = 'zoom-in';
     if (img.complete && img.naturalWidth > 0) {
       img.style.transition = 'opacity .2s ease';
       img.style.opacity = '1';
@@ -748,6 +753,23 @@ function adjustAllTechTips() {
   });
 
   closeBtn.addEventListener('click', closeViewer);
+
+  function toggleCertificateZoom() {
+    if (!overlay.classList.contains('open')) return;
+    var zoomed = overlay.classList.toggle('zoomed');
+    img.setAttribute('aria-label', zoomed ? 'Certificate zoomed in. Tap to fit.' : 'Tap to zoom certificate');
+    img.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+  }
+  img.addEventListener('click', function (event) {
+    event.stopPropagation();
+    toggleCertificateZoom();
+  });
+  img.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleCertificateZoom();
+    }
+  });
 
   overlay.addEventListener('click', function (e) {
     if (e.target === overlay || e.target.classList.contains('cert-viewer-figure')) closeViewer();
@@ -3602,8 +3624,8 @@ function adjustAllTechTips() {
   canvas.className = portrait.className;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', portrait.alt || 'Danmark typing on a laptop');
-  canvas.width = 320;
-  canvas.height = 456;
+  canvas.width = 528;
+  canvas.height = 752;
   portrait.replaceWith(canvas);
 
   var video = document.createElement('video');
@@ -3614,15 +3636,55 @@ function adjustAllTechTips() {
   video.preload = 'metadata';
   video.setAttribute('aria-hidden', 'true');
 
-  var context = canvas.getContext('2d', { willReadFrequently: true });
-  var matte = document.createElement('canvas');
-  matte.width = canvas.width;
-  matte.height = canvas.height;
-  var matteContext = matte.getContext('2d', { willReadFrequently: true });
+  var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) {
+    canvas.replaceWith(portrait);
+    portrait.src = source;
+    return;
+  }
+
   var active = false;
   var inView = false;
   var framePending = false;
   var lastDraw = 0;
+  var vertexSource = 'attribute vec2 a_position; varying vec2 v_uv; void main(){v_uv=(a_position+1.0)*0.5;gl_Position=vec4(a_position,0.0,1.0);}';
+  var fragmentSource = 'precision mediump float; uniform sampler2D u_video; varying vec2 v_uv; void main(){vec4 color=texture2D(u_video,vec2(v_uv.x,0.5+v_uv.y*0.5));vec3 matte=texture2D(u_video,vec2(v_uv.x,v_uv.y*0.5)).rgb;color.a=dot(matte,vec3(0.2126,0.7152,0.0722));gl_FragColor=color;}';
+  function compileShader(type, sourceText) {
+    var shader = gl.createShader(type);
+    gl.shaderSource(shader, sourceText);
+    gl.compileShader(shader);
+    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+  }
+  var vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+  var fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+  var program = gl.createProgram();
+  if (vertexShader && fragmentShader) {
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+  }
+  if (!vertexShader || !fragmentShader || !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    canvas.replaceWith(portrait);
+    portrait.src = source;
+    return;
+  }
+
+  gl.useProgram(program);
+  var position = gl.getAttribLocation(program, 'a_position');
+  var buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  var texture = gl.createTexture();
+  var textureReady = false;
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.uniform1i(gl.getUniformLocation(program, 'u_video'), 0);
 
   function drawFrame(now) {
     framePending = false;
@@ -3632,20 +3694,15 @@ function adjustAllTechTips() {
       return;
     }
     lastDraw = now;
-    var sourceWidth = video.videoWidth;
-    var sourceHeight = video.videoHeight;
-    var halfHeight = sourceHeight / 2;
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    matteContext.clearRect(0, 0, matte.width, matte.height);
-    context.drawImage(video, 0, 0, sourceWidth, halfHeight, 0, 0, canvas.width, canvas.height);
-    matteContext.drawImage(video, 0, halfHeight, sourceWidth, halfHeight, 0, 0, matte.width, matte.height);
-
-    var pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-    var mask = matteContext.getImageData(0, 0, matte.width, matte.height).data;
-    for (var i = 0; i < pixels.data.length; i += 4) {
-      pixels.data[i + 3] = (mask[i] * 54 + mask[i + 1] * 183 + mask[i + 2] * 19) >> 8;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    if (textureReady) {
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, video);
+    } else {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      textureReady = true;
     }
-    context.putImageData(pixels, 0, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     scheduleFrame();
   }
 
@@ -4104,7 +4161,7 @@ function adjustAllTechTips() {
 
   var root = make('div', 'zx');
   root.appendChild(make('h2', '', 'Programming Certifications'));
-  root.appendChild(make('p', '', 'Drag or swipe to explore. Click a certificate to view it.'));
+  root.appendChild(make('p', '', 'Swipe to explore. Tap a certificate to view it, then tap the image to zoom.'));
   section.appendChild(root);
 
   var half = Math.ceil(items.length / 2);
@@ -4123,7 +4180,7 @@ function adjustAllTechTips() {
       var inner = make('span', 'zx-in');
       var frame = make('span', 'zx-frame');
       var img = make('img');
-      img.loading = 'lazy';
+      img.loading = 'eager';
       img.decoding = 'async';
       img.src = item.querySelector('img').getAttribute('src');
       img.alt = '';
@@ -4209,7 +4266,7 @@ function adjustAllTechTips() {
           var t = Math.max(-1.4, Math.min(1.4, x / (width / 2 || 1)));
           card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + (60 - t * t * 190).toFixed(1) + 'px) rotateY(' + (-t * 32).toFixed(1) + 'deg)';
           card.style.zIndex = Math.round(100 - Math.abs(t) * 50);
-          card.style.opacity = Math.max(0, 1 - Math.abs(t) * 0.45).toFixed(2);
+          card.style.opacity = '1';
         });
       }
     };
@@ -4296,6 +4353,7 @@ function adjustAllTechTips() {
       if (cutContext) {
         cutContext.drawImage(canvas, left, top, cut.width, cut.height, 0, 0, cut.width, cut.height);
         var url = cut.toDataURL('image/png');
+        original.dataset.fullSrc = src;
         original.src = url;
         Array.prototype.forEach.call(document.querySelectorAll('.zx-frame img'), function (img) {
           if (img.getAttribute('src') === src) img.src = url;
