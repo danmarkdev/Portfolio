@@ -3648,7 +3648,7 @@ function adjustAllTechTips() {
   var framePending = false;
   var lastDraw = 0;
   var vertexSource = 'attribute vec2 a_position; varying vec2 v_uv; void main(){v_uv=(a_position+1.0)*0.5;gl_Position=vec4(a_position,0.0,1.0);}';
-  var fragmentSource = 'precision mediump float; uniform sampler2D u_video; varying vec2 v_uv; void main(){vec4 color=texture2D(u_video,vec2(v_uv.x,0.5+v_uv.y*0.5));vec3 matte=texture2D(u_video,vec2(v_uv.x,v_uv.y*0.5)).rgb;color.a=dot(matte,vec3(0.2126,0.7152,0.0722));gl_FragColor=color;}';
+  var fragmentSource = 'precision mediump float; uniform sampler2D u_video; varying vec2 v_uv; void main(){vec4 color=texture2D(u_video,vec2(v_uv.x,0.5+v_uv.y*0.5));vec3 matte=texture2D(u_video,vec2(v_uv.x,v_uv.y*0.5)).rgb;float matteLevel=dot(matte,vec3(0.2126,0.7152,0.0722));color.a=smoothstep(0.22,0.82,matteLevel);gl_FragColor=color;}';
   function compileShader(type, sourceText) {
     var shader = gl.createShader(type);
     gl.shaderSource(shader, sourceText);
