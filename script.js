@@ -3612,11 +3612,23 @@ function adjustAllTechTips() {
 ;(function () {
   var portrait = document.querySelector('.hero.hx .photo-wrap .portrait-img');
   if (!portrait) return;
-  var source = portrait.dataset.src || portrait.getAttribute('src');
-  if (!source) return;
-  portrait.src = source;
+  var desktopSource = portrait.dataset.src || portrait.getAttribute('src');
+  var mobileSource = portrait.dataset.mobileSrc;
+  if (!desktopSource) return;
   portrait.decoding = 'async';
   portrait.fetchPriority = 'high';
+
+  var mobileQuery = window.matchMedia('(max-width: 960px)');
+  function selectPortraitSource() {
+    var source = mobileQuery.matches && mobileSource ? mobileSource : desktopSource;
+    if (portrait.dataset.activeSource === source) return;
+    portrait.dataset.activeSource = source;
+    portrait.src = source;
+  }
+
+  selectPortraitSource();
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', selectPortraitSource);
+  else if (mobileQuery.addListener) mobileQuery.addListener(selectPortraitSource);
 })();
 
 ;(function () {
