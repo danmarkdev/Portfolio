@@ -2,7 +2,8 @@
 <html lang="en" class="portfolio-boot-pending"> 
 <head>
   <meta charset="UTF-8"/>
-  <script src="head.js"></script>
+  <script>try{var n=performance.getEntriesByType('navigation')[0],c=new URLSearchParams(location.search).get('return')==='contact'||/\/contact(\.html)?([?#]|$)/.test(document.referrer),k='danmarkPortfolioEnteredSession';if(c)sessionStorage.setItem(k,'1');if(c||(n&&n.type!=='navigate'&&sessionStorage.getItem(k)==='1'))document.documentElement.classList.add('portfolio-entered')}catch(e){}</script>
+  <style>html.portfolio-entered #welcomeScreen{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <meta name="theme-color" content="#000000"/>
   <meta name="description" content="Portfolio of Danmark Rosalejos, a Computer Programming student with 3 years of experience in full-stack web development, deployment and AI-powered systems."/>
@@ -17,9 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=219"/>
-  <script src="script.js?v=162" defer></script>
-  <script src="head.js"></script>
+  <link rel="stylesheet" href="style.css?v=265"/>
+  <script src="script.js?v=184" defer></script>
 </head>
 <body class="welcome-open">
 
@@ -112,10 +112,7 @@
 <section id="home" class="hero hx">
   <div class="hx-bg" id="photoStage">
     <div class="photo-wrap">
-      <picture style="display:contents">
-        <source media="(max-width: 960px)" srcset="danmarrkk.webp" type="image/webp"/>
-        <img class="portrait-img anime-portrait" src="danmarrkk.webp" alt="Danmark chibi portrait" decoding="async" fetchpriority="high" draggable="false"/>
-      </picture>
+      <img class="portrait-img anime-portrait" src="danmarrkk.webp" alt="Danmark typing on a laptop" decoding="async" fetchpriority="high" draggable="false"/>
     </div>
   </div>
   <div class="hx-shade"></div>
@@ -134,7 +131,7 @@
     </h1>
     <p class="hx-bio">Computer Programming student at Technological University of the Philippines with 3 years of experience in website development, web app development and AI systems.</p>
     <div class="hero-actions">
-      <a href="contact.html" class="btn-primary btn-email">
+      <a href="contact.html?return=contact" class="btn-primary btn-email">
         Email Me
         <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
       </a>
@@ -431,20 +428,20 @@
       <span class="cert-count">14 <small>certificates</small></span>
     </div>
     <div class="cert-grid reveal">
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/java hackerank.png" alt="Java Certificate"/></div><div class="cert-info"><h4>JAVA Certificate</h4><p>HackerRank</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Javascript basic hackerrank.png" alt="JavaScript Basic Certificate"/></div><div class="cert-info"><h4>JS Basic</h4><p>HackerRank</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Javascript intermediate hackerrank.png" alt="JavaScript Intermediate Certificate"/></div><div class="cert-info"><h4>JS Intermediate</h4><p>HackerRank</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/web development simplilearn.jpg" alt="Web Development for Beginners Certificate"/></div><div class="cert-info"><h4>Web Development</h4><p>Simplilearn</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/JavaScript simplilearn.jpg" alt="JavaScript for Beginners Certificate"/></div><div class="cert-info"><h4>JS Certificate</h4><p>Simplilearn</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/CSS fundamentals simplilearn.jpg" alt="Introduction to CSS Certificate"/></div><div class="cert-info"><h4>CSS Fundamentals</h4><p>Simplilearn</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/html fundamentals simplilearn.jpg" alt="Introduction to HTML Certificate"/></div><div class="cert-info"><h4>HTML Fundamentals</h4><p>Simplilearn</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Legacy responsive web design freecodecamp.png" alt="FreeCodeCamp Legacy Responsive Web Design Certificate"/></div><div class="cert-info"><h4>Legacy Responsive Web Design</h4><p>FreeCodeCamp</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Legacy JavaScript freecodecamp.png" alt="FreeCodeCamp JavaScript Algorithms Certificate"/></div><div class="cert-info"><h4>JS Algorithms &amp; Data Structures</h4><p>FreeCodeCamp</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/responsive web design freecodecamp.png" alt="FreeCodeCamp Responsive Web Design Certificate"/></div><div class="cert-info"><h4>Responsive Web Design</h4><p>FreeCodeCamp</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Software Engineer.png" alt="Certified as Software Engineer"/></div><div class="cert-info"><h4>Certified Software Engineer</h4><p>HackerRank</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/css basic hackerrank.png" alt="CSS Certificate"/></div><div class="cert-info"><h4>CSS Basic</h4><p>HackerRank</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Build Website Cognitive AI Class.png" alt="Cognitive Class Certificate"/></div><div class="cert-info"><h4>Build Website</h4><p>Cognitive Class</p></div></div>
-      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Techtalk.jpg" alt="TechTalks Speaker Certificate"/></div><div class="cert-info"><h4>TechTalks Speaker</h4><p>STI College Bacoor</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/java hackerank.png" alt="Java Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>JAVA Certificate</h4><p>HackerRank</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Javascript basic hackerrank.png" alt="JavaScript Basic Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>JS Basic</h4><p>HackerRank</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Javascript intermediate hackerrank.png" alt="JavaScript Intermediate Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>JS Intermediate</h4><p>HackerRank</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/web development simplilearn.jpg" alt="Web Development for Beginners Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>Web Development</h4><p>Simplilearn</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/JavaScript simplilearn.jpg" alt="JavaScript for Beginners Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>JS Certificate</h4><p>Simplilearn</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/CSS fundamentals simplilearn.jpg" alt="Introduction to CSS Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>CSS Fundamentals</h4><p>Simplilearn</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/html fundamentals simplilearn.jpg" alt="Introduction to HTML Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>HTML Fundamentals</h4><p>Simplilearn</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Legacy responsive web design freecodecamp.png" alt="FreeCodeCamp Legacy Responsive Web Design Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>Legacy Responsive Web Design</h4><p>FreeCodeCamp</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Legacy JavaScript freecodecamp.png" alt="FreeCodeCamp JavaScript Algorithms Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>JS Algorithms &amp; Data Structures</h4><p>FreeCodeCamp</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/responsive web design freecodecamp.png" alt="FreeCodeCamp Responsive Web Design Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>Responsive Web Design</h4><p>FreeCodeCamp</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Software Engineer.png" alt="Certified as Software Engineer" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>Certified Software Engineer</h4><p>HackerRank</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/css basic hackerrank.png" alt="CSS Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>CSS Basic</h4><p>HackerRank</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Build Website Cognitive AI Class.png" alt="Cognitive Class Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>Build Website</h4><p>Cognitive Class</p></div></div>
+      <div class="cert-item"><div class="cert-img-wrap"><img src="Certificates/Techtalk.jpg" alt="TechTalks Speaker Certificate" loading="lazy" decoding="async"/></div><div class="cert-info"><h4>TechTalks Speaker</h4><p>STI College Bacoor</p></div></div>
     </div>
   </div>
 </section>
