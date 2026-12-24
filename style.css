@@ -8325,3 +8325,11 @@ html body #certificates .cert-viewer.zoomed .cert-viewer-img {
     width: min(150vw, 1600px) !important;
   }
 }
+
+
+@media (max-width: 960px) {
+  html body section#home.hero.hx .hx-bg .photo-wrap .portrait-img.anime-portrait {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+}
