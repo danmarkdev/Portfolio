@@ -8271,3 +8271,57 @@ html body #github .github-card .legend {
     object-position: center bottom !important;
   }
 }
+
+
+@media (max-width: 960px) {
+  html body section#home.hero.hx .hx-bg .photo-wrap canvas.portrait-img.anime-portrait {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+
+  html body #certificates .zx-card:hover .zx-in,
+  html body #certificates .zx-card:focus-visible .zx-in,
+  html body #certificates .zx-card:active .zx-in {
+    transform: none !important;
+    border-color: rgba(255,255,255,.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 5px 0 #292a30, 0 14px 24px -16px rgba(0,0,0,.95) !important;
+  }
+
+  html body #certificates .cert-viewer-img {
+    max-width: 96vw !important;
+    max-height: calc(100svh - 8rem) !important;
+    image-rendering: auto !important;
+  }
+}
+
+html body #certificates .cert-viewer-img {
+  image-rendering: auto !important;
+}
+
+
+html body #certificates .cert-viewer.zoomed {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  overflow: auto !important;
+  padding: 5rem .75rem 2rem !important;
+}
+
+html body #certificates .cert-viewer.zoomed .cert-viewer-figure {
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+html body #certificates .cert-viewer.zoomed .cert-viewer-img {
+  width: min(180vw, 1600px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+@media (min-width: 961px) {
+  html body #certificates .cert-viewer.zoomed .cert-viewer-img {
+    width: min(150vw, 1600px) !important;
+  }
+}
