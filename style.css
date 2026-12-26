@@ -8333,3 +8333,36 @@ html body #certificates .cert-viewer.zoomed .cert-viewer-img {
     mix-blend-mode: normal !important;
   }
 }
+
+@media (min-width: 961px) {
+  html body #github .github-card .scroll {
+    padding: 12px 2px 12px 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  html body #github .github-card .graph {
+    width: 100% !important;
+    grid-template-columns: 0 repeat(var(--weeks, 53), minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    margin-left: -3px !important;
+    padding: 0 !important;
+  }
+
+  html body #github .github-card .graph > i {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    aspect-ratio: 1 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  html body #github .github-card .scroll {
+    padding-right: 12px !important;
+  }
+
+  html body #github .github-card .graph {
+    margin-right: 0 !important;
+    padding-right: 2px !important;
+  }
+}
