@@ -4947,3 +4947,21 @@ window.addEventListener('click', function (e) {
     new ResizeObserver(() => window.dispatchEvent(new Event("scroll"))).observe(box);
   }
 })();
+
+(() => {
+  const scroll = document.querySelector("#github .scroll");
+  const graph = document.querySelector("#github .graph");
+  if (!scroll || !graph) return;
+
+  const showLatest = () => {
+    if (!window.matchMedia("(max-width: 960px)").matches || !graph.children.length) return false;
+    requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
+    return true;
+  };
+
+  if (showLatest()) return;
+  const observer = new MutationObserver(() => {
+    if (showLatest()) observer.disconnect();
+  });
+  observer.observe(graph, { childList: true });
+})();
