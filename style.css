@@ -8372,3 +8372,7 @@ html body #certificates .cert-viewer.zoomed .cert-viewer-img {
     filter: none !important;
   }
 }
+
+html body #header#header .hamburger.open span:nth-child(2) {
+  display: none !important;
+}
