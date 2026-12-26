@@ -8376,3 +8376,8 @@ html body #certificates .cert-viewer.zoomed .cert-viewer-img {
 html body #header#header .hamburger.open span:nth-child(2) {
   display: none !important;
 }
+
+html body.contact-page .mobile-nav:not(.open) a {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
