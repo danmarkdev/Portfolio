@@ -8366,3 +8366,9 @@ html body #certificates .cert-viewer.zoomed .cert-viewer-img {
     padding-right: 2px !important;
   }
 }
+
+@media (max-width: 960px) {
+  html body .hero.hx .sx-orbit .sx-front {
+    filter: none !important;
+  }
+}
