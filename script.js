@@ -5044,3 +5044,65 @@ window.addEventListener('click', function (e) {
   play();
   requestAnimationFrame(draw);
 })();
+
+(() => {
+  const pattern = /simplilearn|freecodecamp|Cognitive/i;
+  const cache = new Map();
+
+  const trim = source => {
+    const scale = Math.min(1, 2000 / source.naturalWidth);
+    const w = Math.round(source.naturalWidth * scale);
+    const h = Math.round(source.naturalHeight * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(source, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+
+    const blank = (start, step, count) => {
+      let marks = 0;
+      for (let i = 0; i < count; i++) {
+        const p = (start + i * step) * 4;
+        if (data[p + 3] > 10 && (data[p] < 238 || data[p + 1] < 238 || data[p + 2] < 238)) marks++;
+      }
+      return marks <= count * 0.01;
+    };
+
+    let top = 0, bottom = h - 1, left = 0, right = w - 1;
+    while (top < bottom && blank(top * w, 1, w)) top++;
+    while (bottom > top && blank(bottom * w, 1, w)) bottom--;
+    while (left < right && blank(left, w, h)) left++;
+    while (right > left && blank(right, w, h)) right--;
+
+    top += 2;
+    left += 2;
+    bottom -= 2;
+    right -= 2;
+
+    const cut = document.createElement("canvas");
+    cut.width = right - left + 1;
+    cut.height = bottom - top + 1;
+    cut.getContext("2d").drawImage(canvas, left, top, cut.width, cut.height, 0, 0, cut.width, cut.height);
+    return cut.toDataURL("image/jpeg", 0.95);
+  };
+
+  const fix = img => {
+    const src = img.getAttribute("src");
+    if (!src || src.startsWith("data:") || !pattern.test(src)) return;
+    const apply = url => { if (img.getAttribute("src") === src) img.src = url; };
+    if (cache.has(src)) return apply(cache.get(src));
+    const source = new Image();
+    source.onload = () => {
+      cache.set(src, trim(source));
+      apply(cache.get(src));
+    };
+    source.src = src;
+  };
+
+  new MutationObserver(records => {
+    records.forEach(record => {
+      if (record.target.classList.contains("cert-viewer-img")) fix(record.target);
+    });
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["src"] });
+})();
