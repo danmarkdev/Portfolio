@@ -8428,3 +8428,33 @@ html body #welcomeScreen .welcome-terminal-foot {
 html body #welcomeScreen .welcome-foot-brand {
   font-size: 10px !important;
 }
+
+@media (min-width: 961px) {
+  html body #welcomeScreen .welcome-card {
+    width: 514px !important;
+    padding: 26px !important;
+  }
+
+  html body #welcomeScreen .welcome-terminal-head {
+    padding-bottom: 14px !important;
+  }
+
+  html body #welcomeScreen .welcome-terminal-name {
+    font-size: 11px !important;
+  }
+
+  html body #welcomeScreen .welcome-terminal-body {
+    padding: 16px 0 !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+  }
+
+  html body #welcomeScreen .welcome-terminal-foot {
+    padding-top: 14px !important;
+    font-size: 11px !important;
+  }
+
+  html body #welcomeScreen .welcome-foot-brand {
+    font-size: 11px !important;
+  }
+}
