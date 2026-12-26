@@ -8458,3 +8458,23 @@ html body #welcomeScreen .welcome-foot-brand {
     font-size: 11px !important;
   }
 }
+
+@media (min-width: 961px) {
+  html body #feedback .fb-grid {
+    perspective: none !important;
+  }
+
+  html body #feedback .fb-grid article.fb-card {
+    transform: none !important;
+  }
+
+  html body #feedback .fb-grid article.fb-card > .fb-avatar {
+    position: absolute !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    left: 16px !important;
+    top: 14px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
