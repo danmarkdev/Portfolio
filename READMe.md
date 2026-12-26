@@ -6,12 +6,12 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 
 ## Features
 
-- [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on his laptop, surrounded by a tech orbit.
+- [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on the laptop, surrounded by a tech orbit.
 - [**GitHub activity:**](https://drosalejos.vercel.app/#github) my contribution graph, where you can click a day to see its contribution count.
-- [**Selected works:**](https://drosalejos.vercel.app) projects I've built, with short descriptions and links.
+- [**Selected works:**](https://drosalejos.vercel.app) projects I've built, with links.
 - [**Tech stacks:**](https://drosalejos.vercel.app) the languages, frameworks, databases, and tools I use.
 - [**Journey:**](https://drosalejos.vercel.app) education, awards, and community milestones.
-- [**Certificates:**](https://drosalejos.vercel.app) a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
+- [**Certificates:**](https://drosalejos.vercel.app) a learning archives from HackerRank, freeCodeCamp, Simplilearn, and more.
 - [**Testimonials and feedback:**](https://drosalejos.vercel.app) words from people I've worked with, plus a live board where visitors can leave their own.
 - [**Contact page:**](https://drosalejos.vercel.app) send me a message straight from the site.
 
