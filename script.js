@@ -5106,3 +5106,17 @@ window.addEventListener('click', function (e) {
     });
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["src"] });
 })();
+
+(() => {
+  const grid = document.getElementById("fbGrid");
+  if (!grid) return;
+
+  const match = () => {
+    grid.querySelectorAll(".fb-card-benedict").forEach(card => {
+      card.classList.replace("fb-card-benedict", "fb-card-vince");
+    });
+  };
+
+  new MutationObserver(match).observe(grid, { childList: true, subtree: true });
+  match();
+})();
