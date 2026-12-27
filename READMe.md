@@ -26,11 +26,11 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
   </tr>
   <tr>
     <td align="center">Structure, style, and logic</td>
-    <td align="center">HTML, CSS, Vanilla js</td>
+    <td align="center">HTML, CSS, JavaScript</td>
   </tr>
   <tr>
-    <td align="center">3D visuals</td>
-    <td align="center">Three.js</td>
+    <td align="center">3D visuals and animations</td>
+    <td align="center">CSS 3D transforms, SVG, WebGL</td>
   </tr>
   <tr>
     <td align="center">Feedback board</td>
@@ -60,7 +60,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 ├── contact.html        Contact page
 ├── head.js             Runs before the page shows: welcome screen check and scroll restore
 ├── style.css           All styling
-├── script.js           All interactions
+├── script.js           All interactions, including the contact form that sends to my email
 ├── chibi.mp4           Animated chibi
 ├── danmarrkk.webp      Chibi fallback
 ├── api/                Serverless function for the GitHub contributions (contributions.js)
