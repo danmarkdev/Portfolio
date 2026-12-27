@@ -5216,3 +5216,43 @@ window.sendMsg = async () => {
     button.disabled = false;
   }
 };
+
+(() => {
+  const send = window.sendMsg;
+  if (!send) return;
+  const key = "cf-sent";
+
+  const read = () => {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "[]").filter(time => Date.now() - time < 86400000);
+    } catch {
+      return [];
+    }
+  };
+
+  window.sendMsg = async () => {
+    const status = document.getElementById("cf-status");
+    const message = document.getElementById("cf-msg");
+    const subject = document.getElementById("cf-subject");
+    if (!status || !message || !subject) return;
+
+    const sent = read();
+    if (sent.length >= 3 || (sent.length && Date.now() - sent[sent.length - 1] < 60000)) {
+      status.textContent = "Please wait before sending another message.";
+      return;
+    }
+
+    if (/https?:\/\/|www\./i.test(`${subject.value} ${message.value}`)) {
+      status.textContent = "Links are not allowed in messages.";
+      return;
+    }
+
+    await send();
+
+    if (status.textContent.startsWith("Message sent")) {
+      try {
+        localStorage.setItem(key, JSON.stringify([...sent, Date.now()]));
+      } catch {}
+    }
+  };
+})();
