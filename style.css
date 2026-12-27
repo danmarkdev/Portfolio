@@ -8535,3 +8535,18 @@ html body #welcomeScreen .welcome-foot-brand {
     margin-top: 8px !important;
   }
 }
+
+html body #mnav:not(.open) a {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html body #feedback .fb-grid article.fb-card,
+html body #feedback .fb-grid article.fb-card .fb-text,
+html body #certificates h2,
+html body #certificates p {
+  cursor: default !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
