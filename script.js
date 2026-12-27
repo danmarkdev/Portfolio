@@ -5175,3 +5175,44 @@ window.addEventListener('click', function (e) {
   new MutationObserver(run).observe(section, { childList: true, subtree: true });
   run();
 })();
+
+window.sendMsg = async () => {
+  const get = id => document.getElementById(id);
+  const button = get("cf-btn");
+  const status = get("cf-status");
+  if (!button || button.disabled || get("cf-website").value) return;
+
+  const name = get("cf-name").value.trim();
+  const email = get("cf-email").value.trim();
+  const subject = get("cf-subject").value.trim();
+  const message = get("cf-msg").value.trim();
+
+  if (!name || !email || !message) {
+    status.textContent = "Please enter your name, email and message.";
+    return;
+  }
+
+  if (!get("cf-email").checkValidity()) {
+    status.textContent = "Please enter a valid email.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Sending...";
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/kdanmarkrosalejos@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name, email, message, _subject: subject || `Portfolio message from ${name}` })
+    });
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== "true") throw new Error();
+    ["cf-name", "cf-email", "cf-subject", "cf-msg"].forEach(id => { get(id).value = ""; });
+    status.textContent = "Message sent. Thank you!";
+  } catch {
+    status.textContent = "Message not sent. Please try again later.";
+  } finally {
+    button.disabled = false;
+  }
+};
