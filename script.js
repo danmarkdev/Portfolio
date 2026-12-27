@@ -5217,7 +5217,7 @@ window.sendMsg = async () => {
     const result = await response.json();
     if (!result.ok) throw new Error();
     ["cf-name", "cf-email", "cf-subject", "cf-msg"].forEach(id => { get(id).value = ""; });
-    show("Message sent successfully to my Email! I will get back to you soon.", "#4ade80");
+    show("Message sent successfully!", "#4ade80");
   } catch {
     show("Message not sent. Please try again.", "#f87171");
   } finally {
