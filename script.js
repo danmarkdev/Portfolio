@@ -5176,83 +5176,47 @@ window.addEventListener('click', function (e) {
   run();
 })();
 
+const CONTACT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyBNzrXKgOknNPF7wA3HL7Hmh5tL9pThPZ54FUAE_Qy6H1RLnwR48dAwrlP7S3rSUrK/exec";
+
 window.sendMsg = async () => {
   const get = id => document.getElementById(id);
   const button = get("cf-btn");
   const status = get("cf-status");
-  if (!button || button.disabled || get("cf-website").value) return;
+  if (!button || button.disabled) return;
 
-  const name = get("cf-name").value.trim();
-  const email = get("cf-email").value.trim();
-  const subject = get("cf-subject").value.trim();
-  const message = get("cf-msg").value.trim();
+  const data = {
+    name: get("cf-name").value.trim(),
+    email: get("cf-email").value.trim(),
+    subject: get("cf-subject").value.trim(),
+    message: get("cf-msg").value.trim(),
+    website: get("cf-website").value
+  };
 
-  if (!name || !email || !message) {
-    status.textContent = "Please enter your name, email and message.";
-    return;
-  }
-
-  if (!get("cf-email").checkValidity()) {
-    status.textContent = "Please enter a valid email.";
+  if (!data.name || !data.message || !data.email || !get("cf-email").checkValidity()) {
+    status.textContent = "Please enter your name, a valid email and a message.";
     return;
   }
 
   button.disabled = true;
   status.textContent = "Sending...";
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+
   try {
-    const response = await fetch("https://formsubmit.co/ajax/kdanmarkrosalejos@gmail.com", {
+    const response = await fetch(CONTACT_WEB_APP_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ name, email, message, _subject: subject || `Portfolio message from ${name}` })
+      body: new URLSearchParams(data),
+      signal: controller.signal
     });
     const result = await response.json();
-    if (!response.ok || String(result.success) !== "true") throw new Error();
+    if (!result.ok) throw new Error();
     ["cf-name", "cf-email", "cf-subject", "cf-msg"].forEach(id => { get(id).value = ""; });
     status.textContent = "Message sent. Thank you!";
   } catch {
     status.textContent = "Message not sent. Please try again later.";
   } finally {
+    clearTimeout(timer);
     button.disabled = false;
   }
 };
-
-(() => {
-  const send = window.sendMsg;
-  if (!send) return;
-  const key = "cf-sent";
-
-  const read = () => {
-    try {
-      return JSON.parse(localStorage.getItem(key) || "[]").filter(time => Date.now() - time < 86400000);
-    } catch {
-      return [];
-    }
-  };
-
-  window.sendMsg = async () => {
-    const status = document.getElementById("cf-status");
-    const message = document.getElementById("cf-msg");
-    const subject = document.getElementById("cf-subject");
-    if (!status || !message || !subject) return;
-
-    const sent = read();
-    if (sent.length >= 3 || (sent.length && Date.now() - sent[sent.length - 1] < 60000)) {
-      status.textContent = "Please wait before sending another message.";
-      return;
-    }
-
-    if (/https?:\/\/|www\./i.test(`${subject.value} ${message.value}`)) {
-      status.textContent = "Links are not allowed in messages.";
-      return;
-    }
-
-    await send();
-
-    if (status.textContent.startsWith("Message sent")) {
-      try {
-        localStorage.setItem(key, JSON.stringify([...sent, Date.now()]));
-      } catch {}
-    }
-  };
-})();
