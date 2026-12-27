@@ -5120,3 +5120,16 @@ window.addEventListener('click', function (e) {
   new MutationObserver(match).observe(grid, { childList: true, subtree: true });
   match();
 })();
+
+(() => {
+  window.addEventListener("click", event => {
+    const target = event.target;
+    if (!target.closest || target.closest(".fb-like")) return;
+    const card = target.closest("#feedback .fb-card");
+    const text = target.closest("#certificates h2, #certificates p");
+    const hidden = target.closest("#mnav:not(.open) a");
+    if (!card && !text && !hidden) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+})();
