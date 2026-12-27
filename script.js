@@ -5133,3 +5133,45 @@ window.addEventListener('click', function (e) {
     event.stopImmediatePropagation();
   }, true);
 })();
+
+(() => {
+  const images = [...document.querySelectorAll("#certificates img")];
+  const sources = new Set(images.map(img => img.dataset.fullSrc || img.getAttribute("src")));
+  window.certCache = [...sources]
+    .filter(src => src && !src.startsWith("data:"))
+    .map(src => {
+      const image = new Image();
+      image.fetchPriority = "high";
+      image.src = src;
+      if (image.decode) image.decode().catch(() => {});
+      return image;
+    });
+
+  const shape = img => {
+    const frame = img.closest(".zx-frame");
+    if (!frame) return;
+    img.loading = "eager";
+    const apply = () => {
+      if (img.naturalWidth) {
+        frame.style.setProperty("aspect-ratio", `${img.naturalWidth} / ${img.naturalHeight}`, "important");
+      }
+    };
+    if (!img.naturalWidth) {
+      const guess = /hackerr?ank|software/i.test(img.getAttribute("src") || "") ? "4 / 3" : "10 / 7";
+      frame.style.setProperty("aspect-ratio", guess, "important");
+    }
+    img.addEventListener("load", apply);
+    apply();
+  };
+
+  const run = () => document.querySelectorAll("#certificates .zx-frame img").forEach(img => {
+    if (img.dataset.shaped) return;
+    img.dataset.shaped = "1";
+    shape(img);
+  });
+
+  const section = document.getElementById("certificates");
+  if (!section) return;
+  new MutationObserver(run).observe(section, { childList: true, subtree: true });
+  run();
+})();
