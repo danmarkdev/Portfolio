@@ -8550,3 +8550,15 @@ html body #certificates p {
   -webkit-user-select: none !important;
   user-select: none !important;
 }
+
+html body #ghpop,
+html body #ghpop.open {
+  background: linear-gradient(145deg, rgba(20, 20, 23, 0.98), rgba(5, 5, 7, 0.98)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28),
+    0 5px 0 rgb(41, 41, 47),
+    0 12px 24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
