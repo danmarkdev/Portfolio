@@ -5184,6 +5184,11 @@ window.sendMsg = async () => {
   const status = get("cf-status");
   if (!button || button.disabled) return;
 
+  const show = (text, color) => {
+    status.textContent = text;
+    status.style.setProperty("color", color, "important");
+  };
+
   const data = {
     name: get("cf-name").value.trim(),
     email: get("cf-email").value.trim(),
@@ -5193,12 +5198,12 @@ window.sendMsg = async () => {
   };
 
   if (!data.name || !data.message || !data.email || !get("cf-email").checkValidity()) {
-    status.textContent = "Please enter your name, a valid email and a message.";
+    show("Please enter your name, a valid email and a message.", "#f87171");
     return;
   }
 
   button.disabled = true;
-  status.textContent = "Sending...";
+  show("Sending...", "#a4a7b8");
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
@@ -5212,9 +5217,9 @@ window.sendMsg = async () => {
     const result = await response.json();
     if (!result.ok) throw new Error();
     ["cf-name", "cf-email", "cf-subject", "cf-msg"].forEach(id => { get(id).value = ""; });
-    status.textContent = "Message sent. Thank you!";
+    show("Message sent successfully to my Email! I will get back to you soon.", "#4ade80");
   } catch {
-    status.textContent = "Message not sent. Please try again later.";
+    show("Message not sent. Please try again.", "#f87171");
   } finally {
     clearTimeout(timer);
     button.disabled = false;
