@@ -4803,7 +4803,11 @@ window.addEventListener('click', function (e) {
     msg.textContent = `GitHub reported ${count} ${count === 1 ? "contribution" : "contributions"} for this day.`;
 
     const r = cell.getBoundingClientRect();
-    const left = Math.max(12, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, window.innerWidth - pop.offsetWidth - 12));
+    const card = (box.querySelector(".panel") || box).getBoundingClientRect();
+    const mobile = window.innerWidth <= 960;
+    const min = mobile ? card.left + 14 : 12;
+    const max = (mobile ? card.right - 14 : window.innerWidth - 12) - pop.offsetWidth;
+    const left = Math.max(min, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, max));
     let top = r.bottom + 12;
     if (top + pop.offsetHeight > window.innerHeight - 90) top = Math.max(12, r.top - pop.offsetHeight - 12);
     pop.style.setProperty("left", left + "px", "important");
