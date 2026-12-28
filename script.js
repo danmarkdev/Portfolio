@@ -4194,7 +4194,7 @@ function adjustAllTechTips() {
   var items = Array.prototype.slice.call(section.querySelectorAll('.cert-grid .cert-item img')).filter(function (img) {
     return /simplilearn|freecodecamp|Cognitive/i.test(img.getAttribute('src') || '');
   });
-  if (!items.length) return;
+  return;
 
   var index = 0;
   function scheduleNext() {
@@ -5153,12 +5153,12 @@ window.addEventListener('click', function (e) {
     img.loading = "eager";
     const apply = () => {
       if (img.naturalWidth) {
-        frame.style.setProperty("aspect-ratio", `${img.naturalWidth} / ${img.naturalHeight}`, "important");
+        frame.style.setProperty("--cert-ratio", `${100 * img.naturalHeight / img.naturalWidth}%`);
       }
     };
     if (!img.naturalWidth) {
-      const guess = /hackerr?ank|software/i.test(img.getAttribute("src") || "") ? "4 / 3" : "10 / 7";
-      frame.style.setProperty("aspect-ratio", guess, "important");
+      const guess = /hackerr?ank|software/i.test(img.getAttribute("src") || "") ? "75%" : "70%";
+      frame.style.setProperty("--cert-ratio", guess);
     }
     img.addEventListener("load", apply);
     apply();
