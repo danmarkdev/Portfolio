@@ -5229,3 +5229,26 @@ window.sendMsg = async () => {
     button.disabled = false;
   }
 };
+
+(() => {
+  const grid = document.getElementById("fbGrid");
+  if (!grid) return;
+
+  const mark = () => {
+    grid.querySelectorAll(".fb-card").forEach(card => {
+      const avatar = card.querySelector(".fb-avatar");
+      const role = card.querySelector(".fb-role");
+      if (!avatar || !role || avatar.querySelector(".fb-code-badge")) return;
+      if (!/^co[\s-]?dev(eloper)?$/i.test(role.textContent.trim())) return;
+      const badge = document.createElement("span");
+      badge.className = "fb-code-badge";
+      badge.textContent = "</>";
+      badge.title = "Co-Developer";
+      avatar.classList.add("fb-avatar-codev");
+      avatar.appendChild(badge);
+    });
+  };
+
+  new MutationObserver(mark).observe(grid, { childList: true, subtree: true });
+  mark();
+})();
