@@ -8641,3 +8641,13 @@ html body #feedback .fb-grid article.fb-card .fb-avatar .fb-code-badge {
     position: relative !important;
   }
 }
+
+html body #feedback .fb-grid article.fb-card .fb-avatar.fb-avatar-codev {
+  border-color: #34d399 !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.3) !important;
+}
+
+html body #feedback .fb-grid article.fb-card .fb-avatar .fb-code-badge {
+  border-color: #34d399 !important;
+  color: #34d399 !important;
+}
