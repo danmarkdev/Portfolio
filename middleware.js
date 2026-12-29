@@ -1,12 +1,4 @@
-const WINDOW_MS = 10000
-const BASE_BLOCK_MS = 30000
-const MAX_BLOCK_MS = 600000
-const LIMITS = { status: 30, site: 60 }
 const STATIC_FILE = /\.(css|js|mjs|json|png|jpe?g|webp|gif|svg|ico|pdf|woff2?|ttf|mp4|webm)$/i
-const clients = new Map()
-const attacks = []
-let inspected = 0
-let blockedTotal = 0
 
 export const config = {
   matcher: '/:path*'
@@ -18,65 +10,50 @@ function mask(ip) {
     : ip.split('.').slice(0, 2).join('.') + '.***.***'
 }
 
-function sweep(now) {
-  if (clients.size < 5000) return
-  for (const [key, client] of clients) {
-    const last = client.hits[client.hits.length - 1] || 0
-    if (now - last > WINDOW_MS && now > client.blockedUntil) clients.delete(key)
-  }
-  if (clients.size >= 5000) clients.clear()
+async function fingerprint(ip) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip))
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-function inspect(ip, bucket, path, now) {
-  const key = bucket + ':' + ip
-  const client = clients.get(key) || { hits: [], blockedUntil: 0, strikes: 0, attack: null }
-  clients.set(key, client)
-  client.hits = client.hits.filter(time => now - time < WINDOW_MS)
-
-  if (now >= client.blockedUntil) {
-    if (client.hits.length < LIMITS[bucket]) {
-      client.hits.push(now)
-      return { blocked: false, retryAfter: 0 }
-    }
-    client.strikes++
-    const duration = Math.min(BASE_BLOCK_MS * 2 ** (client.strikes - 1), MAX_BLOCK_MS)
-    client.blockedUntil = now + duration
-    client.attack = { time: now, ip: mask(ip), path, dropped: 0, duration: duration / 1000, until: client.blockedUntil }
-    attacks.unshift(client.attack)
-    if (attacks.length > 50) attacks.pop()
-  }
-
-  client.attack.dropped++
-  blockedTotal++
-  return { blocked: true, retryAfter: Math.ceil((client.blockedUntil - now) / 1000) }
+async function database(name, body) {
+  const key = process.env.SUPABASE_SECRET_KEY
+  const headers = { apikey: key, 'Content-Type': 'application/json' }
+  if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`
+  const response = await fetch(`${process.env.SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(3000)
+  })
+  if (!response.ok) throw new Error(`${name} failed with ${response.status}`)
+  return response.json()
 }
 
-export default function middleware(request) {
-  const now = Date.now()
+export default async function middleware(request) {
   const path = new URL(request.url).pathname
   if (STATIC_FILE.test(path)) return
 
-  const bucket = path === '/api/shield' ? 'status' : 'site'
-  const ip = request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim()
-
-  sweep(now)
-  if (bucket !== 'status') inspected++
-  const result = inspect(ip, bucket, path, now)
   const headers = { 'Cache-Control': 'no-store' }
-  if (bucket === 'status') headers['Access-Control-Allow-Origin'] = '*'
-  if (result.blocked) headers['Retry-After'] = String(result.retryAfter)
-  const status = result.blocked ? 429 : 200
 
-  if (result.blocked) {
-    return new Response(`DanShield blocked this request. Try again in ${result.retryAfter} seconds.`, { status, headers })
+  if (path === '/api/shield') {
+    headers['Access-Control-Allow-Origin'] = '*'
+    try {
+      return Response.json(await database('shield_status', {}), { headers })
+    } catch (error) {
+      console.error(error.message)
+      return Response.json({ error: 'unavailable' }, { status: 503, headers })
+    }
   }
 
-  if (bucket === 'status') {
-    return Response.json({
-      inspected,
-      blocked: blockedTotal,
-      active: new Set(attacks.filter(attack => attack.until > now).map(attack => attack.ip)).size,
-      attacks
-    }, { headers })
+  const ip = request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim()
+
+  try {
+    const result = await database('shield_hit', { p_client: await fingerprint(ip), p_ip: mask(ip), p_path: path })
+    if (result.blocked) {
+      headers['Retry-After'] = String(result.retryAfter)
+      return new Response(`DanShield blocked this request. Try again in ${result.retryAfter} seconds.`, { status: 429, headers })
+    }
+  } catch (error) {
+    console.error(error.message)
   }
 }
