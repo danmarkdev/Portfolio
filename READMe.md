@@ -22,7 +22,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 <table>
   <tr>
     <th width="330">Purpose</th>
-    <th width="416">Tool</th>
+    <th width="416">Tools</th>
   </tr>
   <tr>
     <td align="center">Structure, style, and logic</td>
