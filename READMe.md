@@ -15,7 +15,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 - [**Testimonials and feedback:**](https://drosalejos.vercel.app) words from people I've worked with, plus a live board where visitors can leave their own.
 - [**Contact page:**](https://drosalejos.vercel.app) send me a message straight from the site.
 
-## Built With
+<h1 align="center">Built With</h1>
 
 <div align="center">
 
@@ -52,10 +52,9 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 
 </div>
 
-## Project Layout
+<h1 align="center">Project layout</h1>
 
-```text
-.
+```
 ├── index.html          Main portfolio page
 ├── contact.html        Contact page
 ├── head.js             Runs before the page shows: welcome screen check and scroll restore
