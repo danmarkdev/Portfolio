@@ -1,6 +1,6 @@
 <h1 align="center">Danmark Rosalejos - Portfolio</h1>
 
-Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web application developer & AI systems developer from Bacoor, Cavite, Philippines.
+Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web application developer and AI systems developer from Bacoor, Cavite, Philippines.
 
 **Live:** https://drosalejos.vercel.app
 
@@ -8,12 +8,13 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 
 - [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on the laptop, surrounded by a tech orbit.
 - [**GitHub activity:**](https://drosalejos.vercel.app/#github) my contribution graph, where you can click a day to see its contribution count.
-- [**Selected works:**](https://drosalejos.vercel.app) projects I've built, with links.
-- [**Tech stacks:**](https://drosalejos.vercel.app) the languages, frameworks, databases, and tools I use.
-- [**Journey:**](https://drosalejos.vercel.app) education, awards, and community milestones.
-- [**Certificates:**](https://drosalejos.vercel.app) a learning archives from HackerRank, freeCodeCamp, Simplilearn, and more.
-- [**Testimonials and feedback:**](https://drosalejos.vercel.app) words from people I've worked with, plus a live board where visitors can leave their own.
-- [**Contact page:**](https://drosalejos.vercel.app) send me a message straight from the site.
+- [**Selected works:**](https://drosalejos.vercel.app/#projects) a swipeable row of projects I've built, each with a detailed overview and live link when public.
+- [**Tech stacks:**](https://drosalejos.vercel.app/#expertise) the languages, frameworks, databases, and tools I use.
+- [**Journey:**](https://drosalejos.vercel.app/#education) education, awards, and community milestones.
+- [**Certificates:**](https://drosalejos.vercel.app/#certificates) a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
+- [**Testimonials and feedback:**](https://drosalejos.vercel.app/#testimonials) words from people I've worked with, plus a live board where visitors can leave their own.
+- [**Contact page:**](https://drosalejos.vercel.app/contact.html) send me a message straight from the site.
+- [**Request flood protection:**](https://danmarkdev.github.io/DDoS-Shield/) temporarily blocks IPs that send too many requests, with a live monitoring dashboard ([DDoS Shield](https://github.com/danmarkdev/DDoS-Shield)).
 
 <h1 align="center">Built With</h1>
 
@@ -41,6 +42,10 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
     <td align="center">Google Apps Script</td>
   </tr>
   <tr>
+    <td align="center">Request flood protection</td>
+    <td align="center">Vercel Routing Middleware, Vercel Firewall, Supabase</td>
+  </tr>
+  <tr>
     <td align="center">Hosting</td>
     <td align="center">Vercel</td>
   </tr>
@@ -55,17 +60,20 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web & web ap
 <h1 align="center">Project layout</h1>
 
 ```
-├── index.html          Main portfolio page
-├── contact.html        Contact page
-├── head.js             Runs before the page shows: welcome screen check and scroll restore
-├── style.css           All styling
-├── script.js           All interactions, including the contact form that sends to my email
-├── chibi.mp4           Animated chibi
-├── danmarrkk.webp      Chibi fallback
-├── api/                Serverless function for the GitHub contributions (contributions.js)
-├── Projects/           Project screenshots
-├── Certificates/       Certificate images
-└── Testimonials/       Testimonial photos
+├── index.html                  Main portfolio page
+├── contact.html                Contact page
+├── head.js                     Runs before the page shows: welcome screen check and scroll restore
+├── style.css                   All styling
+├── script.js                   All interactions, including the contact form that sends to my email
+├── middleware.js               Blocks request floods and serves the shield status
+├── chibi.mp4                   Animated chibi
+├── danmarrkk.webp              Chibi fallback
+├── logo.PNG                    Site logo
+├── Rosalejos Danmark CV.pdf    Downloadable CV
+├── api/                        Serverless function for the GitHub contributions (contributions.js)
+├── Projects/                   Project screenshots
+├── Certificates/               Certificate images
+└── Testimonials/               Testimonial photos
 ```
 
 ## Contact
