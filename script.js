@@ -5074,16 +5074,21 @@ window.addEventListener('click', function (e) {
   video.playsInline = true;
   video.preload = "auto";
   video.src = "chibbi.mp4";
-  canvas.className = "portrait-img anime-portrait";
+  canvas.className = "chibi-mobile-render";
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText = "position:absolute;z-index:1;pointer-events:none;display:none";
   img.after(canvas);
 
   const fit = () => {
-    canvas.style.left = img.offsetLeft + "px";
-    canvas.style.top = img.offsetTop + "px";
-    canvas.style.width = img.offsetWidth + "px";
-    canvas.style.height = img.offsetHeight + "px";
+    const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 528 / 752;
+    const boxWidth = img.offsetWidth;
+    const boxHeight = img.offsetHeight;
+    const drawWidth = Math.min(boxWidth, boxHeight * ratio);
+    const drawHeight = drawWidth / ratio;
+    canvas.style.left = img.offsetLeft + (boxWidth - drawWidth) / 2 + "px";
+    canvas.style.top = img.offsetTop + boxHeight - drawHeight + "px";
+    canvas.style.width = drawWidth + "px";
+    canvas.style.height = drawHeight + "px";
   };
   let shown = false;
   let lastTime = -1;
