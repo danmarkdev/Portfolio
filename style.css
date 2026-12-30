@@ -8704,3 +8704,11 @@ html body .cmsg-field textarea{height:100px;min-height:100px}
 @media (min-width:961px) and (max-width:1439px){
 html body .wx-grid>.wx-cell{flex-basis:calc((100% - 62px)/4)}
 }
+@media (min-width:961px) and (max-height:700px){
+html body .pm-overlay .pm-list{min-height:0;gap:3px}
+html body .pm-overlay .pm-list li{font-size:.77rem;line-height:1.25}
+html body .pm-overlay .pm-tech{gap:5px}
+html body .pm-overlay .pm-chip{min-height:25px;font-size:.6rem;padding:.2rem .4rem}
+html body .pm-overlay .pm-tech-wrap{margin-top:6px}
+html body #nav a{height:37px}
+}
