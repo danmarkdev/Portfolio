@@ -8651,3 +8651,13 @@ html body #feedback .fb-grid article.fb-card .fb-avatar .fb-code-badge {
   border-color: #34d399 !important;
   color: #34d399 !important;
 }
+
+html body .wx-grid{display:flex;grid-template-columns:none;align-items:stretch;gap:18px;max-width:none;margin:0;padding:14px 4px 52px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#555 #161616;cursor:grab;user-select:none;-webkit-user-select:none}
+html body .wx-grid.drag{cursor:grabbing;scroll-snap-type:none}
+html body .wx-grid.drag .wx-card,html body .wx-grid.drag .wx-btn{cursor:grabbing}
+html body .wx-grid>.wx-cell{flex:0 0 clamp(250px,calc((100% - 72px)/4.2),280px);min-width:0;scroll-snap-align:start}
+@media (max-width:700px){
+html body .wx-grid{gap:14px;padding:10px 4px 30px;scrollbar-width:none}
+html body .wx-grid::-webkit-scrollbar{display:none}
+html body .wx-grid>.wx-cell{flex-basis:min(310px,86%)}
+}
