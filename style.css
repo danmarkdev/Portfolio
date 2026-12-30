@@ -8682,3 +8682,6 @@ html body .wx-grid .wx-btn{padding:.7rem .9rem;font-size:.8rem}
 html body .wx-cell.in{animation-name:wxInFlat}
 }
 @keyframes wxInFlat{from{opacity:0;transform:translateY(40px)}}
+@media (max-width:700px){
+html body .wx-grid,html body .wx-grid:focus,html body .wx-grid:focus-visible,html body .wx-grid .wx-card:focus{outline:0!important;-webkit-tap-highlight-color:transparent}
+}
