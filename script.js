@@ -2425,13 +2425,13 @@ function adjustAllTechTips() {
       badge: 'LIVE DEPLOYMENT',
       name: 'DDoS Shield',
       visitLabel: 'View Live Shield Dashboard',
-      intro: 'A request flood protection system for this portfolio. DDoS Shield limits how many requests each IP can send, blocks the ones that go over, and shows the activity on a live dashboard.',
+      intro: 'A request flood protection system built for this portfolio with Vercel Routing Middleware and Supabase. DDoS Shield counts the requests from each IP, temporarily blocks the ones that go over the limit, and reports the activity on a live dashboard.',
       points: [
-        ['Automatic Blocking:', 'More than 60 requests in 10 seconds from one IP gets a 429 Too Many Requests response.'],
-        ['Escalating Blocks:', 'Blocks start at 30 seconds and double for repeat offenders, up to 10 minutes.'],
-        ['Layered Defense:', 'Works alongside Vercel DDoS mitigation and a Vercel Firewall rate limit rule.'],
-        ['Live Dashboard:', 'Shows requests, blocks, a traffic graph and a searchable attacker log with masked IPs, saved in Supabase.'],
-        ['Python Monitor:', 'Runs on a GitHub Actions schedule and records new attackers.']
+        ['Automatic Blocking:', 'More than 60 requests in 10 seconds from one IP gets a 429 Too Many Requests response with a Retry-After header that says how long to wait.'],
+        ['Escalating Blocks:', 'Blocks start at 30 seconds and double for repeat offenders up to 10 minutes, while other visitors can keep browsing the site as usual.'],
+        ['Layered Defense:', 'Works alongside Vercel DDoS mitigation and a Vercel Firewall rate limit rule, so the custom middleware is not the only line of protection.'],
+        ['Live Dashboard:', 'A console on GitHub Pages refreshes every 4 seconds with request totals, a traffic graph and a searchable attacker log with masked IPs.'],
+        ['Python Monitor:', 'A script with no extra packages runs on a GitHub Actions schedule, raises an alert for each new attacker and saves the history to a CSV file.']
       ],
       tech: ['Vercel Routing Middleware', 'Vercel Firewall', 'Supabase (PostgreSQL)', 'JavaScript ES6+', 'Python', 'GitHub Actions', 'HTML5 and CSS3', 'GitHub Pages']
     }
