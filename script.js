@@ -5315,3 +5315,20 @@ window.sendMsg = async () => {
     }).observe(box, { attributes: true, attributeFilter: ['class'] });
   }, 0);
 })();
+
+    ,
+    'Request Flood Protection & Monitoring System': {
+      kicker: '// SECURITY & MONITORING',
+      badge: 'LIVE DEPLOYMENT',
+      name: 'DDoS Shield',
+      visitLabel: 'View Live Shield Dashboard',
+      intro: 'A request flood protection system for this portfolio. DDoS Shield limits how many requests each IP can send, blocks the ones that go over, and shows the activity on a live dashboard.',
+      points: [
+        ['Automatic Blocking:', 'More than 60 requests in 10 seconds from one IP gets a 429 Too Many Requests response.'],
+        ['Escalating Blocks:', 'Blocks start at 30 seconds and double for repeat offenders, up to 10 minutes.'],
+        ['Layered Defense:', 'Works alongside Vercel DDoS mitigation and a Vercel Firewall rate limit rule.'],
+        ['Live Dashboard:', 'Shows requests, blocks, a traffic graph and a searchable attacker log with masked IPs, saved in Supabase.'],
+        ['Python Monitor:', 'Runs on a GitHub Actions schedule and records new attackers.']
+      ],
+      tech: ['Vercel Routing Middleware', 'Vercel Firewall', 'Supabase (PostgreSQL)', 'JavaScript ES6+', 'Python', 'GitHub Actions', 'HTML5 and CSS3', 'GitHub Pages']
+    }
