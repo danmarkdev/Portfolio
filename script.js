@@ -2532,7 +2532,7 @@ function adjustAllTechTips() {
     var titleEl = card.querySelector('.project-card-title');
     var cardTitle = titleEl ? titleEl.textContent.trim() : '';
     overlay.classList.toggle('pm-ai-resume', norm(cardTitle) === norm('AI Resume Review & ATS Scoring System'));
-    overlay.classList.toggle('pm-automated-db', norm(cardTitle) === norm('Automated Cloud Database Keep-Alive System'));
+    overlay.classList.toggle('pm-automated-db', norm(cardTitle) === norm('Automated Cloud Database Keep-Alive System') || norm(cardTitle) === norm('Request Flood Protection & Monitoring System'));
     var descEl = card.querySelector('.project-card-desc');
     var imgEl = card.querySelector('.project-img-wrap img');
     var linkEl = card.querySelector('.project-link-icon');
