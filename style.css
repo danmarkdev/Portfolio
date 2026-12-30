@@ -8678,3 +8678,7 @@ html body .wx-grid .wx-card h3{font-size:1.02rem;margin:1.1rem 0 .6rem}
 html body .wx-grid .wx-card p{font-size:.84rem;line-height:1.6;margin:0 0 1rem;-webkit-line-clamp:5}
 html body .wx-grid .wx-btn{padding:.7rem .9rem;font-size:.8rem}
 }
+@media (max-width:700px){
+html body .wx-cell.in{animation-name:wxInFlat}
+}
+@keyframes wxInFlat{from{opacity:0;transform:translateY(40px)}}
