@@ -67,7 +67,7 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 ├── script.js                   All interactions, including the contact form that sends to my email
 ├── middleware.js               Blocks request floods and serves the shield status
 ├── chibi.mp4                   Animated chibi
-├── danmarrkk.webp              Chibi fallback
+├── dannmark chibi.webp         Chibi fallback
 ├── logo.PNG                    Site logo
 ├── Rosalejos Danmark CV.pdf    Downloadable CV
 ├── api/                        Serverless function for the GitHub contributions (contributions.js)
