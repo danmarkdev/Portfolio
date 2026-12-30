@@ -5252,3 +5252,66 @@ window.sendMsg = async () => {
   new MutationObserver(mark).observe(grid, { childList: true, subtree: true });
   mark();
 })();
+
+;(function () {
+  var TITLE = 'Request Flood Protection & Monitoring System';
+  var first = document.querySelector('#projects .projects-marquee .project-card');
+  if (!first) return;
+
+  if (!document.querySelector('#projects img[src="Projects/DDoSShield.png"]')) {
+    first.parentNode.insertAdjacentHTML('beforeend',
+      '<div class="project-card">' +
+        '<div class="project-img-wrap"><img src="Projects/DDoSShield.png" alt="DDoS Shield dashboard screenshot"></div>' +
+        '<h3 class="project-card-title">' + TITLE + '</h3>' +
+        '<p class="project-card-desc">Auto-blocks IPs that flood the portfolio, with a live dashboard, saved attack history, and a Python monitor.</p>' +
+        '<a href="https://danmarkdev.github.io/DDoS-Shield/" target="_blank" class="project-link-icon" aria-label="View live site"></a>' +
+      '</div>');
+  }
+
+  var POINTS = [
+    ['Automatic Blocking:', 'More than 60 requests in 10 seconds from one IP gets a 429 Too Many Requests response.'],
+    ['Escalating Blocks:', 'Blocks start at 30 seconds and double for repeat offenders, up to 10 minutes.'],
+    ['Layered Defense:', 'Works alongside Vercel DDoS mitigation and a Vercel Firewall rate limit rule.'],
+    ['Live Dashboard:', 'Shows requests, blocks, a traffic graph and a searchable attacker log with masked IPs, saved in Supabase.'],
+    ['Python Monitor:', 'Runs on a GitHub Actions schedule and records new attackers.']
+  ];
+  var TECH = ['Vercel Routing Middleware', 'Vercel Firewall', 'Supabase (PostgreSQL)', 'JavaScript ES6+', 'Python', 'GitHub Actions', 'HTML5 and CSS3', 'GitHub Pages'];
+
+  setTimeout(function () {
+    var box = document.querySelector('.pm-overlay');
+    if (!box) return;
+    function q(s) { return box.querySelector(s); }
+    function add(parent, tag, cls, text) {
+      var n = document.createElement(tag);
+      n.className = cls;
+      n.textContent = text;
+      parent.appendChild(n);
+      return n;
+    }
+
+    new MutationObserver(function () {
+      if (!box.classList.contains('open') || q('.pm-title').textContent !== TITLE) return;
+      q('.pm-kicker').textContent = '// SECURITY & MONITORING';
+      q('.pm-name').textContent = 'DDoS Shield';
+      q('.pm-name').style.display = '';
+      q('.pm-intro').textContent = 'A request flood protection system for this portfolio. DDoS Shield limits how many requests each IP can send, blocks the ones that go over, and shows the activity on a live dashboard.';
+
+      var list = q('.pm-list');
+      list.textContent = '';
+      POINTS.forEach(function (p) {
+        var li = add(list, 'li', '', '');
+        add(li, 'strong', '', p[0]);
+        li.appendChild(document.createTextNode(' ' + p[1]));
+      });
+      list.style.display = '';
+      q('.pm-info > .pm-h').style.display = '';
+
+      var tech = q('.pm-tech');
+      tech.textContent = '';
+      TECH.forEach(function (t) { add(tech, 'span', 'pm-chip', t); });
+      q('.pm-tech-wrap').style.display = '';
+
+      q('.pm-visit').firstChild.textContent = 'View Live Shield Dashboard ';
+    }).observe(box, { attributes: true, attributeFilter: ['class'] });
+  }, 0);
+})();
