@@ -8661,3 +8661,20 @@ html body .wx-grid{gap:14px;padding:10px 4px 30px;scrollbar-width:none}
 html body .wx-grid::-webkit-scrollbar{display:none}
 html body .wx-grid>.wx-cell{flex-basis:min(310px,86%)}
 }
+
+@media (min-width:701px){
+html body .wx-grid{scrollbar-width:auto;scrollbar-color:auto;padding-bottom:28px}
+html body .wx-grid::-webkit-scrollbar{display:block;height:18px}
+html body .wx-grid::-webkit-scrollbar-track{background:#030304;border:1px solid rgba(255,255,255,.34);border-radius:10px}
+html body .wx-grid::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#26262c 0%,#0b0b0e 55%,#030304 100%);border:1px solid rgba(255,255,255,.58);border-bottom:4px solid #3a3b44;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html body .wx-grid::-webkit-scrollbar-thumb:hover{border-color:rgba(255,255,255,.85) rgba(255,255,255,.85) #4a4b55}
+html body .wx-grid::-webkit-scrollbar-button{display:none}
+}
+@media (max-width:700px){
+html body .wx-grid>.wx-cell{flex-basis:250px}
+html body .wx-grid .wx-card{min-height:448px;padding:14px 14px 34px;border-radius:18px}
+html body .wx-grid .wx-shot{aspect-ratio:4/3}
+html body .wx-grid .wx-card h3{font-size:1.02rem;margin:1.1rem 0 .6rem}
+html body .wx-grid .wx-card p{font-size:.84rem;line-height:1.6;margin:0 0 1rem;-webkit-line-clamp:5}
+html body .wx-grid .wx-btn{padding:.7rem .9rem;font-size:.8rem}
+}
