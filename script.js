@@ -4027,6 +4027,40 @@ function adjustAllTechTips() {
     grid.appendChild(cell);
   });
 
+  grid.tabIndex = 0;
+  grid.setAttribute('aria-label', 'Projects, swipe or use the arrow keys');
+
+  var down = false, moved = false, startX = 0, startLeft = 0;
+  grid.addEventListener('pointerdown', function (e) {
+    moved = false;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true;
+    startX = e.clientX;
+    startLeft = grid.scrollLeft;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      grid.classList.add('drag');
+    }
+    if (moved) grid.scrollLeft = startLeft - dx;
+  });
+  function endDrag() {
+    if (!down) return;
+    down = false;
+    grid.classList.remove('drag');
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  grid.addEventListener('click', function (e) {
+    if (!moved) return;
+    moved = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
   section.appendChild(root);
 
   var shotBox = document.querySelector('.pm-overlay .pm-shot');
