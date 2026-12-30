@@ -5022,6 +5022,113 @@ window.addEventListener('click', function (e) {
 })();
 
 
+(() => {
+  const wrap = document.querySelector(".hero.hx .photo-wrap");
+  const img = wrap && wrap.querySelector("img.portrait-img");
+  if (!img || !window.matchMedia("(max-width: 960px)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 528;
+  canvas.height = 752;
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: false,
+    premultipliedAlpha: true,
+    powerPreference: "low-power"
+  });
+  if (!gl) return;
+
+  const vertex = gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vertex, "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x+1.0,1.0-p.y)*0.5;gl_Position=vec4(p,0.0,1.0);}");
+  gl.compileShader(vertex);
+  const fragment = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fragment, "precision mediump float;uniform sampler2D t;varying vec2 v;void main(){float a=texture2D(t,vec2(v.x,v.y*0.5+0.5)).r;gl_FragColor=vec4(texture2D(t,vec2(v.x,v.y*0.5)).rgb*a,a);}");
+  gl.compileShader(fragment);
+  if (!gl.getShaderParameter(vertex, gl.COMPILE_STATUS) || !gl.getShaderParameter(fragment, gl.COMPILE_STATUS)) return;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const point = gl.getAttribLocation(program, "p");
+  gl.enableVertexAttribArray(point);
+  gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "auto";
+  video.src = "chibbi.mp4";
+  canvas.className = "portrait-img anime-portrait";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText = "position:absolute;z-index:1;pointer-events:none;display:none";
+  img.after(canvas);
+
+  const fit = () => {
+    canvas.style.left = img.offsetLeft + "px";
+    canvas.style.top = img.offsetTop + "px";
+    canvas.style.width = img.offsetWidth + "px";
+    canvas.style.height = img.offsetHeight + "px";
+  };
+  let shown = false;
+  let lastTime = -1;
+  let scheduled = false;
+  const render = () => {
+    if (video.readyState >= 2 && video.currentTime !== lastTime) {
+      lastTime = video.currentTime;
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!shown) {
+        shown = true;
+        fit();
+        canvas.style.display = "block";
+        img.style.setProperty("visibility", "hidden", "important");
+      }
+    }
+  };
+  const scheduleFrame = () => {
+    if (scheduled || video.paused || document.hidden) return;
+    scheduled = true;
+    if (typeof video.requestVideoFrameCallback === "function") {
+      video.requestVideoFrameCallback(() => {
+        scheduled = false;
+        render();
+        scheduleFrame();
+      });
+    } else {
+      requestAnimationFrame(() => {
+        scheduled = false;
+        render();
+        scheduleFrame();
+      });
+    }
+  };
+  video.addEventListener("playing", scheduleFrame);
+  video.addEventListener("loadeddata", render, { once: true });
+  window.addEventListener("resize", fit, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(img);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) video.pause();
+    else video.play().catch(() => {});
+  });
+  video.play().catch(() => {});
+})();
 
 (() => {
   const pattern = /simplilearn|freecodecamp|Cognitive/i;
