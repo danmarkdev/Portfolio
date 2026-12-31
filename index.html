@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=273"/>
-  <script src="script.js?v=200" defer></script>
+  <link rel="stylesheet" href="style.css?v=286"/>
+  <script src="script.js?v=203" defer></script>
 </head>
 <body class="welcome-open">
 
@@ -607,6 +607,32 @@
     <p>&copy; 2025 Danmark Rosalejos. All Rights Reserved.</p> 
   </div>
 </footer>
+
+<aside class="assistant-widget" id="assistantWidget" aria-label="Portfolio AI assistant">
+  <section class="assistant-panel" id="assistantPanel" aria-labelledby="assistantTitle" aria-hidden="true" inert>
+    <header class="assistant-head">
+      <span class="assistant-mark" aria-hidden="true"><img src="danmark%20face%20chibi.png" alt="" width="160" height="160" decoding="async"/></span>
+      <div class="assistant-head-copy"><h2 id="assistantTitle">Danmark AI Assistant</h2><p><span class="assistant-online-dot"></span>Online</p></div>
+      <button class="assistant-close" id="assistantClose" type="button" aria-label="Close assistant"><span aria-hidden="true">×</span></button>
+    </header>
+    <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions">
+      <article class="assistant-message assistant-message-bot">Hi! I can help you explore Danmark’s projects, skills, education, and contact details. What would you like to know?</article>
+    </div>
+    <div class="assistant-quick" aria-label="Suggested questions">
+      <button type="button" data-question="What projects has Danmark built?">Projects</button>
+      <button type="button" data-question="What are Danmark's key skills?">Key skills</button>
+      <button type="button" data-question="How can I contact Danmark?">Contact</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <label class="assistant-sr-only" for="assistantInput">Ask Danmark’s assistant</label>
+      <input id="assistantInput" name="message" type="text" maxlength="800" autocomplete="off" placeholder="Type your question…" required/>
+      <button type="submit" class="assistant-send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-7 18-3.5-7.5L3 11Z"/><path d="M10.5 13.5 21 3"/></svg></button>
+    </form>
+  </section>
+  <button class="assistant-launcher" id="assistantLauncher" type="button" aria-controls="assistantPanel" aria-expanded="false" aria-label="Open AI assistant">
+    <svg class="assistant-launch-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v12H9l-5 4v-16Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+  </button>
+</aside>
 
 </body>
 </html>
