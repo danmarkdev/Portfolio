@@ -5441,3 +5441,15 @@ window.sendMsg = async () => {
   new MutationObserver(mark).observe(grid, { childList: true, subtree: true });
   mark();
 })();
+
+(() => {
+  const graph = document.querySelector("#github .graph");
+  const button = document.querySelector("#ghpop button");
+  if (!graph || !button) return;
+  graph.addEventListener("pointerover", e => {
+    if (e.pointerType === "mouse" && e.target.closest("i[data-n]")) button.click();
+  }, true);
+  graph.addEventListener("pointerleave", e => {
+    if (e.pointerType === "mouse") button.click();
+  });
+})();
