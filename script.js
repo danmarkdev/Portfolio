@@ -5375,7 +5375,7 @@ window.sendMsg = async () => {
     const pending = addMessage("Thinking…", "bot assistant-pending");
     try {
       try {
-        const response = await fetch("/api/assistant", {
+        const response = await fetch("/api/ai", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
