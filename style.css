@@ -8829,3 +8829,7 @@ html body .assistant-messages::-webkit-scrollbar-button{display:none}
 html body .assistant-widget{pointer-events:none}
 html body .assistant-launcher,html body .assistant-panel.open{pointer-events:auto}
 html body .assistant-panel:not(.open),html body .assistant-panel:not(.open) *{pointer-events:none}
+
+@media (max-width:700px),(pointer:coarse){
+html body input,html body textarea,html body select,html body .assistant-form input{font-size:16px !important}
+}
