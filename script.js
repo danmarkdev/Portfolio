@@ -5317,6 +5317,109 @@ window.sendMsg = async () => {
 };
 
 (() => {
+  const panel = document.getElementById("assistantPanel");
+  const widget = document.getElementById("assistantWidget");
+  const launcher = document.getElementById("assistantLauncher");
+  const closeButton = document.getElementById("assistantClose");
+  const form = document.getElementById("assistantForm");
+  const input = document.getElementById("assistantInput");
+  const messages = document.getElementById("assistantMessages");
+  if (!panel || !launcher || !form || !input || !messages) return;
+
+  const history = [];
+  let busy = false;
+  const setOpen = open => {
+    widget?.classList.toggle("assistant-open", open);
+    panel.classList.toggle("open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.inert = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    launcher.setAttribute("aria-label", open ? "Close AI assistant" : "Open AI assistant");
+    if (open) window.setTimeout(() => input.focus({ preventScroll: true }), 160);
+  };
+  const addMessage = (text, role) => {
+    const bubble = document.createElement("article");
+    bubble.className = `assistant-message assistant-message-${role}`;
+    bubble.textContent = text;
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    return bubble;
+  };
+  const answerFromPortfolio = question => {
+    const q = question.toLowerCase();
+    if (/project|work|healthsync|julia|resume|portfolio|bot|ddos/i.test(q)) {
+      return "Danmark’s featured work includes HealthSync, a school clinic records system; JuliaAI, an AI companion and quiz platform; an AI resume analyzer; DanIoPing, a cloud database keep-alive tool; and DDoS Shield, a request-monitoring project. Open the Projects section to see them.";
+    }
+    if (/skill|stack|technology|tech|language|framework/i.test(q)) {
+      return "Danmark works with web technologies including HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, PHP, MySQL, Supabase, Git, Bootstrap, Java, Laravel, and C#. The Technical Stacks section has more details.";
+    }
+    if (/education|school|study|college|university|tup/i.test(q)) {
+      return "Danmark studied Mobile App and Web Development at STI College Bacoor and is now studying Computer Programming at the Technological University of the Philippines Manila. You can see milestones in the Education section.";
+    }
+    if (/contact|email|hire|reach|message/i.test(q)) {
+      return "You can reach Danmark through the Email Me button or the contact form. The LinkedIn and GitHub links are also available in the navigation.";
+    }
+    if (/certificate|certification|award/i.test(q)) {
+      return "Danmark’s certificates include HackerRank, freeCodeCamp, Simplilearn, and Cognitive Class credentials. Open the Certificates section to view them.";
+    }
+    return "I can help with questions about Danmark’s projects, technical skills, education, certificates, or contact details. Try one of the suggested questions, or open the matching section in the portfolio.";
+  };
+
+  const submitQuestion = async question => {
+    const clean = question.trim();
+    if (!clean || busy) return;
+    addMessage(clean, "user");
+    input.value = "";
+    busy = true;
+    form.classList.add("is-busy");
+    const pending = addMessage("Thinking…", "bot assistant-pending");
+    try {
+      try {
+        const response = await fetch("/api/assistant", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            message: clean,
+            history: history.slice(-8).map(item => ({ role: item.role, text: item.text }))
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || typeof result.reply !== "string" || !result.reply.trim()) {
+          throw new Error(result.error || "Assistant service unavailable");
+        }
+        pending.textContent = result.reply.trim();
+      } catch {
+        pending.textContent = answerFromPortfolio(clean);
+      }
+      history.push({ role: "user", text: clean }, { role: "model", text: pending.textContent });
+      if (history.length > 12) history.splice(0, history.length - 12);
+    } finally {
+      pending.classList.remove("assistant-pending");
+      busy = false;
+      form.classList.remove("is-busy");
+      messages.scrollTop = messages.scrollHeight;
+      input.focus({ preventScroll: true });
+    }
+  };
+
+  launcher.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  closeButton?.addEventListener("click", () => setOpen(false));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    submitQuestion(input.value);
+  });
+  panel.querySelectorAll("[data-question]").forEach(button => {
+    button.addEventListener("click", () => submitQuestion(button.dataset.question));
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.classList.contains("open")) {
+      setOpen(false);
+      launcher.focus({ preventScroll: true });
+    }
+  });
+})();
+
+(() => {
   const grid = document.getElementById("fbGrid");
   if (!grid) return;
 
