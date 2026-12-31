@@ -64,15 +64,38 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 
 <h1 align="center">Environment variables</h1>
 
-Set these in the Vercel project settings. Never commit real keys.
+<p align="center">Set these in the Vercel project settings. Never commit real keys.</p>
 
-| Name | Used for |
-|---|---|
-| `GEMINI_API_KEY` | AI assistant |
-| `GEMINI_MODEL` | Gemini model used by the assistant |
-| `GITHUB_TOKEN` | GitHub activity graph |
-| `SUPABASE_URL` | Request flood protection |
-| `SUPABASE_SECRET_KEY` | Request flood protection |
+<div align="center">
+
+<table>
+  <tr>
+    <th width="330">Name</th>
+    <th width="416">Used for</th>
+  </tr>
+  <tr>
+    <td align="center"><code>GEMINI_API_KEY</code></td>
+    <td align="center">AI assistant</td>
+  </tr>
+  <tr>
+    <td align="center"><code>GEMINI_MODEL</code></td>
+    <td align="center">Gemini model used by the assistant</td>
+  </tr>
+  <tr>
+    <td align="center"><code>GITHUB_TOKEN</code></td>
+    <td align="center">GitHub activity graph</td>
+  </tr>
+  <tr>
+    <td align="center"><code>SUPABASE_URL</code></td>
+    <td align="center">Request flood protection</td>
+  </tr>
+  <tr>
+    <td align="center"><code>SUPABASE_SECRET_KEY</code></td>
+    <td align="center">Request flood protection</td>
+  </tr>
+</table>
+
+</div>
 
 <h1 align="center">Project layout</h1>
 
