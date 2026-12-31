@@ -7,13 +7,14 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 ## Features
 
 - [**Animated intro:**](https://drosalejos.vercel.app) a terminal-style boot screen and a chibi version of me typing on the laptop, surrounded by a tech orbit.
-- [**GitHub activity:**](https://drosalejos.vercel.app/#github) my contribution graph, where you can click a day to see its contribution count.
+- [**GitHub activity:**](https://drosalejos.vercel.app/#github) my contribution graph, where you can hover or tap a day to see its contribution count.
 - [**Selected works:**](https://drosalejos.vercel.app/#projects) a swipeable row of projects I've built, each with a detailed overview and live link when public.
 - [**Tech stacks:**](https://drosalejos.vercel.app/#expertise) the languages, frameworks, databases, and tools I use.
 - [**Journey:**](https://drosalejos.vercel.app/#education) education, awards, and community milestones.
 - [**Certificates:**](https://drosalejos.vercel.app/#certificates) a learning archive from HackerRank, freeCodeCamp, Simplilearn, and more.
 - [**Testimonials and feedback:**](https://drosalejos.vercel.app/#testimonials) words from people I've worked with, plus a live board where visitors can leave their own.
 - [**Contact page:**](https://drosalejos.vercel.app/contact.html) send me a message straight from the site.
+- [**AI assistant:**](https://drosalejos.vercel.app) a chat that answers visitors' questions about my projects, skills, and contact options, powered by Gemini.
 - [**Request flood protection:**](https://danmarkdev.github.io/DDoS-Shield/) temporarily blocks IPs that send too many requests, with a live monitoring dashboard ([DDoS Shield](https://github.com/danmarkdev/DDoS-Shield)).
 
 <h1 align="center">Built With</h1>
@@ -42,6 +43,10 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
     <td align="center">Google Apps Script</td>
   </tr>
   <tr>
+    <td align="center">AI assistant</td>
+    <td align="center">Gemini API, Vercel Serverless Functions</td>
+  </tr>
+  <tr>
     <td align="center">Request flood protection</td>
     <td align="center">Vercel Routing Middleware, Vercel Firewall, Supabase</td>
   </tr>
@@ -57,6 +62,18 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 
 </div>
 
+<h1 align="center">Environment variables</h1>
+
+Set these in the Vercel project settings. Never commit real keys.
+
+| Name | Used for |
+|---|---|
+| `GEMINI_API_KEY` | AI assistant |
+| `GEMINI_MODEL` | Gemini model used by the assistant |
+| `GITHUB_TOKEN` | GitHub activity graph |
+| `SUPABASE_URL` | Request flood protection |
+| `SUPABASE_SECRET_KEY` | Request flood protection |
+
 <h1 align="center">Project layout</h1>
 
 ```
@@ -66,11 +83,15 @@ Personal portfolio of **Danmark Rosalejos** (Dan.Dev), a full-stack web and web 
 ├── style.css                   All styling
 ├── script.js                   All interactions, including the contact form that sends to my email
 ├── middleware.js               Blocks request floods and serves the shield status
-├── chibi.mp4                   Animated chibi
+├── chibbi.mp4                  Animated chibi
 ├── dannmark chibi.webp         Chibi fallback
+├── danmark face chibi.png      AI assistant avatar
 ├── logo.PNG                    Site logo
 ├── Rosalejos Danmark CV.pdf    Downloadable CV
-├── api/                        Serverless function for the GitHub contributions (contributions.js)
+├── env.example                 Sample environment variables for the AI assistant
+├── api/
+│   ├── ai.js                   AI assistant endpoint
+│   └── contributions.js        GitHub contributions endpoint
 ├── Projects/                   Project screenshots
 ├── Certificates/               Certificate images
 └── Testimonials/               Testimonial photos
