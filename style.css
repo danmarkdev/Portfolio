@@ -8686,7 +8686,6 @@ html body .wx-cell.in{animation-name:wxInFlat}
 html body .wx-grid,html body .wx-grid:focus,html body .wx-grid:focus-visible,html body .wx-grid .wx-card:focus{outline:0!important;-webkit-tap-highlight-color:transparent}
 }
 
-/* Floating portfolio assistant: match the raised dark navigation treatment. */
 html body .assistant-widget {
   position: fixed;
   right: 24px;
@@ -8819,3 +8818,10 @@ html body .assistant-sr-only { position: absolute; width: 1px; height: 1px; padd
   html body .assistant-panel, html body .assistant-launcher { transition: none; }
   html body .assistant-online-dot::after { animation: none; }
 }
+
+html body .assistant-messages{scrollbar-width:auto;scrollbar-color:auto}
+html body .assistant-messages::-webkit-scrollbar{display:block;width:10px}
+html body .assistant-messages::-webkit-scrollbar-track{background:#030304;border:1px solid rgba(255,255,255,.34);border-radius:10px}
+html body .assistant-messages::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#26262c 0%,#0b0b0e 55%,#030304 100%);border:1px solid rgba(255,255,255,.58);border-right:3px solid #3a3b44;border-radius:10px;box-shadow:inset 1px 0 0 rgba(255,255,255,.35)}
+html body .assistant-messages::-webkit-scrollbar-thumb:hover{border-color:rgba(255,255,255,.85) #4a4b55 rgba(255,255,255,.85) rgba(255,255,255,.85)}
+html body .assistant-messages::-webkit-scrollbar-button{display:none}
