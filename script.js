@@ -3915,10 +3915,11 @@ function adjustAllTechTips() {
     grid.appendChild(cell);
 
     key.addEventListener('pointerenter', function (e) {
-      if (e.pointerType === 'mouse' && !pinned) open(key, d);
+      if (e.pointerType !== 'touch') open(key, d);
     });
     key.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' || active !== key) return;
+      if (e.pointerType === 'touch') return;
+      if (active !== key) open(key, d);
       var r = key.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
       var y = (e.clientY - r.top) / r.height - 0.5;
@@ -3928,7 +3929,7 @@ function adjustAllTechTips() {
       });
     });
     key.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse' && !pinned) close();
+      if (e.pointerType !== 'touch' && active === key && !pinned) close();
     });
     key.addEventListener('click', function () {
       if (active === key && pinned) {
