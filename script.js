@@ -5458,3 +5458,75 @@ window.sendMsg = async () => {
     if (e.pointerType === "mouse") button.click();
   });
 })();
+
+// Tech stacks sa phone: parang hover, kita ang card habang nakadikit ang daliri
+(() => {
+  let held = null, timer = 0, touched = false;
+  const fire = (key, type) => key.dispatchEvent(new PointerEvent(type, { pointerType: "mouse" }));
+  const release = delay => {
+    const key = held;
+    if (!key) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => { fire(key, "pointerleave"); held = null; }, delay);
+  };
+  document.addEventListener("pointerdown", e => {
+    touched = e.pointerType === "touch";
+    const key = touched && e.target.closest(".kx-key");
+    if (!key) return;
+    clearTimeout(timer);
+    held = key;
+    fire(key, "pointerenter");
+  }, true);
+  document.addEventListener("pointerup", () => release(1500), true);
+  document.addEventListener("pointercancel", () => release(0), true);
+  document.addEventListener("click", e => {
+    if (touched && e.target.closest(".kx-key")) e.stopPropagation();
+  }, true);
+  document.addEventListener("contextmenu", e => {
+    if (e.target.closest(".kx-key")) e.preventDefault();
+  });
+})();
+
+// Tunog sa click at scroll: Web Audio lang, kaya walang audio file at hindi media player
+(() => {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+  let ctx = null, last = 0;
+  const positions = new WeakMap();
+
+  const unlock = e => {
+    if (!e.isTrusted) return;
+    if (!ctx) ctx = new Ctx();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  };
+  ["pointerup", "touchend", "keydown", "click"].forEach(t => window.addEventListener(t, unlock, true));
+
+  const beep = (from, to, length, volume) => {
+    if (!ctx || ctx.state !== "running") return;
+    const t = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.frequency.setValueAtTime(from, t);
+    osc.frequency.exponentialRampToValueAtTime(to, t + length);
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + length);
+  };
+
+  window.addEventListener("click", e => {
+    if (e.isTrusted) beep(900, 300, 0.07, 0.12);
+  }, true);
+
+  document.addEventListener("scroll", e => {
+    const el = e.target === document ? document.scrollingElement : e.target;
+    const pos = el.scrollTop + el.scrollLeft;
+    const prev = positions.get(el);
+    if (prev === undefined) return void positions.set(el, pos);
+    const now = performance.now();
+    if (Math.abs(pos - prev) < 90 || now - last < 70) return;
+    positions.set(el, pos);
+    last = now;
+    beep(1800, 1200, 0.025, 0.04);
+  }, { capture: true, passive: true });
+})();
