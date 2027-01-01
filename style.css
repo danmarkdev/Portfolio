@@ -8834,5 +8834,15 @@ html body .assistant-panel:not(.open),html body .assistant-panel:not(.open) *{po
 html body input,html body textarea,html body select,html body .assistant-form input{font-size:16px !important}
 }
 @media (min-width:961px){
-html body .kx-pop{left:calc(50% + 125px)!important;top:auto!important;bottom:24px;width:340px;transform:translateX(-50%)}
+html body .kx-pop{width:330px}
+html body .kx-pop .kx-card{padding:14px 16px;background:#0b0b0e;border:1px solid rgba(255,255,255,.55);border-radius:0;box-shadow:0 18px 40px -10px #000;transform:none}
+html body .kx-pop.open .kx-card{animation:kxTip .16s ease-out}
+html body .kx-pop .kx-top{gap:10px}
+html body .kx-pop .kx-ico{flex:0 0 22px;height:22px;border:0;border-radius:0;background:none;transform:none;animation:none}
+html body .kx-pop .kx-ico img,html body .kx-pop .kx-ico svg{width:20px;height:20px}
+html body .kx-pop .kx-top>div{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body .kx-pop .kx-top b{font-size:.95rem;transform:none}
+html body .kx-pop .kx-top small{padding:4px 7px;border:1px solid rgba(255,255,255,.55);color:#fff;font-size:.56rem;font-weight:700;white-space:nowrap;transform:none}
+html body .kx-pop .kx-card p{margin-top:10px;font-size:.82rem;line-height:1.5;transform:none}
 }
+@keyframes kxTip{from{opacity:0;transform:translateY(6px)}}
