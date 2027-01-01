@@ -5530,3 +5530,79 @@ window.sendMsg = async () => {
     beep(1800, 1200, 0.025, 0.04);
   }, { capture: true, passive: true });
 })();
+
+// Tunog sa click, hover, at scroll na may "3D" na dating (kaliwa-kanan at echo)
+(() => {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+  let ctx = null, room = null, last = 0, hovered = null;
+  const positions = new WeakMap();
+
+  const unlock = e => {
+    if (!e.isTrusted) return;
+    if (!ctx) {
+      ctx = new Ctx();
+      room = ctx.createDelay();
+      room.delayTime.value = 0.085;
+      const soft = ctx.createBiquadFilter(), again = ctx.createGain();
+      soft.frequency.value = 2200;
+      again.gain.value = 0.3;
+      room.connect(soft);
+      soft.connect(again).connect(room);
+      soft.connect(ctx.destination);
+    }
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+  };
+  ["pointerup", "touchend", "keydown", "click"].forEach(t => window.addEventListener(t, unlock, true));
+
+  const tone = (type, from, to, length, volume, pan, delay = 0) => {
+    if (!ctx || ctx.state !== "running") return;
+    const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(from, t);
+    osc.frequency.exponentialRampToValueAtTime(to, t + length);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    let out = osc.connect(gain);
+    if (ctx.createStereoPanner) {
+      const side = ctx.createStereoPanner();
+      side.pan.value = pan;
+      out = out.connect(side);
+    }
+    out.connect(ctx.destination);
+    out.connect(room);
+    osc.start(t);
+    osc.stop(t + length);
+  };
+
+  const panAt = x => Math.max(-0.8, Math.min(0.8, (x / innerWidth) * 2 - 1));
+
+  window.addEventListener("click", e => {
+    if (!e.isTrusted) return;
+    const pan = panAt(e.clientX);
+    tone("sine", 320, 90, 0.14, 0.16, pan);
+    tone("triangle", 1400, 900, 0.05, 0.05, -pan, 0.015);
+  }, true);
+
+  document.addEventListener("pointerover", e => {
+    const el = e.target.closest("a,button,.wx-card,i[data-n]");
+    if (el === hovered) return;
+    hovered = el;
+    if (el && e.pointerType === "mouse") tone("sine", 520, 1040, 0.09, 0.05, panAt(e.clientX));
+  }, true);
+
+  document.addEventListener("scroll", e => {
+    const el = e.target === document ? document.scrollingElement : e.target;
+    const pos = el.scrollTop + el.scrollLeft;
+    const prev = positions.get(el);
+    if (prev === undefined) return void positions.set(el, pos);
+    const now = performance.now();
+    if (Math.abs(pos - prev) < 90 || now - last < 90) return;
+    const down = pos > prev;
+    positions.set(el, pos);
+    last = now;
+    tone("triangle", down ? 700 : 420, down ? 420 : 700, 0.06, 0.035, down ? 0.35 : -0.35);
+  }, { capture: true, passive: true });
+})();
