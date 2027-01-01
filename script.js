@@ -5613,7 +5613,7 @@ window.sendMsg = async () => {
   let welcomed = false, thinking = 0;
 
   const tone = (freq, delay, length, volume, pan) => {
-    if (ctx.state !== "running") return;
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
     const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.frequency.setValueAtTime(freq, t);
     gain.gain.setValueAtTime(0.0001, t);
@@ -5667,4 +5667,29 @@ window.sendMsg = async () => {
       tone(1175, 0.12, 0.45, 0.2, 0.6);
     }
   })).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+})();
+
+(() => {
+  const panel = document.getElementById("assistantPanel");
+  if (!panel) return;
+  const body = document.body;
+  let y = null;
+  const sync = () => {
+    const open = panel.classList.contains("open");
+    if (open && y === null && matchMedia("(max-width: 700px)").matches) {
+      y = scrollY;
+      Object.assign(body.style, { position: "fixed", top: -y + "px", left: "0", right: "0" });
+    } else if (!open && y !== null) {
+      Object.assign(body.style, { position: "", top: "", left: "", right: "" });
+      scrollTo({ top: y, behavior: "instant" });
+      y = null;
+    }
+  };
+  new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("click", e => {
+    if (y !== null && !panel.contains(e.target) && e.target.closest('a[href^="#"]')) {
+      document.getElementById("assistantClose")?.click();
+      sync();
+    }
+  }, true);
 })();
