@@ -5459,7 +5459,6 @@ window.sendMsg = async () => {
   });
 })();
 
-// Tech stacks sa phone: parang hover, kita ang card habang nakadikit ang daliri
 (() => {
   let held = null, timer = 0, touched = false;
   const fire = (key, type) => key.dispatchEvent(new PointerEvent(type, { pointerType: "mouse" }));
@@ -5487,7 +5486,6 @@ window.sendMsg = async () => {
   });
 })();
 
-// Tunog sa click at scroll: Web Audio lang, kaya walang audio file at hindi media player
 (() => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
@@ -5531,7 +5529,6 @@ window.sendMsg = async () => {
   }, { capture: true, passive: true });
 })();
 
-// Tunog sa click, hover, at scroll na may "3D" na dating (kaliwa-kanan at echo)
 (() => {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
@@ -5605,4 +5602,67 @@ window.sendMsg = async () => {
     last = now;
     tone("triangle", down ? 700 : 420, down ? 420 : 700, 0.06, 0.035, down ? 0.35 : -0.35);
   }, { capture: true, passive: true });
+})();
+
+(() => {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  const ctx = new Ctx();
+  let welcomed = false, thinking = 0;
+
+  const tone = (freq, delay, length, volume, pan) => {
+    if (ctx.state !== "running") return;
+    const t = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    let out = osc.connect(gain);
+    if (ctx.createStereoPanner) {
+      const side = ctx.createStereoPanner();
+      side.pan.setValueAtTime(-pan, t);
+      side.pan.linearRampToValueAtTime(pan, t + length);
+      out = out.connect(side);
+    }
+    out.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + length);
+  };
+
+  const welcome = () => {
+    if (welcomed || ctx.state !== "running") return;
+    welcomed = true;
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.5, 0.18, i % 2 ? 0.7 : -0.7));
+  };
+  ctx.onstatechange = welcome;
+  welcome();
+  ["pointerup", "touchend", "keydown", "click"].forEach(t => window.addEventListener(t, e => {
+    if (e.isTrusted && ctx.state !== "running") ctx.resume().then(welcome).catch(() => {});
+  }, true));
+
+  const box = document.querySelector(".assistant-messages");
+  if (!box) return;
+  const stop = () => { clearInterval(thinking); thinking = 0; };
+  new MutationObserver(list => list.forEach(m => {
+    if (m.type === "childList") {
+      m.addedNodes.forEach(n => {
+        if (!n.classList) return;
+        if (n.classList.contains("assistant-message-user")) {
+          tone(600, 0, 0.12, 0.22, 0.6);
+          tone(1200, 0.07, 0.14, 0.15, 0.8);
+        }
+        if (n.classList.contains("assistant-pending") && !thinking) {
+          let side = 1;
+          thinking = setInterval(() => {
+            side = -side;
+            tone(side > 0 ? 440 : 370, 0, 0.25, 0.09, side * 0.8);
+          }, 450);
+        }
+      });
+    } else if (thinking && /assistant-pending/.test(m.oldValue) && !m.target.classList.contains("assistant-pending")) {
+      stop();
+      tone(784, 0, 0.25, 0.22, -0.6);
+      tone(1175, 0.12, 0.45, 0.2, 0.6);
+    }
+  })).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
 })();
