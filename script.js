@@ -879,7 +879,7 @@ function adjustAllTechTips() {
 (function () {
   var lock = null;
   var links = document.querySelectorAll('#nav a, #mnav a');
-  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]:not(#assistantPanel)'));
 
   function paint(id) {
     links.forEach(function (a) {
@@ -4960,7 +4960,7 @@ window.addEventListener('click', function (e) {
   });
 
   const paint = () => {
-    const sections = [...document.querySelectorAll("section[id]")].filter(s => s.offsetParent !== null);
+    const sections = [...document.querySelectorAll("section[id]:not(#assistantPanel)")].filter(s => s.offsetParent !== null);
     if (!sections.length) return;
     let current = sections[0].id;
     sections.forEach(s => {
@@ -5584,10 +5584,10 @@ window.sendMsg = async () => {
   }, true);
 
   document.addEventListener("pointerover", e => {
-    const el = e.target.closest("a,button,.wx-card,i[data-n]");
+    const el = e.target.closest("a,button,.wx-card,i[data-n],.kx-key");
     if (el === hovered) return;
     hovered = el;
-    if (el && e.pointerType === "mouse") tone("sine", 520, 1040, 0.09, 0.05, panAt(e.clientX));
+    if (el && (e.pointerType === "mouse" || el.matches(".kx-key"))) tone("sine", 520, 1040, 0.09, 0.05, panAt(e.clientX));
   }, true);
 
   document.addEventListener("scroll", e => {
