@@ -535,6 +535,17 @@ function adjustAllTechTips() {
     if (child !== screen) child.inert = true;
   });
   function dismissWelcome() {
+    if (!screen.dataset.tapped) {
+      if (screen.dataset.waiting) return;
+      screen.dataset.waiting = '1';
+      var enter = document.createElement('button');
+      enter.type = 'button';
+      enter.textContent = 'Tap to enter';
+      enter.style.cssText = 'display:block;margin:14px auto;padding:.7rem 1.4rem;background:#000;color:#fff;border:1px solid rgba(255,255,255,.6);border-bottom-width:4px;border-radius:10px;font:inherit;cursor:pointer';
+      (card || screen).appendChild(enter);
+      screen.addEventListener('click', function () { screen.dataset.tapped = '1'; dismissWelcome(); });
+      return;
+    }
     if (screen.classList.contains('is-leaving')) return;
     if (progress) progress.setAttribute('aria-valuenow', '100');
     if (progressFill) progressFill.style.width = '100%';
@@ -5600,7 +5611,8 @@ window.sendMsg = async () => {
     const down = pos > prev;
     positions.set(el, pos);
     last = now;
-    tone("triangle", down ? 700 : 420, down ? 420 : 700, 0.06, 0.035, down ? 0.35 : -0.35);
+    if (el !== document.scrollingElement && el.scrollWidth > el.clientWidth + 10) tone("sine", down ? 380 : 760, down ? 760 : 380, 0.12, 0.09, down ? 0.7 : -0.7);
+    else tone("triangle", down ? 700 : 420, down ? 420 : 700, 0.06, 0.035, down ? 0.35 : -0.35);
   }, { capture: true, passive: true });
 })();
 
