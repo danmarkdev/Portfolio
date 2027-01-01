@@ -3896,7 +3896,7 @@ function adjustAllTechTips() {
     var r = key.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
-    var y = r.top - h - 22;
+    var y = r.top - h - (window.innerWidth > 960 ? 10 : 22);
     if (y < 12) y = r.bottom + 18;
     pop.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12)) + 'px';
     pop.style.top = y + 'px';
@@ -3932,6 +3932,10 @@ function adjustAllTechTips() {
       if (e.pointerType !== 'touch' && active === key && !pinned) close();
     });
     key.addEventListener('click', function () {
+      if (window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)').matches) {
+        open(key, d);
+        return;
+      }
       if (active === key && pinned) {
         close();
         return;
