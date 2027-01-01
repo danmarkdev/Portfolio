@@ -8833,3 +8833,6 @@ html body .assistant-panel:not(.open),html body .assistant-panel:not(.open) *{po
 @media (max-width:700px),(pointer:coarse){
 html body input,html body textarea,html body select,html body .assistant-form input{font-size:16px !important}
 }
+@media (min-width:961px){
+html body .kx-pop{left:calc(50% + 125px)!important;top:auto!important;bottom:24px;width:340px;transform:translateX(-50%)}
+}
