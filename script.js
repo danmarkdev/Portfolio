@@ -535,17 +535,7 @@ function adjustAllTechTips() {
     if (child !== screen) child.inert = true;
   });
   function dismissWelcome() {
-    if (!screen.dataset.tapped) {
-      if (screen.dataset.waiting) return;
-      screen.dataset.waiting = '1';
-      var enter = document.createElement('button');
-      enter.type = 'button';
-      enter.textContent = 'Tap to enter';
-      enter.style.cssText = 'display:block;margin:14px auto;padding:.7rem 1.4rem;background:#000;color:#fff;border:1px solid rgba(255,255,255,.6);border-bottom-width:4px;border-radius:10px;font:inherit;cursor:pointer';
-      (card || screen).appendChild(enter);
-      screen.addEventListener('click', function () { screen.dataset.tapped = '1'; dismissWelcome(); });
-      return;
-    }
+   
     if (screen.classList.contains('is-leaving')) return;
     if (progress) progress.setAttribute('aria-valuenow', '100');
     if (progressFill) progressFill.style.width = '100%';
