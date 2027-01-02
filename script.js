@@ -4106,7 +4106,7 @@ function adjustAllTechTips() {
 
   var root = make('div', 'zx');
   root.appendChild(make('h2', '', 'Programming Certifications'));
-  root.appendChild(make('p', '', 'Swipe to explore. Tap a certificate to view it, then tap the image to zoom.'));
+  root.appendChild(make('p', '', 'Swipe to explore. Tap a certificate to view it.'));
   section.appendChild(root);
 
   var half = Math.ceil(items.length / 2);
