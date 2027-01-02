@@ -272,7 +272,7 @@ document.addEventListener('keydown', function (e) {
   if (dotsWrap) dotsWrap.style.display = 'none';
 
   var SHORT_TEXT = {
-    'Benny Scoggins': 'Danmark was excited to teach the fundamentals of HTML and CSS. He asked questions to make sure everyone understood, re-explained ideas in different ways, and showed multiple examples. He is an excellent speaker, and the students retained the lessons and could answer his questions.',
+    'Benny Scoggins': 'Danmark is an excellent speaker who taught HTML and CSS with real enthusiasm, gave clear examples, and made sure every student understood.',
     'Josh Aguilera': 'Danmark did a great job on the HealthSync Clinic Management System. It\u2019s simple, organized, and easy to use, with features that are practical for daily clinic tasks.',
     'Julia Sardalla': 'The AI Danmark created for me is easy to use and has a creative design. It helped me with my tasks and improved the quality of my work.',
     'Clark Zablan': 'Danmark is a highly skilled developer and a reliable, great friend who genuinely helped me solve my programming problems when I needed it most.',
