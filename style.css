@@ -8838,3 +8838,7 @@ html body input,html body textarea,html body select,html body .assistant-form in
 @media (max-width:700px){
 html body .zx>h2{white-space:nowrap;font-size:clamp(18px,6.6vw,32px);letter-spacing:-.02em}
 }
+
+@media (min-width:1101px){
+html body #github .description{max-width:none;white-space:nowrap}
+}
