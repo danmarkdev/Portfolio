@@ -51,7 +51,7 @@ Testimonials:
 - Julia Sardalla liked the design of the AI made for her and said it helped her work.
 - Clark Zablan described him as a highly skilled developer and a reliable friend who helped with programming problems.
 - Shanell Jamandre said he fixed the issues in her practice teaching minigame.
-- Benny Scoggins, President of Technobytes, said Danmark did a great job teaching HTML and CSS fundamentals, explaining them clearly with helpful examples so everyone understood and remembered the lessons.
+- Benny Scoggins, President of Technobytes, said he did a great job teaching HTML and CSS fundamentals, explaining them clearly with helpful examples so everyone understood and remembered the lessons.
 - Kusuma Caya, Head of Committee Videographer at Technobytes, said she now understands the parts of coding better because his detailed explanations were easy to follow, and she hopes to learn more.
 
 This website:
