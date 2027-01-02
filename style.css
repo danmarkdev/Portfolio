@@ -8842,3 +8842,7 @@ html body .zx>h2{white-space:nowrap;font-size:clamp(18px,6.6vw,32px);letter-spac
 @media (min-width:1101px){
 html body #github .description{max-width:none;white-space:nowrap}
 }
+
+html body #feedback .fb-grid .fb-card{pointer-events:none}
+html body #feedback .fb-grid .fb-card .fb-like{pointer-events:auto}
+html body #feedback .fb-grid .fb-card,html body #feedback .fb-grid .fb-card:hover,html body #feedback .fb-grid .fb-card:active,html body #feedback .fb-grid .fb-card:focus-within,html body #feedback .fb-grid .fb-card.is-touched{transform:none!important;background:#0d0e12!important;border-color:rgba(255,255,255,.22)!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 3px 0 #07080a,0 15px 24px -18px #000!important}
