@@ -8856,3 +8856,19 @@ html body #testimonials .tq-stage{gap:14px;scrollbar-width:none}
 html body #testimonials .tq-stage::-webkit-scrollbar{display:none}
 html body #testimonials .tq-stage>.tq-c{flex-basis:86%;min-width:0}
 }
+html body #testimonials .tq-stage>.tq-c>.tq-in{min-height:290px;gap:1.1rem;padding:1.6rem;border-radius:16px}
+html body #testimonials .tq-in .tq-author{order:0;margin:0;padding:0 0 1.1rem;border:0;border-bottom:1px solid rgba(255,255,255,.14)}
+html body #testimonials .tq-in .tq-text{order:1;margin:0;font-size:1.08rem;line-height:1.7;color:#fff}
+html body #testimonials .tq-in .tq-top{order:2;margin:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between}
+html body #testimonials .tq-in .tq-quote-mark{font-size:4rem;line-height:.4;opacity:.25;transform:rotate(180deg)}
+@media (min-width:701px){
+html body #testimonials .tq-stage{scrollbar-width:auto;scrollbar-color:auto;padding-bottom:22px}
+html body #testimonials .tq-stage::-webkit-scrollbar{display:block;height:14px}
+html body #testimonials .tq-stage::-webkit-scrollbar-track{background:#030304;border:1px solid rgba(255,255,255,.34);border-radius:10px}
+html body #testimonials .tq-stage::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#26262c,#030304);border:1px solid rgba(255,255,255,.58);border-bottom:3px solid #3a3b44;border-radius:10px}
+html body #testimonials .tq-stage::-webkit-scrollbar-button{display:none}
+}
+@media (max-width:700px){
+html body #testimonials .tq-stage>.tq-c>.tq-in{min-height:270px;padding:1.25rem}
+html body #testimonials .tq-in .tq-text{font-size:.98rem}
+}
