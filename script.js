@@ -272,7 +272,7 @@ document.addEventListener('keydown', function (e) {
   if (dotsWrap) dotsWrap.style.display = 'none';
 
   var SHORT_TEXT = {
-    'Kusuma Caya': 'mas naiintindihan ko ang parts ng coding. he explained it detailed and mas madali siyang sundan sa mga explanations na ginawa, I hope soon I’ll learn much more sa pag c-coding kahit small things lang!',
+    'Kusuma Caya': 'mas naiintindihan ko na ang parts ng coding he explained it detailed and mas madali siyang sundan sa mga explanations na ginawa, I hope soon I’ll learn much more sa pag c-coding kahit small things lang!',
     'Benny Scoggins': 'Danmark did a great job teaching HTML and CSS fundamentals. He explained them clearly with helpful examples and made sure everyone understood and remembered the lessons.',
     'Josh Aguilera': 'Danmark did a great job on the HealthSync Clinic Management System. It\u2019s simple, organized, and easy to use, with features that are practical for daily clinic tasks.',
     'Julia Sardalla': 'The AI Danmark created for me is easy to use and has a creative design. It helped me with my tasks and improved the quality of my work.',
