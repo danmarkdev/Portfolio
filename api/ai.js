@@ -51,6 +51,7 @@ Testimonials:
 - Julia Sardalla liked the design of the AI made for her and said it helped her work.
 - Clark Zablan described him as a highly skilled developer and a reliable friend who helped with programming problems.
 - Shanell Jamandre said he fixed the issues in her practice teaching minigame.
+- Benny Scoggins, President of Technobytes, praised him as an excellent and enthusiastic speaker at the HTML and CSS webinar.
 
 This website:
 - Sections: Home, GitHub activity, Selected Works, Technical Stacks, Education and Milestones, Certificates, Testimonials, and Community Feedback, where visitors can leave a rating and message.
