@@ -8846,3 +8846,13 @@ html body #github .description{max-width:none;white-space:nowrap}
 html body #feedback .fb-grid .fb-card{pointer-events:none}
 html body #feedback .fb-grid .fb-card .fb-like{pointer-events:auto}
 html body #feedback .fb-grid .fb-card:hover,html body #feedback .fb-grid .fb-card:active,html body #feedback .fb-grid .fb-card:focus-within{transform:none!important}
+html body #testimonials .tq-stage{display:flex;grid-template-columns:none;align-items:stretch;gap:18px;width:100%;height:auto;min-height:0;perspective:none;overflow-x:auto;overflow-y:hidden;padding:8px 4px 26px;scroll-snap-type:x mandatory;scroll-padding:0 4px;overscroll-behavior-x:contain;touch-action:auto;cursor:grab;outline:0;user-select:none;-webkit-user-select:none;scrollbar-width:thin;scrollbar-color:#555 #161616}
+html body #testimonials .tq-stage.drag{cursor:grabbing;scroll-snap-type:none}
+html body #testimonials .tq-stage>.tq-c{position:relative;left:auto;top:auto;flex:0 0 calc((100% - 36px)/2.15);min-width:340px;width:auto;margin:0;display:flex;transform:none!important;opacity:1!important;animation:none!important;filter:none;pointer-events:auto;cursor:inherit;scroll-snap-align:start}
+html body #testimonials .tq-stage>.tq-c>.tq-in{flex:1;width:100%;min-height:360px;display:flex;flex-direction:column;transform:none}
+html body #testimonials .tq-in .tq-author{margin-top:auto}
+@media (max-width:700px){
+html body #testimonials .tq-stage{gap:14px;scrollbar-width:none}
+html body #testimonials .tq-stage::-webkit-scrollbar{display:none}
+html body #testimonials .tq-stage>.tq-c{flex-basis:86%;min-width:0}
+}
