@@ -8872,3 +8872,17 @@ html body #testimonials .tq-stage::-webkit-scrollbar-button{display:none}
 html body #testimonials .tq-stage>.tq-c>.tq-in{min-height:270px;padding:1.25rem}
 html body #testimonials .tq-in .tq-text{font-size:.98rem}
 }
+
+html body #testimonials .tq-in .tq-top{order:0;margin:0}
+html body #testimonials .tq-in .tq-quote-mark{transform:none}
+html body #testimonials .tq-in .tq-text{order:1}
+html body #testimonials .tq-in .tq-author{order:2;margin:auto 0 0;padding:1.1rem 0 0;border-bottom:0;border-top:1px solid rgba(255,255,255,.14)}
+@media (min-width:1101px){
+html body #testimonials .jx-head{margin-left:4px;width:calc((100% - 44px)/1.075 + 18px)}
+}
+@media (max-width:700px){
+html body #testimonials .jx-head{margin-left:4px;width:calc((100% - 8px)*.86)}
+}
+@media (max-width:360px){
+html body #testimonials .jx-head h2{font-size:1.7rem!important}
+}
